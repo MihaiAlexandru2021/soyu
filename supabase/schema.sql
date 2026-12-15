@@ -26,11 +26,22 @@ create table products (
   description_ro text, description_ru text, description_en text,
   price numeric(8,2) not null check (price >= 0),
   total_weight_g int check (total_weight_g > 0),  -- gramaj total porție
-  pieces int check (pieces > 0),                   -- nr. bucăți
+  pieces int not null default 8 check (pieces > 0), -- nr. bucăți implicit (dacă nu există variante)
   image_url text,
   is_available boolean not null default true,
   sort_order int not null default 0,
   created_at timestamptz not null default now()
+);
+
+-- variante de porție (ex: 8 / 16 buc). Dacă un produs nu are rânduri aici, se afișează porția implicită din products.
+create table product_variants (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid not null references products(id) on delete cascade,
+  pieces int not null check (pieces > 0),
+  price numeric(8,2) not null check (price >= 0),
+  total_weight_g int check (total_weight_g > 0),
+  sort_order int not null default 0,
+  unique (product_id, pieces)
 );
 
 -- gramajul fiecărui ingredient dintr-un produs
@@ -62,6 +73,7 @@ alter table categories enable row level security;
 alter table allergens enable row level security;
 alter table ingredients enable row level security;
 alter table products enable row level security;
+alter table product_variants enable row level security;
 alter table product_ingredients enable row level security;
 alter table product_allergens enable row level security;
 alter table admins enable row level security;
@@ -69,7 +81,7 @@ alter table admins enable row level security;
 do $$
 declare t text;
 begin
-  foreach t in array array['categories','allergens','ingredients','products','product_ingredients','product_allergens'] loop
+  foreach t in array array['categories','allergens','ingredients','products','product_ingredients','product_allergens','product_variants'] loop
     execute format('create policy "public read" on %I for select using (true)', t);
     execute format('create policy "admin write" on %I for all using (is_admin()) with check (is_admin())', t);
   end loop;

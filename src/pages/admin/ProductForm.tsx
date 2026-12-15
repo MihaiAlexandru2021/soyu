@@ -5,6 +5,7 @@ import TrInputs from '../../components/TrInputs'
 import type { Allergen, Category, Ingredient } from '../../lib/types'
 
 type Line = { ingredient_id: string; grams: string }
+type Variant = { pieces: string; price: string; weight: string }
 
 export default function ProductForm() {
   const { id } = useParams()
@@ -23,6 +24,7 @@ export default function ProductForm() {
   const [imageUrl, setImageUrl] = useState('')
   const [available, setAvailable] = useState(true)
   const [lines, setLines] = useState<Line[]>([])
+  const [variants, setVariants] = useState<Variant[]>([])
   const [allergenIds, setAllergenIds] = useState<number[]>([])
   const [err, setErr] = useState('')
 
@@ -39,7 +41,7 @@ export default function ProductForm() {
       if (!id) return
       const { data: p } = await supabase
         .from('products')
-        .select('*, product_ingredients(ingredient_id, grams), product_allergens(allergen_id)')
+        .select('*, product_ingredients(ingredient_id, grams), product_allergens(allergen_id), product_variants(pieces, price, total_weight_g, sort_order)')
         .eq('id', id)
         .single()
       if (!p) return
@@ -49,6 +51,7 @@ export default function ProductForm() {
       setWeight(p.total_weight_g?.toString() ?? ''); setPieces(p.pieces?.toString() ?? '')
       setCategoryId(p.category_id ?? ''); setImageUrl(p.image_url ?? ''); setAvailable(p.is_available)
       setLines(p.product_ingredients.map((x: any) => ({ ingredient_id: x.ingredient_id, grams: String(x.grams) })))
+      setVariants(p.product_variants.sort((a: any, b: any) => a.pieces - b.pieces).map((x: any) => ({ pieces: String(x.pieces), price: String(x.price), weight: x.total_weight_g?.toString() ?? '' })))
       setAllergenIds(p.product_allergens.map((x: any) => x.allergen_id))
     })()
   }, [id])
@@ -67,7 +70,7 @@ export default function ProductForm() {
       name_ro: name.ro, name_en: name.en || null, name_ru: name.ru || null,
       description_ro: description.ro || null, description_en: description.en || null, description_ru: description.ru || null,
       price: Number(price),
-      total_weight_g: weight ? Number(weight) : null, pieces: pieces ? Number(pieces) : null,
+      total_weight_g: weight ? Number(weight) : null, pieces: pieces ? Number(pieces) : 8,
       category_id: categoryId || null, image_url: imageUrl || null, is_available: available,
     }
     let pid = id
@@ -81,6 +84,12 @@ export default function ProductForm() {
     }
     // înlocuiește relațiile
     await supabase.from('product_ingredients').delete().eq('product_id', pid!)
+    await supabase.from('product_variants').delete().eq('product_id', pid!)
+    const vv = variants.filter((x) => Number(x.pieces) > 0 && x.price !== '')
+    if (vv.length) {
+      const { error } = await supabase.from('product_variants').insert(vv.map((x, i) => ({ product_id: pid, pieces: Number(x.pieces), price: Number(x.price), total_weight_g: x.weight ? Number(x.weight) : null, sort_order: i })))
+      if (error) return setErr(error.message)
+    }
     await supabase.from('product_allergens').delete().eq('product_id', pid!)
     const valid = lines.filter((l) => l.ingredient_id && Number(l.grams) > 0)
     if (valid.length) {
@@ -104,7 +113,7 @@ export default function ProductForm() {
       <div className="row">
         <input type="number" step="0.01" placeholder="Preț (lei)" value={price} onChange={(e) => setPrice(e.target.value)} required />
         <input type="number" placeholder="Gramaj total (g)" value={weight} onChange={(e) => setWeight(e.target.value)} />
-        <input type="number" placeholder="Bucăți" value={pieces} onChange={(e) => setPieces(e.target.value)} />
+        <input type="number" placeholder="Bucăți (implicit 8)" value={pieces} onChange={(e) => setPieces(e.target.value)} />
       </div>
       <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
         <option value="">— Categorie —</option>
@@ -113,6 +122,18 @@ export default function ProductForm() {
       <label>Poză: <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} /></label>
       {imageUrl && <img src={imageUrl} alt="" width={120} />}
       <label><input type="checkbox" checked={available} onChange={(e) => setAvailable(e.target.checked)} /> Disponibil</label>
+
+      <h3>Variante de porție (opțional)</h3>
+      <small>Dacă nu adaugi variante, se afișează porția implicită (bucăți + preț de mai sus; implicit 8 buc).</small>
+      {variants.map((x, i) => (
+        <div className="row" key={i}>
+          <input type="number" placeholder="Buc" value={x.pieces} onChange={(e) => setVariants(variants.map((y, j) => j === i ? { ...y, pieces: e.target.value } : y))} />
+          <input type="number" step="0.01" placeholder="Preț (lei)" value={x.price} onChange={(e) => setVariants(variants.map((y, j) => j === i ? { ...y, price: e.target.value } : y))} />
+          <input type="number" placeholder="Gramaj (g)" value={x.weight} onChange={(e) => setVariants(variants.map((y, j) => j === i ? { ...y, weight: e.target.value } : y))} />
+          <button type="button" onClick={() => setVariants(variants.filter((_, j) => j !== i))}>×</button>
+        </div>
+      ))}
+      <button type="button" onClick={() => setVariants([...variants, { pieces: '', price: '', weight: '' }])}>+ Variantă</button>
 
       <h3>Ingrediente (gramaj)</h3>
       {lines.map((l, i) => (

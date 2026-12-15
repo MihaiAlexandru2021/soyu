@@ -8,6 +8,7 @@ export default function Menu() {
   const [cats, setCats] = useState<Category[]>([])
   const [products, setProducts] = useState<Product[]>([])
   const [open, setOpen] = useState<string | null>(null)
+  const [sel, setSel] = useState<Record<string, string>>({}) // product id -> variant id
   const [err, setErr] = useState('')
   const { lang } = useLang()
   const t = useT()
@@ -18,7 +19,7 @@ export default function Menu() {
         supabase.from('categories').select('*').order('sort_order'),
         supabase
           .from('products')
-          .select('*, product_ingredients(grams, ingredients(name)), product_allergens(allergens(id, name))')
+          .select('*, product_variants(*), product_ingredients(grams, ingredients(name)), product_allergens(allergens(id, name))')
           .eq('is_available', true)
           .order('sort_order'),
       ])
@@ -32,8 +33,10 @@ export default function Menu() {
 
   return (
     <main className="container">
-      <LangSwitch />
-      <h1>Soyu Sushi</h1>
+      <header className="brand">
+        <img src="/brand/logo-horizontal.svg" alt="Soyu" />
+        <LangSwitch />
+      </header>
       {cats.map((cat) => {
         const items = products.filter((p) => p.category_id === cat.id)
         if (!items.length) return null
@@ -41,16 +44,31 @@ export default function Menu() {
           <section key={cat.id}>
             <h2>{tr(cat, 'name', lang)}</h2>
             <div className="grid">
-              {items.map((p) => (
+              {items.map((p) => {
+                const vars = [...(p.product_variants ?? [])].sort((a, b) => a.pieces - b.pieces)
+                const v = vars.find((x) => x.id === sel[p.id]) ?? vars[0]
+                const price = v?.price ?? p.price
+                const pieces = v?.pieces ?? p.pieces
+                const grams = v?.total_weight_g ?? p.total_weight_g
+                return (
                 <article key={p.id} className="card" onClick={() => setOpen(open === p.id ? null : p.id)}>
                   {p.image_url && <img src={p.image_url} alt={tr(p, 'name', lang)} loading="lazy" />}
                   <div className="row">
                     <h3>{tr(p, 'name', lang)}</h3>
-                    <strong>{p.price.toFixed(2)} lei</strong>
+                    <strong>{price.toFixed(2)} lei</strong>
                   </div>
                   <small>
-                    {p.pieces ? `${p.pieces} ${t.pcs}` : ''} {p.total_weight_g ? `· ${p.total_weight_g} g` : ''}
+                    {pieces} {t.pcs} {grams ? `· ${grams} g` : ''}
                   </small>
+                  {vars.length > 1 && (
+                    <div className="chips" onClick={(e) => e.stopPropagation()}>
+                      {vars.map((x) => (
+                        <button key={x.id} className={x.id === v.id ? 'chip on' : 'chip'} onClick={() => setSel({ ...sel, [p.id]: x.id })}>
+                          {x.pieces} {t.pcs}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   {tr(p, 'description', lang) && <p>{tr(p, 'description', lang)}</p>}
                   {open === p.id && (
                     <div className="details">
@@ -72,7 +90,7 @@ export default function Menu() {
                     </div>
                   )}
                 </article>
-              ))}
+                )})}
             </div>
           </section>
         )
