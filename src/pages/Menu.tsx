@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import type { Category, Product } from '../lib/types'
 import { tr, useLang, useT } from '../lib/i18n'
+import { envOk } from '../lib/supabase'
 import LangSwitch from '../components/LangSwitch'
 
 export default function Menu() {
@@ -23,13 +24,17 @@ export default function Menu() {
           .eq('is_available', true)
           .order('sort_order'),
       ])
-      if (c.error || p.error) return setErr((c.error || p.error)!.message)
+      if (c.error || p.error) {
+        console.error('[soyu] Eroare la încărcarea meniului', c.error, p.error)
+        return setErr((c.error || p.error)!.message)
+      }
       setCats(c.data as Category[])
       setProducts(p.data as unknown as Product[])
     })()
   }, [])
 
-  if (err) return <p className="err">{t.error}</p>
+  if (!envOk) return <p className="err container">Lipsește configurarea Supabase: completează VITE_SUPABASE_URL și VITE_SUPABASE_ANON_KEY în .env și repornește `npm run dev`.</p>
+  if (err) return <div className="container"><p className="err">{t.error}</p><pre className="err">{err}</pre></div>
 
   return (
     <main className="container">

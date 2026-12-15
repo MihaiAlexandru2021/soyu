@@ -11,7 +11,7 @@ export default function Login() {
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     const { error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) setErr('Autentificare eșuată')
+    if (error) { console.error('[soyu] login', error); setErr(error.message) }
     else nav('/admin')
   }
 
