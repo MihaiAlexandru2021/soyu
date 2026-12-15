@@ -3,6 +3,7 @@
 | Fișier | Utilizare |
 |---|---|
 | `logo-original.jpg` | Original (foto). Doar pentru hero/print mare; nu are fundal transparent. |
+| `mark-photo.png` / `.webp` | Semnul S din fotografia originală, **fundal transparent, fără text** (423×684 px). Pentru hero/splash. WebP are ~37 KB. |
 | `logo-horizontal.svg` | Header pe fundal deschis (S închis + SOYU auriu). |
 | `logo-horizontal-mono.svg` | Header cu contrast maxim (accesibilitate), tot pe deschis. |
 | `logo-horizontal-reversed.svg` | Pe fundal închis (#1c0a04). |
