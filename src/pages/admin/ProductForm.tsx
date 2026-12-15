@@ -32,7 +32,7 @@ export default function ProductForm() {
     ;(async () => {
       const [c, i, a] = await Promise.all([
         supabase.from('categories').select('*').order('sort_order'),
-        supabase.from('ingredients').select('*').order('name'),
+        supabase.from('ingredients').select('*').order('name_ro'),
         supabase.from('allergens').select('*').order('id'),
       ])
       setCats((c.data as Category[]) ?? [])

@@ -20,7 +20,7 @@ export default function Menu() {
         supabase.from('categories').select('*').order('sort_order'),
         supabase
           .from('products')
-          .select('*, product_variants(*), product_ingredients(grams, ingredients(name)), product_allergens(allergens(id, name))')
+          .select('*, product_variants(*), product_ingredients(grams, ingredients(*)), product_allergens(allergens(*))')
           .eq('is_available', true)
           .order('sort_order'),
       ])
