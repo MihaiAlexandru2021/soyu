@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
+import TrInputs from '../../components/TrInputs'
 import type { Allergen, Category, Ingredient } from '../../lib/types'
 
 type Line = { ingredient_id: string; grams: string }
@@ -12,8 +13,9 @@ export default function ProductForm() {
   const [allIngs, setAllIngs] = useState<Ingredient[]>([])
   const [allAllergens, setAllAllergens] = useState<Allergen[]>([])
 
-  const [name, setName] = useState('')
-  const [description, setDescription] = useState('')
+  const empty = { ro: '', en: '', hu: '' }
+  const [name, setName] = useState<Record<string, string>>(empty)
+  const [description, setDescription] = useState<Record<string, string>>(empty)
   const [price, setPrice] = useState('')
   const [weight, setWeight] = useState('')
   const [pieces, setPieces] = useState('')
@@ -41,7 +43,9 @@ export default function ProductForm() {
         .eq('id', id)
         .single()
       if (!p) return
-      setName(p.name); setDescription(p.description ?? ''); setPrice(String(p.price))
+      setName({ ro: p.name_ro ?? '', en: p.name_en ?? '', hu: p.name_hu ?? '' })
+      setDescription({ ro: p.description_ro ?? '', en: p.description_en ?? '', hu: p.description_hu ?? '' });
+       setPrice(String(p.price))
       setWeight(p.total_weight_g?.toString() ?? ''); setPieces(p.pieces?.toString() ?? '')
       setCategoryId(p.category_id ?? ''); setImageUrl(p.image_url ?? ''); setAvailable(p.is_available)
       setLines(p.product_ingredients.map((x: any) => ({ ingredient_id: x.ingredient_id, grams: String(x.grams) })))
@@ -60,7 +64,9 @@ export default function ProductForm() {
     e.preventDefault()
     setErr('')
     const row = {
-      name, description: description || null, price: Number(price),
+      name_ro: name.ro, name_en: name.en || null, name_hu: name.hu || null,
+      description_ro: description.ro || null, description_en: description.en || null, description_hu: description.hu || null,
+      price: Number(price),
       total_weight_g: weight ? Number(weight) : null, pieces: pieces ? Number(pieces) : null,
       category_id: categoryId || null, image_url: imageUrl || null, is_available: available,
     }
@@ -93,8 +99,8 @@ export default function ProductForm() {
   return (
     <form onSubmit={save} className="form">
       <h1>{id ? 'Editează produs' : 'Produs nou'}</h1>
-      <input placeholder="Nume" value={name} onChange={(e) => setName(e.target.value)} required />
-      <textarea placeholder="Descriere" value={description} onChange={(e) => setDescription(e.target.value)} />
+      <TrInputs label="Nume" values={name} onChange={(l, v) => setName({ ...name, [l]: v })} />
+      <TrInputs label="Descriere" multiline values={description} onChange={(l, v) => setDescription({ ...description, [l]: v })} />
       <div className="row">
         <input type="number" step="0.01" placeholder="Preț (lei)" value={price} onChange={(e) => setPrice(e.target.value)} required />
         <input type="number" placeholder="Gramaj total (g)" value={weight} onChange={(e) => setWeight(e.target.value)} />
@@ -102,7 +108,7 @@ export default function ProductForm() {
       </div>
       <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
         <option value="">— Categorie —</option>
-        {cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+        {cats.map((c) => <option key={c.id} value={c.id}>{c.name_ro}</option>)}
       </select>
       <label>Poză: <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} /></label>
       {imageUrl && <img src={imageUrl} alt="" width={120} />}
@@ -113,7 +119,7 @@ export default function ProductForm() {
         <div className="row" key={i}>
           <select value={l.ingredient_id} onChange={(e) => setLines(lines.map((x, j) => j === i ? { ...x, ingredient_id: e.target.value } : x))}>
             <option value="">— ingredient —</option>
-            {allIngs.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+            {allIngs.map((g) => <option key={g.id} value={g.id}>{g.name_ro}</option>)}
           </select>
           <input type="number" step="0.1" placeholder="g" value={l.grams} onChange={(e) => setLines(lines.map((x, j) => j === i ? { ...x, grams: e.target.value } : x))} />
           <button type="button" onClick={() => setLines(lines.filter((_, j) => j !== i))}>×</button>
@@ -127,7 +133,7 @@ export default function ProductForm() {
           <label key={a.id}>
             <input type="checkbox" checked={allergenIds.includes(a.id)}
               onChange={(e) => setAllergenIds(e.target.checked ? [...allergenIds, a.id] : allergenIds.filter((x) => x !== a.id))} />
-            {a.name}
+            {a.name_ro}
           </label>
         ))}
       </div>

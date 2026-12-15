@@ -2,27 +2,28 @@
 -- SECURITATE: citirea e publică (meniul), scrierea doar pentru utilizatorii din tabela `admins`.
 -- Nu se stochează date personale ale clienților în această schema.
 
+-- Limbi: ro (obligatoriu, fallback), en, hu
 create table categories (
   id uuid primary key default gen_random_uuid(),
-  name text not null,
+  name_ro text not null, name_en text, name_hu text,
   sort_order int not null default 0
 );
 
 create table allergens (
   id serial primary key,
-  name text not null unique
+  name_ro text not null unique, name_en text, name_hu text
 );
 
 create table ingredients (
   id uuid primary key default gen_random_uuid(),
-  name text not null unique
+  name_ro text not null unique, name_en text, name_hu text
 );
 
 create table products (
   id uuid primary key default gen_random_uuid(),
   category_id uuid references categories(id) on delete set null,
-  name text not null,
-  description text,
+  name_ro text not null, name_en text, name_hu text,
+  description_ro text, description_en text, description_hu text,
   price numeric(8,2) not null check (price >= 0),
   total_weight_g int check (total_weight_g > 0),  -- gramaj total porție
   pieces int check (pieces > 0),                   -- nr. bucăți
@@ -77,9 +78,21 @@ end $$;
 create policy "admin sees self" on admins for select using (user_id = auth.uid());
 
 -- Alergeni UE (cei 14 din Reg. 1169/2011)
-insert into allergens (name) values
- ('Cereale cu gluten'),('Crustacee'),('Ouă'),('Pește'),('Arahide'),('Soia'),('Lapte'),
- ('Fructe cu coajă'),('Țelină'),('Muștar'),('Susan'),('Dioxid de sulf și sulfiți'),('Lupin'),('Moluște');
+insert into allergens (name_ro, name_en, name_hu) values
+ ('Cereale cu gluten','Cereals containing gluten','Gluténtartalmú gabonák'),
+ ('Crustacee','Crustaceans','Rákfélék'),
+ ('Ouă','Eggs','Tojás'),
+ ('Pește','Fish','Hal'),
+ ('Arahide','Peanuts','Földimogyoró'),
+ ('Soia','Soy','Szója'),
+ ('Lapte','Milk','Tej'),
+ ('Fructe cu coajă','Tree nuts','Diófélék'),
+ ('Țelină','Celery','Zeller'),
+ ('Muștar','Mustard','Mustár'),
+ ('Susan','Sesame','Szezám'),
+ ('Dioxid de sulf și sulfiți','Sulphur dioxide and sulphites','Kén-dioxid és szulfitok'),
+ ('Lupin','Lupin','Csillagfürt'),
+ ('Moluște','Molluscs','Puhatestűek');
 
 -- Storage pentru poze
 insert into storage.buckets (id, name, public) values ('product-images','product-images', true)

@@ -1,1 +1,0 @@
-{"root":["./src/main.tsx","./src/lib/supabase.ts","./src/lib/types.ts","./src/pages/Menu.tsx","./src/pages/admin/AdminGuard.tsx","./src/pages/admin/Login.tsx","./src/pages/admin/Lookups.tsx","./src/pages/admin/ProductForm.tsx","./src/pages/admin/Products.tsx"],"version":"5.9.3"}

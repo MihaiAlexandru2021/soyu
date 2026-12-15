@@ -1,17 +1,19 @@
-export type Category = { id: string; name: string; sort_order: number }
-export type Allergen = { id: number; name: string }
-export type Ingredient = { id: string; name: string }
-export type Product = {
+type T = { name_ro: string; name_en: string | null; name_hu: string | null }
+export type Category = T & { id: string; sort_order: number }
+export type Allergen = T & { id: number }
+export type Ingredient = T & { id: string }
+export type Product = T & {
   id: string
   category_id: string | null
-  name: string
-  description: string | null
+  description_ro: string | null
+  description_en: string | null
+  description_hu: string | null
   price: number
   total_weight_g: number | null
   pieces: number | null
   image_url: string | null
   is_available: boolean
   sort_order: number
-  product_ingredients?: { grams: number; ingredients: { name: string } }[]
-  product_allergens?: { allergens: { id: number; name: string } }[]
+  product_ingredients?: { grams: number; ingredients: T }[]
+  product_allergens?: { allergens: T & { id: number } }[]
 }

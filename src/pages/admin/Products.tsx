@@ -13,7 +13,7 @@ export default function Products() {
     load()
   }
   async function remove(p: Product) {
-    if (!confirm(`Ștergi "${p.name}"?`)) return
+    if (!confirm(`Ștergi "${p.name_ro}"?`)) return
     await supabase.from('products').delete().eq('id', p.id)
     load()
   }
@@ -26,7 +26,7 @@ export default function Products() {
         <tbody>
           {items.map((p) => (
             <tr key={p.id}>
-              <td><Link to={`/admin/product/${p.id}`}>{p.name}</Link></td>
+              <td><Link to={`/admin/product/${p.id}`}>{p.name_ro}</Link></td>
               <td>{p.price} lei</td>
               <td>{p.total_weight_g ?? '-'} g</td>
               <td><input type="checkbox" checked={p.is_available} onChange={() => toggle(p)} /></td>

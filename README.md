@@ -9,6 +9,6 @@ React + Vite + Supabase.
 3. `cp .env.example .env` și completează `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` (doar cheia anon!).
 4. `npm install && npm run dev`
 
-- Meniu public: `/`  · Admin: `/admin` (produse, gramaj ingrediente, alergeni, poze)
+- Meniu public: `/` (comutator RO/EN/HU, fallback pe RO dacă lipsește traducerea) · Admin: `/admin` (produse, categorii, ingrediente: nume și descriere în RO/EN/HU, gramaj, alergeni, poze)
 - Securitatea e dată de RLS: oricine citește meniul, doar utilizatorii din `admins` scriu.
 - Dezactivează înregistrarea publică în Supabase (Auth → Providers → Email → "Allow new users to sign up" off).

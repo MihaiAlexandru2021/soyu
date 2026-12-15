@@ -7,10 +7,12 @@ import AdminGuard from './pages/admin/AdminGuard'
 import Products from './pages/admin/Products'
 import ProductForm from './pages/admin/ProductForm'
 import Lookups from './pages/admin/Lookups'
+import { LangProvider } from './lib/i18n'
 import './styles.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
+    <LangProvider>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Menu />} />
@@ -23,5 +25,6 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         </Route>
       </Routes>
     </BrowserRouter>
+    </LangProvider>
   </React.StrictMode>
 )
