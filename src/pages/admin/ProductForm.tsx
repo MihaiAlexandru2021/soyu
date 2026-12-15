@@ -1,0 +1,138 @@
+import { useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { supabase } from '../../lib/supabase'
+import type { Allergen, Category, Ingredient } from '../../lib/types'
+
+type Line = { ingredient_id: string; grams: string }
+
+export default function ProductForm() {
+  const { id } = useParams()
+  const nav = useNavigate()
+  const [cats, setCats] = useState<Category[]>([])
+  const [allIngs, setAllIngs] = useState<Ingredient[]>([])
+  const [allAllergens, setAllAllergens] = useState<Allergen[]>([])
+
+  const [name, setName] = useState('')
+  const [description, setDescription] = useState('')
+  const [price, setPrice] = useState('')
+  const [weight, setWeight] = useState('')
+  const [pieces, setPieces] = useState('')
+  const [categoryId, setCategoryId] = useState('')
+  const [imageUrl, setImageUrl] = useState('')
+  const [available, setAvailable] = useState(true)
+  const [lines, setLines] = useState<Line[]>([])
+  const [allergenIds, setAllergenIds] = useState<number[]>([])
+  const [err, setErr] = useState('')
+
+  useEffect(() => {
+    ;(async () => {
+      const [c, i, a] = await Promise.all([
+        supabase.from('categories').select('*').order('sort_order'),
+        supabase.from('ingredients').select('*').order('name'),
+        supabase.from('allergens').select('*').order('id'),
+      ])
+      setCats((c.data as Category[]) ?? [])
+      setAllIngs((i.data as Ingredient[]) ?? [])
+      setAllAllergens((a.data as Allergen[]) ?? [])
+      if (!id) return
+      const { data: p } = await supabase
+        .from('products')
+        .select('*, product_ingredients(ingredient_id, grams), product_allergens(allergen_id)')
+        .eq('id', id)
+        .single()
+      if (!p) return
+      setName(p.name); setDescription(p.description ?? ''); setPrice(String(p.price))
+      setWeight(p.total_weight_g?.toString() ?? ''); setPieces(p.pieces?.toString() ?? '')
+      setCategoryId(p.category_id ?? ''); setImageUrl(p.image_url ?? ''); setAvailable(p.is_available)
+      setLines(p.product_ingredients.map((x: any) => ({ ingredient_id: x.ingredient_id, grams: String(x.grams) })))
+      setAllergenIds(p.product_allergens.map((x: any) => x.allergen_id))
+    })()
+  }, [id])
+
+  async function upload(file: File) {
+    const path = `${crypto.randomUUID()}-${file.name.replace(/[^\w.-]/g, '_')}`
+    const { error } = await supabase.storage.from('product-images').upload(path, file)
+    if (error) return setErr(error.message)
+    setImageUrl(supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl)
+  }
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault()
+    setErr('')
+    const row = {
+      name, description: description || null, price: Number(price),
+      total_weight_g: weight ? Number(weight) : null, pieces: pieces ? Number(pieces) : null,
+      category_id: categoryId || null, image_url: imageUrl || null, is_available: available,
+    }
+    let pid = id
+    if (id) {
+      const { error } = await supabase.from('products').update(row).eq('id', id)
+      if (error) return setErr(error.message)
+    } else {
+      const { data, error } = await supabase.from('products').insert(row).select('id').single()
+      if (error) return setErr(error.message)
+      pid = data.id
+    }
+    // înlocuiește relațiile
+    await supabase.from('product_ingredients').delete().eq('product_id', pid!)
+    await supabase.from('product_allergens').delete().eq('product_id', pid!)
+    const valid = lines.filter((l) => l.ingredient_id && Number(l.grams) > 0)
+    if (valid.length) {
+      const { error } = await supabase.from('product_ingredients')
+        .insert(valid.map((l) => ({ product_id: pid, ingredient_id: l.ingredient_id, grams: Number(l.grams) })))
+      if (error) return setErr(error.message)
+    }
+    if (allergenIds.length) {
+      const { error } = await supabase.from('product_allergens')
+        .insert(allergenIds.map((a) => ({ product_id: pid, allergen_id: a })))
+      if (error) return setErr(error.message)
+    }
+    nav('/admin')
+  }
+
+  return (
+    <form onSubmit={save} className="form">
+      <h1>{id ? 'Editează produs' : 'Produs nou'}</h1>
+      <input placeholder="Nume" value={name} onChange={(e) => setName(e.target.value)} required />
+      <textarea placeholder="Descriere" value={description} onChange={(e) => setDescription(e.target.value)} />
+      <div className="row">
+        <input type="number" step="0.01" placeholder="Preț (lei)" value={price} onChange={(e) => setPrice(e.target.value)} required />
+        <input type="number" placeholder="Gramaj total (g)" value={weight} onChange={(e) => setWeight(e.target.value)} />
+        <input type="number" placeholder="Bucăți" value={pieces} onChange={(e) => setPieces(e.target.value)} />
+      </div>
+      <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
+        <option value="">— Categorie —</option>
+        {cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+      </select>
+      <label>Poză: <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} /></label>
+      {imageUrl && <img src={imageUrl} alt="" width={120} />}
+      <label><input type="checkbox" checked={available} onChange={(e) => setAvailable(e.target.checked)} /> Disponibil</label>
+
+      <h3>Ingrediente (gramaj)</h3>
+      {lines.map((l, i) => (
+        <div className="row" key={i}>
+          <select value={l.ingredient_id} onChange={(e) => setLines(lines.map((x, j) => j === i ? { ...x, ingredient_id: e.target.value } : x))}>
+            <option value="">— ingredient —</option>
+            {allIngs.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+          </select>
+          <input type="number" step="0.1" placeholder="g" value={l.grams} onChange={(e) => setLines(lines.map((x, j) => j === i ? { ...x, grams: e.target.value } : x))} />
+          <button type="button" onClick={() => setLines(lines.filter((_, j) => j !== i))}>×</button>
+        </div>
+      ))}
+      <button type="button" onClick={() => setLines([...lines, { ingredient_id: '', grams: '' }])}>+ Ingredient</button>
+
+      <h3>Alergeni</h3>
+      <div className="checks">
+        {allAllergens.map((a) => (
+          <label key={a.id}>
+            <input type="checkbox" checked={allergenIds.includes(a.id)}
+              onChange={(e) => setAllergenIds(e.target.checked ? [...allergenIds, a.id] : allergenIds.filter((x) => x !== a.id))} />
+            {a.name}
+          </label>
+        ))}
+      </div>
+      {err && <p className="err">{err}</p>}
+      <button>Salvează</button>
+    </form>
+  )
+}

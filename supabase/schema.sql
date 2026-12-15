@@ -1,0 +1,89 @@
+-- Rulează în Supabase: SQL Editor -> New query -> Run.
+-- SECURITATE: citirea e publică (meniul), scrierea doar pentru utilizatorii din tabela `admins`.
+-- Nu se stochează date personale ale clienților în această schema.
+
+create table categories (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  sort_order int not null default 0
+);
+
+create table allergens (
+  id serial primary key,
+  name text not null unique
+);
+
+create table ingredients (
+  id uuid primary key default gen_random_uuid(),
+  name text not null unique
+);
+
+create table products (
+  id uuid primary key default gen_random_uuid(),
+  category_id uuid references categories(id) on delete set null,
+  name text not null,
+  description text,
+  price numeric(8,2) not null check (price >= 0),
+  total_weight_g int check (total_weight_g > 0),  -- gramaj total porție
+  pieces int check (pieces > 0),                   -- nr. bucăți
+  image_url text,
+  is_available boolean not null default true,
+  sort_order int not null default 0,
+  created_at timestamptz not null default now()
+);
+
+-- gramajul fiecărui ingredient dintr-un produs
+create table product_ingredients (
+  product_id uuid references products(id) on delete cascade,
+  ingredient_id uuid references ingredients(id) on delete restrict,
+  grams numeric(7,1) not null check (grams > 0),
+  primary key (product_id, ingredient_id)
+);
+
+create table product_allergens (
+  product_id uuid references products(id) on delete cascade,
+  allergen_id int references allergens(id) on delete restrict,
+  primary key (product_id, allergen_id)
+);
+
+-- utilizatori admin (se adaugă manual, vezi README)
+create table admins (
+  user_id uuid primary key references auth.users(id) on delete cascade
+);
+
+create or replace function is_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from admins where user_id = auth.uid());
+$$;
+
+-- RLS
+alter table categories enable row level security;
+alter table allergens enable row level security;
+alter table ingredients enable row level security;
+alter table products enable row level security;
+alter table product_ingredients enable row level security;
+alter table product_allergens enable row level security;
+alter table admins enable row level security;
+
+do $$
+declare t text;
+begin
+  foreach t in array array['categories','allergens','ingredients','products','product_ingredients','product_allergens'] loop
+    execute format('create policy "public read" on %I for select using (true)', t);
+    execute format('create policy "admin write" on %I for all using (is_admin()) with check (is_admin())', t);
+  end loop;
+end $$;
+
+create policy "admin sees self" on admins for select using (user_id = auth.uid());
+
+-- Alergeni UE (cei 14 din Reg. 1169/2011)
+insert into allergens (name) values
+ ('Cereale cu gluten'),('Crustacee'),('Ouă'),('Pește'),('Arahide'),('Soia'),('Lapte'),
+ ('Fructe cu coajă'),('Țelină'),('Muștar'),('Susan'),('Dioxid de sulf și sulfiți'),('Lupin'),('Moluște');
+
+-- Storage pentru poze
+insert into storage.buckets (id, name, public) values ('product-images','product-images', true)
+on conflict do nothing;
+create policy "public read images" on storage.objects for select using (bucket_id = 'product-images');
+create policy "admin write images" on storage.objects for all
+  using (bucket_id = 'product-images' and is_admin()) with check (bucket_id = 'product-images' and is_admin());
