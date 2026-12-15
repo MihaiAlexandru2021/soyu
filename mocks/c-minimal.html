@@ -1,0 +1,30 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock C — Editorial minimal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--ink:#1c0a04;--gold:#b8913a;--mut:#7a6a5e;--line:#d9cfc1}
+*{box-sizing:border-box}body{margin:0;font-family:Marcellus,Georgia,serif;background:var(--bg);color:var(--ink)}
+header{text-align:center;padding:32px 16px 8px}header img{height:56px}
+.lang{text-align:center;font-family:Inter,sans-serif;font-size:.8rem;letter-spacing:.2em}.lang button{border:0;background:none;cursor:pointer;color:var(--mut);padding:6px;font:inherit}.lang .on{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
+main{max-width:620px;margin:auto;padding:16px 20px 80px}
+h2{text-align:center;font-weight:400;letter-spacing:.3em;text-transform:uppercase;font-size:1rem;margin:48px 0 20px;color:var(--gold)}h2::before,h2::after{content:"—";margin:0 12px}
+.it{padding:10px 0;cursor:pointer}.row{display:flex;align-items:baseline;gap:8px}h3{margin:0;font-weight:400;font-size:1.15rem}.dots{flex:1;border-bottom:1px dotted var(--mut);transform:translateY(-4px)}.price{font-family:Inter,sans-serif;font-size:.95rem}
+.sub{font-family:Inter,sans-serif;font-size:.82rem;color:var(--mut);margin-top:2px}
+.vs{font-family:Inter,sans-serif;font-size:.85rem;margin-top:4px;color:var(--ink)}.vs b{font-weight:600}
+.det{font-family:Inter,sans-serif;font-size:.85rem;color:var(--mut);margin:8px 0 4px;padding-left:12px;border-left:2px solid var(--gold)}
+.tabs{position:sticky;top:0;background:var(--bg);text-align:center;padding:10px;border-bottom:1px solid var(--line);font-family:Inter,sans-serif;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase}.tabs a{color:var(--mut);text-decoration:none;margin:0 10px}
+</style></head><body>
+<header><img src="../public/brand/logo-horizontal-mono.svg" alt="Soyu"></header>
+<div class="lang" id="lang"></div><div class="tabs" id="nav"></div><main id="main"></main>
+<script src="data.js"></script><script>
+let lang='ro',cur=null;const M=MOCK;
+function render(){const u=M.ui[lang],i2=LI[lang];
+ lang_.innerHTML=['ro','ru','en'].map(l=>`<button class="${l==lang?'on':''}" onclick="lang='${l}';render()">${l.toUpperCase()}</button>`).join('');
+ nav_.innerHTML=M.cats.map(c=>`<a href="#${c.id}">${L(c,lang)}</a>`).join('');
+ main_.innerHTML=M.cats.map(c=>`<h2 id="${c.id}">${L(c,lang)}</h2>`+M.products.filter(p=>p.cat==c.id).map(p=>`
+  <div class="it" onclick="cur=cur=='${p.en}'?null:'${p.en}';render()"><div class="row"><h3>${L(p,lang)}</h3><span class="dots"></span><span class="price">${p.v.length>1?p.v.map(x=>x.p).join(' / '):p.v[0].p} ${u.lei}</span></div>
+  <div class="sub">${p.d[lang]}</div>
+  <div class="vs">${p.v.map(x=>`<b>${x.n}</b> ${u.pcs} · ${x.g} g`).join(' &nbsp;|&nbsp; ')}</div>
+  ${cur==p.en?`<div class="det">${u.ing}: ${p.ing.map(g=>`${g[i2]} ${g[3]} g`).join(', ')}<br>${u.all}: ${p.al.map(a=>a[i2]).join(', ')}</div>`:''}</div>`).join('')).join('')}
+const lang_=document.getElementById('lang'),nav_=document.getElementById('nav'),main_=document.getElementById('main');render()
+</script></body></html>
