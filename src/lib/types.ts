@@ -1,4 +1,4 @@
-type T = { name_ro: string; name_en: string | null; name_hu: string | null }
+type T = { name_ro: string; name_en: string | null; name_ru: string | null }
 export type Category = T & { id: string; sort_order: number }
 export type Allergen = T & { id: number }
 export type Ingredient = T & { id: string }
@@ -7,7 +7,7 @@ export type Product = T & {
   category_id: string | null
   description_ro: string | null
   description_en: string | null
-  description_hu: string | null
+  description_ru: string | null
   price: number
   total_weight_g: number | null
   pieces: number | null

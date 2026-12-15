@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 
-export const LANGS = ['ro', 'en', 'hu'] as const
+export const LANGS = ['ro', 'ru', 'en'] as const
 export type Lang = (typeof LANGS)[number]
 
 const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: 'ro', setLang: () => {} })
@@ -21,6 +21,6 @@ export function tr(row: any, field: string, lang: Lang): string {
 const UI = {
   ro: { ingredients: 'Ingrediente', allergens: 'Alergeni', pcs: 'buc', error: 'Nu am putut încărca meniul.' },
   en: { ingredients: 'Ingredients', allergens: 'Allergens', pcs: 'pcs', error: 'Could not load the menu.' },
-  hu: { ingredients: 'Összetevők', allergens: 'Allergének', pcs: 'db', error: 'A menü nem tölthető be.' },
+  ru: { ingredients: 'Состав', allergens: 'Аллергены', pcs: 'шт', error: 'Не удалось загрузить меню.' },
 }
 export const useT = () => UI[useLang().lang]

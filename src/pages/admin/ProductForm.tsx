@@ -13,7 +13,7 @@ export default function ProductForm() {
   const [allIngs, setAllIngs] = useState<Ingredient[]>([])
   const [allAllergens, setAllAllergens] = useState<Allergen[]>([])
 
-  const empty = { ro: '', en: '', hu: '' }
+  const empty = { ro: '', en: '', ru: '' }
   const [name, setName] = useState<Record<string, string>>(empty)
   const [description, setDescription] = useState<Record<string, string>>(empty)
   const [price, setPrice] = useState('')
@@ -43,8 +43,8 @@ export default function ProductForm() {
         .eq('id', id)
         .single()
       if (!p) return
-      setName({ ro: p.name_ro ?? '', en: p.name_en ?? '', hu: p.name_hu ?? '' })
-      setDescription({ ro: p.description_ro ?? '', en: p.description_en ?? '', hu: p.description_hu ?? '' });
+      setName({ ro: p.name_ro ?? '', en: p.name_en ?? '', ru: p.name_ru ?? '' })
+      setDescription({ ro: p.description_ro ?? '', en: p.description_en ?? '', ru: p.description_ru ?? '' });
        setPrice(String(p.price))
       setWeight(p.total_weight_g?.toString() ?? ''); setPieces(p.pieces?.toString() ?? '')
       setCategoryId(p.category_id ?? ''); setImageUrl(p.image_url ?? ''); setAvailable(p.is_available)
@@ -64,8 +64,8 @@ export default function ProductForm() {
     e.preventDefault()
     setErr('')
     const row = {
-      name_ro: name.ro, name_en: name.en || null, name_hu: name.hu || null,
-      description_ro: description.ro || null, description_en: description.en || null, description_hu: description.hu || null,
+      name_ro: name.ro, name_en: name.en || null, name_ru: name.ru || null,
+      description_ro: description.ro || null, description_en: description.en || null, description_ru: description.ru || null,
       price: Number(price),
       total_weight_g: weight ? Number(weight) : null, pieces: pieces ? Number(pieces) : null,
       category_id: categoryId || null, image_url: imageUrl || null, is_available: available,

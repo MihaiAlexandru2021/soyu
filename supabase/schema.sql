@@ -2,28 +2,28 @@
 -- SECURITATE: citirea e publică (meniul), scrierea doar pentru utilizatorii din tabela `admins`.
 -- Nu se stochează date personale ale clienților în această schema.
 
--- Limbi: ro (obligatoriu, fallback), en, hu
+-- Limbi: ro (obligatoriu, fallback), ru, en
 create table categories (
   id uuid primary key default gen_random_uuid(),
-  name_ro text not null, name_en text, name_hu text,
+  name_ro text not null, name_ru text, name_en text,
   sort_order int not null default 0
 );
 
 create table allergens (
   id serial primary key,
-  name_ro text not null unique, name_en text, name_hu text
+  name_ro text not null unique, name_ru text, name_en text
 );
 
 create table ingredients (
   id uuid primary key default gen_random_uuid(),
-  name_ro text not null unique, name_en text, name_hu text
+  name_ro text not null unique, name_ru text, name_en text
 );
 
 create table products (
   id uuid primary key default gen_random_uuid(),
   category_id uuid references categories(id) on delete set null,
-  name_ro text not null, name_en text, name_hu text,
-  description_ro text, description_en text, description_hu text,
+  name_ro text not null, name_ru text, name_en text,
+  description_ro text, description_ru text, description_en text,
   price numeric(8,2) not null check (price >= 0),
   total_weight_g int check (total_weight_g > 0),  -- gramaj total porție
   pieces int check (pieces > 0),                   -- nr. bucăți
@@ -78,21 +78,21 @@ end $$;
 create policy "admin sees self" on admins for select using (user_id = auth.uid());
 
 -- Alergeni UE (cei 14 din Reg. 1169/2011)
-insert into allergens (name_ro, name_en, name_hu) values
- ('Cereale cu gluten','Cereals containing gluten','Gluténtartalmú gabonák'),
- ('Crustacee','Crustaceans','Rákfélék'),
- ('Ouă','Eggs','Tojás'),
- ('Pește','Fish','Hal'),
- ('Arahide','Peanuts','Földimogyoró'),
- ('Soia','Soy','Szója'),
- ('Lapte','Milk','Tej'),
- ('Fructe cu coajă','Tree nuts','Diófélék'),
- ('Țelină','Celery','Zeller'),
- ('Muștar','Mustard','Mustár'),
- ('Susan','Sesame','Szezám'),
- ('Dioxid de sulf și sulfiți','Sulphur dioxide and sulphites','Kén-dioxid és szulfitok'),
- ('Lupin','Lupin','Csillagfürt'),
- ('Moluște','Molluscs','Puhatestűek');
+insert into allergens (name_ro, name_en, name_ru) values
+ ('Cereale cu gluten','Cereals containing gluten','Злаки, содержащие глютен'),
+ ('Crustacee','Crustaceans','Ракообразные'),
+ ('Ouă','Eggs','Яйца'),
+ ('Pește','Fish','Рыба'),
+ ('Arahide','Peanuts','Арахис'),
+ ('Soia','Soy','Соя'),
+ ('Lapte','Milk','Молоко'),
+ ('Fructe cu coajă','Tree nuts','Орехи'),
+ ('Țelină','Celery','Сельдерей'),
+ ('Muștar','Mustard','Горчица'),
+ ('Susan','Sesame','Кунжут'),
+ ('Dioxid de sulf și sulfiți','Sulphur dioxide and sulphites','Диоксид серы и сульфиты'),
+ ('Lupin','Lupin','Люпин'),
+ ('Moluște','Molluscs','Моллюски');
 
 -- Storage pentru poze
 insert into storage.buckets (id, name, public) values ('product-images','product-images', true)

@@ -1,6 +1,6 @@
 import { LANGS } from '../lib/i18n'
 
-// Câmpuri de formular pentru o valoare în ro/en/hu. values: { ro, en, hu }
+// Câmpuri de formular pentru o valoare în ro/ru/en. values: { ro, ru, en }
 export default function TrInputs({ label, values, onChange, multiline }: {
   label: string
   values: Record<string, string>
