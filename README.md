@@ -16,3 +16,14 @@ React + Vite + Supabase.
 - Meniu public: `/` (comutator RO/RU/EN, fallback pe RO dacă lipsește traducerea) · Admin: `/admin` (produse, categorii, ingrediente: nume și descriere în RO/RU/EN, gramaj, alergeni, poze)
 - Securitatea e dată de RLS: oricine citește meniul, doar utilizatorii din `admins` scriu.
 - Dezactivează înregistrarea publică în Supabase (Auth → Providers → Email → "Allow new users to sign up" off).
+
+## Vercel — variabile de mediu
+Setezi în Vercel → Settings → Environment Variables (apoi Redeploy; Vite le „coace" la build):
+
+| Nume (varianta 1) | Nume alternativ (dacă Vercel blochează/avertizează la varianta 1) |
+|---|---|
+| `VITE_SUPABASE_URL` | `SOYU_PUBLIC_SUPABASE_URL` |
+| `VITE_SUPABASE_ANON_KEY` | `SOYU_PUBLIC_SUPABASE_ANON` |
+
+Folosește un singur set. Valoarea e URL-ul proiectului și cheia **anon public** (publică prin design; datele sunt protejate de RLS).
+Nu pune niciodată cheia `service_role` în frontend. Doar prefixele `VITE_` și `SOYU_PUBLIC_` ajung în browser (vezi `vite.config.ts`).
