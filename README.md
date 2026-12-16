@@ -17,13 +17,8 @@ React + Vite + Supabase.
 - Securitatea e dată de RLS: oricine citește meniul, doar utilizatorii din `admins` scriu.
 - Dezactivează înregistrarea publică în Supabase (Auth → Providers → Email → "Allow new users to sign up" off).
 
-## Vercel — variabile de mediu
-Setezi în Vercel → Settings → Environment Variables (apoi Redeploy; Vite le „coace" la build):
-
-| Nume | Valoare |
-|---|---|
-| `SOYU_PUBLIC_SUPABASE_URL` | URL-ul proiectului Supabase |
-| `SOYU_PUBLIC_SUPABASE_ANON` | cheia **anon public** |
-
-Cheia anon e publică prin design; datele sunt protejate de RLS.
+## Vercel — fără variabile de mediu
+Configurarea publică (URL Supabase + cheia **publishable/anon**) e în `.env.production`, comis în repo; Vite o citește automat la build, deci nu setezi nimic în Vercel.
+Cheia publishable e publică prin design (ajunge oricum în browser); datele sunt protejate de RLS.
+Opțional, în Vercel poți seta `SOYU_PUBLIC_SITE_URL` (sau o adaugi în `.env.production`) pentru SEO (canonical, sitemap). Variabilele din Vercel au prioritate față de fișier.
 Nu pune niciodată cheia `service_role` în frontend. Doar prefixul `SOYU_PUBLIC_` ajunge în browser (vezi `vite.config.ts`).
