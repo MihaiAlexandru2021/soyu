@@ -14,7 +14,10 @@ export default function DishDetails({ p }: { p: Product }) {
         <section className="sy-block">
           <span className="ui-label">{t.ingredients}</span>
           <div className="ui-tags">
-            {ingredients.map((pi, i) => <span key={i} className="ui-tag">{tr(pi.ingredients, 'name', lang)}</span>)}
+            {ingredients.map((pi, i) => {
+              const qty = [pi.grams ? `${pi.grams} g` : '', tr(pi, 'qty_note', lang)].filter(Boolean).join(' · ')
+              return <span key={i} className="ui-tag">{tr(pi.ingredients, 'name', lang)}{qty && <span className="ui-muted"> · {qty}</span>}</span>
+            })}
           </div>
         </section>
       )}

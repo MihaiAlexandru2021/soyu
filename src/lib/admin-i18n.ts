@@ -20,7 +20,9 @@ const ro = {
   variantsTitle: 'Variante de porție (opțional)',
   variantsHint: 'Dacă nu adaugi variante, se afișează porția implicită (bucăți + preț de mai sus; bucățile sunt opționale, ex. băuturi sau deserturi).',
   pcsShort: 'Buc', weightG: 'Gramaj (g)', variant: 'Variantă', delVariant: 'Șterge varianta',
-  ingredientsTitle: 'Ingrediente (gramaj)', ingredientPh: '— ingredient —', ingredient: 'Ingredient', delIngredient: 'Șterge ingredientul',
+  qtyNotePh: (l: string) => `Notă cantitate ${l} (ex: 3 buc)`,
+  qtyHint: 'Gramajul poate rămâne gol dacă cantitatea e într-o notă (ex: „1 foaie”, „50–60 g”) sau nu e specificată.',
+  ingredientsTitle: 'Ingrediente (gramaj / cantitate)', ingredientPh: '— ingredient —', ingredient: 'Ingredient', delIngredient: 'Șterge ingredientul',
   allergens: 'Alergeni',
 }
 type Dict = typeof ro
@@ -43,7 +45,9 @@ const en: Dict = {
   variantsTitle: 'Portion variants (optional)',
   variantsHint: 'Without variants, the default portion is shown (pieces + price above; pieces are optional, e.g. drinks or desserts).',
   pcsShort: 'Pcs', weightG: 'Weight (g)', variant: 'Variant', delVariant: 'Delete variant',
-  ingredientsTitle: 'Ingredients (weight)', ingredientPh: '— ingredient —', ingredient: 'Ingredient', delIngredient: 'Delete ingredient',
+  qtyNotePh: (l) => `Quantity note ${l} (e.g. 3 pcs)`,
+  qtyHint: 'Weight can stay empty if the amount is in a note (e.g. “1 sheet”, “50–60 g”) or unspecified.',
+  ingredientsTitle: 'Ingredients (weight / amount)', ingredientPh: '— ingredient —', ingredient: 'Ingredient', delIngredient: 'Delete ingredient',
   allergens: 'Allergens',
 }
 const ru: Dict = {
@@ -65,7 +69,9 @@ const ru: Dict = {
   variantsTitle: 'Варианты порции (необязательно)',
   variantsHint: 'Без вариантов показывается порция по умолчанию (штуки + цена выше; штуки необязательны, например для напитков и десертов).',
   pcsShort: 'Шт', weightG: 'Вес (г)', variant: 'Вариант', delVariant: 'Удалить вариант',
-  ingredientsTitle: 'Ингредиенты (вес)', ingredientPh: '— ингредиент —', ingredient: 'Ингредиент', delIngredient: 'Удалить ингредиент',
+  qtyNotePh: (l) => `Примечание о количестве ${l} (напр. 3 шт)`,
+  qtyHint: 'Вес можно не указывать, если количество в примечании (напр. «1 лист», «50–60 г») или не указано.',
+  ingredientsTitle: 'Ингредиенты (вес / количество)', ingredientPh: '— ингредиент —', ingredient: 'Ингредиент', delIngredient: 'Удалить ингредиент',
   allergens: 'Аллергены',
 }
 const A = { ro, en, ru }

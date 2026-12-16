@@ -48,7 +48,8 @@ create table product_variants (
 create table product_ingredients (
   product_id uuid references products(id) on delete cascade,
   ingredient_id uuid references ingredients(id) on delete restrict,
-  grams numeric(7,1) not null check (grams > 0),
+  grams numeric(7,1) check (grams > 0),            -- poate lipsi (cantitate nespecificată sau exprimată în notă)
+  qty_note_ro text, qty_note_ru text, qty_note_en text, -- ex: '1 foaie', '3 buc', '50–60 g'
   primary key (product_id, ingredient_id)
 );
 

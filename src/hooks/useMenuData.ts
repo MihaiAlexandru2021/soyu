@@ -14,7 +14,7 @@ function load(): Promise<MenuData> {
         supabase.from('categories').select('*').order('sort_order'),
         supabase
           .from('products')
-          .select('*, product_variants(*), product_ingredients(grams, ingredients(*)), product_allergens(allergens(*))')
+          .select('*, product_variants(*), product_ingredients(grams, qty_note_ro, qty_note_ru, qty_note_en, ingredients(*)), product_allergens(allergens(*))')
           .eq('is_available', true)
           .order('sort_order'),
       ])

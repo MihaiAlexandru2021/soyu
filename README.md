@@ -3,7 +3,10 @@
 React + Vite + Supabase.
 
 ## Setup
-1. Creează proiectul în Supabase, rulează `supabase/schema.sql` în SQL Editor.
+1. Creează proiectul în Supabase și rulează în SQL Editor, în ordine:
+   - `supabase/schema.sql` (instalare nouă) — sau, dacă ai rulat deja o versiune mai veche, doar `supabase/migrations/002_optional_quantities.sql`;
+   - Nu ești sigur ce versiune ai rulat? Rulează `supabase/check_db.sql` (doar citește). Dacă lipsește ceva și nu ai date de păstrat, `supabase/reset_dev.sql` (șterge tot!) apoi `schema.sql` de la capăt;
+   - `supabase/seed_menu.sql` (opțional): cele 19 produse din cartea tehnică, în RO/RU/EN, fără poze. Vezi `supabase/SEED_NOTES.md` pentru ce trebuie confirmat.
 2. Authentication → Users → creează un utilizator admin (email + parolă), apoi în SQL Editor:
    `insert into admins (user_id) select id from auth.users where email = '<EMAIL_ADMIN>';`
 3. `cp .env.example .env` și completează `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` (doar cheia anon!).
