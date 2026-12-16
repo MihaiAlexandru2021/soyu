@@ -22,20 +22,20 @@ body { margin: 0; background: var(--surface); color: var(--on-surface); font-fam
 .ui-stack-sm { display: flex; flex-direction: column; gap: var(--s-2) }
 .ui-muted { color: var(--on-variant) }
 .ui-hint { font-size: 12px; line-height: 18px; color: var(--outline) }
-.ui-display { font-family: var(--font-display); font-weight: 600; letter-spacing: .25px }
+.ui-display { font-family: var(--font-display); font-weight: 400; letter-spacing: .25px }
 
 /* ---- header / footer aplicație ---- */
 .ui-header { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-5) var(--s-4) var(--s-4); border-bottom: 1px solid var(--line) }
 .ui-brand { display: flex; align-items: center; gap: var(--s-3); min-width: 0 }
 .ui-brand img { height: 64px; width: auto; object-fit: contain; flex: none }
-.ui-brand h1 { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 34px; letter-spacing: .25px }
+.ui-brand h1 { font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 34px; letter-spacing: .25px }
 .ui-brand p { font-size: 12px; line-height: 18px; color: var(--on-variant) }
 .ui-footer { padding: var(--s-5) var(--s-4); border-top: 1px solid var(--line); text-align: center; font-size: 12px; line-height: 18px; color: var(--outline) }
 
 /* ---- titlu de pagină ---- */
 .ui-pagehead { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap }
-.ui-pagehead h2 { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 26px; letter-spacing: .15px }
-.ui-section-title { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px }
+.ui-pagehead h2 { font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 26px; letter-spacing: .15px }
+.ui-section-title { font-family: var(--font-display); font-weight: 400; font-size: 18px; line-height: 24px }
 
 /* ---- butoane ---- */
 .ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); padding: 6px 14px; border: 1px solid var(--primary); border-radius: var(--r-sm); background: var(--primary); color: var(--on-primary); font-weight: 500; text-decoration: none; cursor: pointer; transition: filter var(--t-fast), background var(--t-fast) }
@@ -81,7 +81,8 @@ body { margin: 0; background: var(--surface); color: var(--on-surface); font-fam
 .ui-tags { display: flex; flex-wrap: wrap; gap: var(--s-2) }
 .ui-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px }
 .ui-chip { border: 1px solid var(--line); background: var(--surface-low); border-radius: var(--r-sm); padding: 2px 12px; font-size: 12px; cursor: pointer }
-.ui-chip[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary) }
+.ui-chip { color: var(--on-surface) }
+.ui-chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
 
 /* ---- tab-uri (și link-uri de navigație) ---- */
 .ui-tabs-bar { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); padding: var(--s-3) var(--s-4) 0 }
@@ -89,8 +90,8 @@ body { margin: 0; background: var(--surface); color: var(--on-surface); font-fam
 .ui-tabs::-webkit-scrollbar { display: none }
 .ui-tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 0 0 12px; color: var(--on-variant); font-weight: 500; white-space: nowrap; cursor: pointer; text-decoration: none; transition: color var(--t-fast) }
 .ui-tab:hover { color: var(--on-surface) }
-.ui-tab[aria-selected='true'], .ui-tab.active { color: var(--primary); border-bottom-color: var(--primary) }
-.ui-tab:focus-visible { outline: none; color: var(--primary) }
+.ui-tab[aria-selected='true'], .ui-tab.active { color: var(--accent); border-bottom-color: var(--accent) }
+.ui-tab:focus-visible { outline: none; color: var(--accent) }
 .ui-tabs .ui-push { margin-left: auto }
 
 /* ---- tabel ---- */
@@ -102,7 +103,7 @@ body { margin: 0; background: var(--surface); color: var(--on-surface); font-fam
 .ui-table tbody tr:hover { background: var(--surface-mid) }
 .ui-table .ui-num { font-family: var(--font-price); font-variant-numeric: tabular-nums; white-space: nowrap }
 .ui-table .ui-actions { text-align: right; white-space: nowrap }
-.ui-link { color: var(--primary); font-weight: 500; text-decoration: none }
+.ui-link { color: var(--accent); font-weight: 500; text-decoration: none }
 .ui-link:hover { text-decoration: underline }
 .ui-thumb { width: 48px; height: 48px; border-radius: var(--r-sm); object-fit: cover; border: 1px solid var(--line); background: var(--surface-high); display: block }
 

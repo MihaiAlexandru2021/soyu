@@ -1,25 +1,23 @@
-import { LANGS, useLang, useT } from '../lib/i18n'
-import { AppHeader, Select } from '../ui'
+import { useT } from '../lib/i18n'
+import LangSwitch from './LangSwitch'
 
-export function LangSelect() {
-  const { lang, setLang } = useLang()
+// Antetul meniului public: comutator limbă + wordmark SOYU + script. `compact` = fără script (pagina de produs).
+export default function Hero({ compact }: { compact?: boolean }) {
   const t = useT()
   return (
-    <Select aria-label={t.langLabel} value={lang} onChange={(e) => setLang(e.target.value as typeof lang)}>
-      {LANGS.map((l) => <option key={l} value={l}>{l.toUpperCase()}</option>)}
-    </Select>
+    <header className={compact ? 'hero hero--compact' : 'hero'}>
+      <LangSwitch />
+      <h1 className="wordmark">SOYU</h1>
+      <div className="wm-sub"><span />RESTAURANT<span /></div>
+      {!compact && <p className="script">{t.welcome}</p>}
+    </header>
   )
-}
-
-export default function MenuHeader() {
-  const t = useT()
-  return <AppHeader title={t.title} subtitle={t.subtitle} right={<LangSelect />} />
 }
 
 export function MenuFooter() {
   const t = useT()
   return (
-    <footer className="ui-footer">
+    <footer className="sy-footer">
       <p>{t.footerLeft}</p>
       <p>{t.footerRight}</p>
     </footer>

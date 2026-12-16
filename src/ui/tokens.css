@@ -18,9 +18,26 @@
   /* spațiere (scară) */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
   /* fonturi */
-  --font-body: 'Outfit', 'Inter', system-ui, sans-serif;
-  --font-display: 'Cinzel', Georgia, serif;
-  --font-price: 'IBM Plex Mono', ui-monospace, monospace;
+  /* fonturi self-hosted (src/fonts.ts): Forum titluri, Jost interfață, Cormorant descrieri, Marck Script accent */
+  --font-body: 'Jost', system-ui, sans-serif;
+  --font-display: 'Forum', 'Times New Roman', serif;
+  --font-price: 'Jost', system-ui, sans-serif;
+  --font-text: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Marck Script', cursive;
+  /* accent (taburi active, chip-uri, linkuri) și culoarea prețului; tema dark le suprascrie */
+  --accent: var(--primary); --on-accent: var(--on-primary); --price: var(--primary);
   /* mișcare */
   --t-fast: 120ms ease-out; --t-enter: 220ms cubic-bezier(.2, 0, 0, 1);
+}
+
+/* Tema închisă a meniului public (culori eșantionate din posterele SOYU). Se activează prin
+   body.theme-dark (componenta Backdrop). Adminul rămâne pe tema deschisă. */
+body.theme-dark {
+  --primary: #9b2527; --on-primary: #f2dcc1;
+  --accent: #d5b191; --on-accent: #1a0d08; --price: #dab596;
+  --surface: #120b09; --surface-low: rgba(14, 8, 7, .78); --surface-mid: rgba(44, 24, 17, .85); --surface-high: rgba(66, 38, 27, .9);
+  --on-surface: #f2dcc1; --on-variant: #e4cdb2; --outline: #bd9879;
+  --line: rgba(213, 177, 145, .22);
+  --secondary: #dab596; --danger: #e0606a; --danger-bg: rgba(224, 96, 106, .16);
+  background: #0a0605;
 }

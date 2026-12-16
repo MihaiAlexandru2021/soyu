@@ -18,10 +18,12 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
     e.preventDefault()
     const row = { name_ro: val.ro.trim(), name_en: val.en.trim() || null, name_ru: val.ru.trim() || null }
     if (!row.name_ro) return
+    const norm = (x: string) => x.trim().toLowerCase()
+    if (rows.some((r) => r.id !== editId && norm(r.name_ro) === norm(row.name_ro))) return alert(a.duplicate) // nume unic, fără diferență de majuscule
     const { error } = editId !== null
       ? await supabase.from(table).update(row).eq('id', editId)
       : await supabase.from(table).insert(row)
-    if (error) return alert(error.message)
+    if (error) return alert(error.code === '23505' ? a.duplicate : error.message)
     setVal({ ro: '', en: '', ru: '' }); setEditId(null); load()
   }
   async function del(id: string | number) {

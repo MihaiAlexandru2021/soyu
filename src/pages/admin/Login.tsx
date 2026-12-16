@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { Alert, AppHeader, Button, Card, Field, Input } from '../../ui'
-import { LangSelect } from '../../components/MenuHeader'
+import LangSelect from '../../components/LangSelect'
 import { useA } from '../../lib/admin-i18n'
 
 export default function Login() {

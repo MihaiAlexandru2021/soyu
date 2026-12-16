@@ -19,6 +19,11 @@ create table ingredients (
   name_ro text not null unique, name_ru text, name_en text
 );
 
+-- Nume unice, indiferent de majuscule/spații (ingredients/allergens au și UNIQUE exact pe name_ro)
+create unique index categories_name_ro_uq  on categories  (lower(btrim(name_ro)));
+create unique index ingredients_name_ro_uq on ingredients (lower(btrim(name_ro)));
+create unique index allergens_name_ro_uq   on allergens   (lower(btrim(name_ro)));
+
 create table products (
   id uuid primary key default gen_random_uuid(),
   category_id uuid references categories(id) on delete set null,

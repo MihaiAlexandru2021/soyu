@@ -1,9 +1,10 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 
 // Fundalul meniului public: textură neagră discretă (se repetă fără cusătură), pagodă cu soare roșu,
 // crenguță de sakura și panou de scânduri. Totul e decor (aria-hidden), fix în spatele conținutului.
+// Activează tema închisă (body.theme-dark) din ui/tokens.css; useLayoutEffect = fără licărire de temă deschisă.
 export default function Backdrop() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.add('theme-dark')
     return () => document.body.classList.remove('theme-dark')
   }, [])

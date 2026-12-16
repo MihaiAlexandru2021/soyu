@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import type { Product } from '../lib/types'
 import { tr, useLang, useT } from '../lib/i18n'
 import { dishView, fmtPrice, portionText } from '../lib/dish'
@@ -10,6 +10,38 @@ export default function DishSheet({ p, variantId, onClose }: { p: Product; varia
   const { lang } = useLang()
   const t = useT()
   const { price, pieces, grams } = dishView(p, variantId)
+  const sheet = useRef<HTMLDivElement>(null)
+  const scrim = useRef<HTMLDivElement>(null)
+  const drag = useRef({ y0: 0, t0: 0, dy: 0, on: false })
+
+  // Tragi de mâner în jos: foaia urmărește degetul treptat; la eliberare se închide (tras mult sau fling) sau revine.
+  const setPos = (dy: number, animate: boolean) => {
+    const el = sheet.current, sc = scrim.current
+    if (!el || !sc) return
+    el.style.transition = animate ? 'transform 220ms cubic-bezier(.2,0,0,1)' : 'none'
+    sc.style.transition = animate ? 'opacity 220ms' : 'none'
+    el.style.transform = `translateY(${dy}px)`
+    sc.style.opacity = String(Math.max(0, 1 - dy / (el.offsetHeight || 1)))
+  }
+  const onDown = (e: React.PointerEvent) => {
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drag.current = { y0: e.clientY, t0: performance.now(), dy: 0, on: true }
+  }
+  const onMove = (e: React.PointerEvent) => {
+    const d = drag.current
+    if (!d.on) return
+    d.dy = Math.max(0, e.clientY - d.y0)
+    setPos(d.dy, false)
+  }
+  const onUp = () => {
+    const d = drag.current
+    if (!d.on) return
+    d.on = false
+    const h = sheet.current?.offsetHeight ?? 600
+    const v = d.dy / Math.max(1, performance.now() - d.t0) // px/ms
+    if (d.dy > h * 0.3 || (d.dy > 30 && v > 0.6)) { setPos(h, true); setTimeout(onClose, 200) }
+    else setPos(0, true)
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -22,9 +54,11 @@ export default function DishSheet({ p, variantId, onClose }: { p: Product; varia
   const desc = tr(p, 'description', lang)
   return (
     <div className="sy-sheet-root" role="dialog" aria-modal="true" aria-labelledby="sy-sheet-title">
-      <div className="sy-scrim" onClick={onClose} />
-      <div className="sy-sheet">
-        <div className="sy-handle" />
+      <div ref={scrim} className="sy-scrim" onClick={onClose} />
+      <div ref={sheet} className="sy-sheet">
+        <div className="sy-grab" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+          <div className="sy-handle" />
+        </div>
         <div className="sy-sheet-scroll">
           {p.image_url && <img className="sy-sheet-img" src={p.image_url} alt={tr(p, 'name', lang)} />}
           <div className="sy-block-plain">

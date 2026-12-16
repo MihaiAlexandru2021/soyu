@@ -4,7 +4,8 @@ import { envOk } from '../lib/supabase'
 import { tr, useLang, useT } from '../lib/i18n'
 import { dishView, fmtPrice, portionText } from '../lib/dish'
 import { useMenuData } from '../hooks/useMenuData'
-import MenuHeader, { MenuFooter } from '../components/MenuHeader'
+import Hero, { MenuFooter } from '../components/MenuHeader'
+import Backdrop from '../components/Backdrop'
 import { AdminBarIfFromAdmin } from '../components/AdminNav'
 import DishDetails from '../components/DishDetails'
 import { Alert, Icon, LinkButton } from '../ui'
@@ -27,15 +28,16 @@ export default function ProductDetail() {
 
   return (
     <div className="sy">
-      <div className="ui-page">
-        <MenuHeader />
+      <Backdrop />
+      <div className="sy-wrap">
         <AdminBarIfFromAdmin />
+        <Hero compact />
         <nav className="sy-crumbs" aria-label={t.back}>
           <Link to="/" className="sy-back"><Icon name="back" size={20} /><span>{t.back}</span></Link>
           {cat && <span className="ui-label">{tr(cat, 'name', lang)}</span>}
         </nav>
 
-        <main className="ui-main">
+        <main className="sy-main">
           {!data ? <p className="ui-muted">{t.loading}</p> : !p ? <p className="ui-muted">{t.notFound}</p> : (
             <>
               <article className="sy-detail">

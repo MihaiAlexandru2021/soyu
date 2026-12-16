@@ -3,7 +3,7 @@ import { Navigate, Outlet } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { Alert, AppHeader, Button } from '../../ui'
 import { AdminNav, signOutAdmin } from '../../components/AdminNav'
-import { LangSelect } from '../../components/MenuHeader'
+import LangSelect from '../../components/LangSelect'
 import { useA } from '../../lib/admin-i18n'
 
 // Gardă UI. Securitatea reală este în RLS (is_admin()) — aici doar UX.
