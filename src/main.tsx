@@ -8,6 +8,7 @@ import Products from './pages/admin/Products'
 import ProductForm from './pages/admin/ProductForm'
 import Lookups from './pages/admin/Lookups'
 import { LangProvider } from './lib/i18n'
+import './fonts'
 import './styles.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

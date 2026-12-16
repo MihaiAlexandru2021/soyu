@@ -4,6 +4,7 @@ import type { Category, Product } from '../lib/types'
 import { tr, useLang, useT } from '../lib/i18n'
 import { envOk } from '../lib/supabase'
 import LangSwitch from '../components/LangSwitch'
+import Backdrop from '../components/Backdrop'
 
 export default function Menu() {
   const [cats, setCats] = useState<Category[]>([])
@@ -36,17 +37,28 @@ export default function Menu() {
   if (!envOk) return <p className="err container">Lipsește configurarea Supabase: completează VITE_SUPABASE_URL și VITE_SUPABASE_ANON_KEY în .env și repornește `npm run dev`.</p>
   if (err) return <div className="container"><p className="err">{t.error}</p><pre className="err">{err}</pre></div>
 
+  const shown = cats.filter((c) => products.some((p) => p.category_id === c.id))
+
   return (
-    <main className="container">
-      <header className="brand">
-        <img src="/brand/logo-horizontal.svg" alt="Soyu" />
+    <>
+    <Backdrop />
+    <main className="container menu">
+      <header className="hero">
         <LangSwitch />
+        <h1 className="wordmark">SOYU</h1>
+        <div className="wm-sub"><span />RESTAURANT<span /></div>
+        <p className="script">{t.welcome}</p>
       </header>
+      {shown.length > 1 && (
+        <nav className="catnav" aria-label={t.menu}>
+          {shown.map((c) => <a key={c.id} href={`#cat-${c.id}`}>{tr(c, 'name', lang)}</a>)}
+        </nav>
+      )}
       {cats.map((cat) => {
         const items = products.filter((p) => p.category_id === cat.id)
         if (!items.length) return null
         return (
-          <section key={cat.id}>
+          <section key={cat.id} id={`cat-${cat.id}`}>
             <h2>{tr(cat, 'name', lang)}</h2>
             <div className="grid">
               {items.map((p) => {
@@ -101,5 +113,6 @@ export default function Menu() {
         )
       })}
     </main>
+    </>
   )
 }

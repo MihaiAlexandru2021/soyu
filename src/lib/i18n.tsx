@@ -19,8 +19,8 @@ export function tr(row: any, field: string, lang: Lang): string {
 }
 
 const UI = {
-  ro: { ingredients: 'Ingrediente', allergens: 'Alergeni', pcs: 'buc', error: 'Nu am putut încărca meniul.' },
-  en: { ingredients: 'Ingredients', allergens: 'Allergens', pcs: 'pcs', error: 'Could not load the menu.' },
-  ru: { ingredients: 'Состав', allergens: 'Аллергены', pcs: 'шт', error: 'Не удалось загрузить меню.' },
+  ro: { ingredients: 'Ingrediente', allergens: 'Alergeni', pcs: 'buc', welcome: 'Bine ați venit', menu: 'Meniu', error: 'Nu am putut încărca meniul.' },
+  en: { ingredients: 'Ingredients', allergens: 'Allergens', pcs: 'pcs', welcome: 'Welcome', menu: 'Menu', error: 'Could not load the menu.' },
+  ru: { ingredients: 'Состав', allergens: 'Аллергены', pcs: 'шт', welcome: 'Добро пожаловать', menu: 'Меню', error: 'Не удалось загрузить меню.' },
 }
 export const useT = () => UI[useLang().lang]

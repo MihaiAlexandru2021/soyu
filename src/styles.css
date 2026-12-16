@@ -1,27 +1,103 @@
-/* Paletă derivată din logo: sos de soia (maro închis), chihlimbar, auriu, crem */
+/* ---------- Fonturi (vezi src/fonts.ts) ----------
+   Forum            -> titluri / wordmark (capitale romane evazate, ca în postere)
+   Jost             -> interfață, etichete spațiate, prețuri (sans geometric ușor)
+   Cormorant Garamond -> descrieri (serif fin)
+   Marck Script     -> accent caligrafic ("Bine ați venit")                                  */
 :root {
+  --font-display: 'Forum', 'Times New Roman', serif;
+  --font-ui: 'Jost', system-ui, sans-serif;
+  --font-text: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Marck Script', cursive;
+
+  /* admin (deschis) */
   --bg: #f4efe7; --surface: #fffdf9; --ink: #1c0a04; --muted: #6b5a50;
   --gold: #b8913a; --amber: #c8731f; --line: #e6ddd0; --danger: #b00020;
 }
+/* Tema închisă a meniului public — culori eșantionate din posterele SOYU */
+body.theme-dark {
+  --bg: #0a0605; --surface: rgba(14, 8, 7, .78); --ink: #f2dcc1; --muted: #bd9879;
+  --gold: #d5b191; --amber: #dab596; --line: rgba(213, 177, 145, .22); --danger: #e0606a;
+  --red: #9b2527; --red-sun: #b21418;
+}
+
 * { box-sizing: border-box }
-body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink) }
+html { scroll-behavior: smooth; scroll-padding-top: 64px }
+body { margin: 0; font-family: var(--font-ui); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
 .container { max-width: 960px; margin: 0 auto; padding: 16px }
 .narrow { max-width: 360px }
-.brand { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 }
-.brand img { height: 44px }
 .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap }
-h2 { font-family: 'Marcellus', Georgia, serif; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--gold); padding-bottom: 6px }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; cursor: pointer }
-.card img { width: 100%; height: 160px; object-fit: cover; border-radius: 10px }
-.card h3 { margin: 8px 0 }
-.card strong { color: var(--amber) }
-.details { border-top: 1px solid var(--line); margin-top: 8px; font-size: .9rem }
-.chips { display: flex; gap: 6px; margin: 6px 0 }
-.chip { border: 1px solid var(--gold); background: transparent; border-radius: 999px; padding: 4px 12px; cursor: pointer }
-.chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink) }
-.form { display: flex; flex-direction: column; gap: 10px; max-width: 640px; margin: 0 auto; padding: 16px }
-.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400 }
+h2 { letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--gold); padding-bottom: 6px }
 input, select, textarea, button { padding: 8px; font: inherit }
 table { width: 100%; border-collapse: collapse } td, th { padding: 6px; border-bottom: 1px solid var(--line); text-align: left }
 .err { color: var(--danger) }
+.form { display: flex; flex-direction: column; gap: 10px; max-width: 640px; margin: 0 auto; padding: 16px }
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px }
+
+/* ---------- Fundal fix, în spatele conținutului ---------- */
+.backdrop {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: #0a0605 url(/bg/texture.webp) repeat 0 0 / 768px 768px;   /* se repetă fără cusătură pe orice axă */
+}
+.bd-pagoda {
+  position: absolute; top: 3vh; right: clamp(-22vw, calc(50vw - 640px), 4vw); width: clamp(340px, 92vw, 640px); opacity: .62;
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 94%); mask-image: linear-gradient(to bottom, #000 58%, transparent 94%);
+}
+.bd-sakura {
+  position: absolute; top: -2vh; left: -8vw; width: clamp(360px, 105vw, 760px); opacity: .85;
+  -webkit-mask-image: radial-gradient(120% 120% at 0% 0%, #000 45%, transparent 78%); mask-image: radial-gradient(120% 120% at 0% 0%, #000 45%, transparent 78%);
+}
+.bd-slats {   /* panou de scânduri verticale, cu lumină caldă la bază */
+  position: absolute; left: 0; top: 0; bottom: 0; width: clamp(26px, 6vw, 88px); opacity: .6;
+  background:
+    linear-gradient(0deg, rgba(255, 150, 70, .30), transparent 55%),
+    repeating-linear-gradient(90deg, #3a1710 0 9px, #8a4128 9px 11px, #4c2014 11px 17px, #0b0504 17px 20px);
+  -webkit-mask-image: linear-gradient(to right, #000 62%, transparent), linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, #000 62%, transparent), linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+  mask-composite: intersect;
+}
+.bd-vignette { position: absolute; inset: 0; background: radial-gradient(120% 85% at 50% 30%, transparent 45%, rgba(0, 0, 0, .6)) }
+
+/* ---------- Meniu public ---------- */
+.menu { position: relative; padding-bottom: 80px }
+.hero { text-align: center; padding: 8px 0 18px }
+.wordmark { margin: 28px 0 0; font-size: clamp(3.2rem, 14vw, 5.4rem); letter-spacing: .14em; padding-left: .14em; color: var(--ink); text-shadow: 0 2px 24px #000 }
+.wm-sub { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; font-size: .78rem; letter-spacing: .5em; color: var(--muted); font-weight: 300 }
+.wm-sub span { flex: 0 1 70px; height: 1px; background: var(--gold); opacity: .6 }
+.script { font-family: var(--font-script); font-size: clamp(1.5rem, 6vw, 2.1rem); color: var(--gold); margin: 18px 0 0; text-shadow: 0 2px 16px #000 }
+
+.langsw { display: flex; justify-content: flex-end; gap: 2px }
+.langsw button { background: none; border: 0; border-bottom: 1px solid transparent; color: var(--muted); letter-spacing: .22em; font-size: .75rem; padding: 6px 8px; cursor: pointer; font-weight: 400 }
+.langsw button.on { color: var(--ink); border-bottom-color: var(--gold) }
+
+.catnav {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 22px; overflow-x: auto; padding: 12px 16px; margin: 0 -16px;
+  background: rgba(10, 6, 5, .82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.catnav::-webkit-scrollbar { display: none }
+.catnav a:first-child { margin-left: auto } .catnav a:last-child { margin-right: auto }   /* centrat, dar derulabil fără a tăia începutul */
+.catnav a { color: var(--muted); text-decoration: none; white-space: nowrap; font-family: var(--font-display); letter-spacing: .14em; text-transform: uppercase; font-size: .88rem; padding-bottom: 3px; border-bottom: 1px solid transparent }
+.catnav a:hover, .catnav a:focus-visible { color: var(--ink); border-bottom-color: var(--gold); outline: none }
+
+.menu h2 { color: var(--gold); text-align: center; border: 0; margin: 40px 0 16px; letter-spacing: .26em; font-size: 1.25rem }
+.menu h2::before, .menu h2::after { content: ''; display: inline-block; width: 36px; height: 1px; background: var(--gold); opacity: .55; vertical-align: middle; margin: 0 14px }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; cursor: pointer; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); transition: border-color .2s }
+.card:hover { border-color: var(--gold) }
+.card img { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; margin-bottom: 8px }
+.card h3 { margin: 0; font-size: 1.28rem; letter-spacing: .04em; color: var(--ink) }
+.card strong { font-family: var(--font-ui); font-weight: 500; color: var(--amber); white-space: nowrap; letter-spacing: .04em }
+.card small { display: block; margin-top: 2px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; font-size: .7rem; font-weight: 400 }
+.card p { font-family: var(--font-text); font-weight: 500; font-size: 1.12rem; line-height: 1.35; margin: 8px 0 0; color: #e4cdb2 }
+.details { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 8px; font-size: .92rem; font-weight: 300 }
+.details h4 { font-family: var(--font-display); font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 6px 0 2px; font-size: .9rem }
+.details ul { margin: 4px 0 8px; padding-left: 18px; color: #e4cdb2 }
+.details .allergens { font-family: var(--font-ui); font-size: .85rem; color: var(--muted); margin: 6px 0 0 }
+.details .allergens b { color: var(--ink); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem }
+.chips { display: flex; gap: 6px; margin: 8px 0 }
+.chip { border: 1px solid var(--gold); background: transparent; color: var(--ink); border-radius: 999px; padding: 4px 14px; cursor: pointer; font-size: .85rem }
+.chip.on { background: var(--gold); color: #1a0d08; border-color: var(--gold) }
+@media (min-width: 900px) { .menu { padding-left: 96px; padding-right: 16px } }
