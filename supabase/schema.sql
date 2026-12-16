@@ -26,7 +26,7 @@ create table products (
   description_ro text, description_ru text, description_en text,
   price numeric(8,2) not null check (price >= 0),
   total_weight_g int check (total_weight_g > 0),  -- gramaj total porție
-  pieces int not null default 8 check (pieces > 0), -- nr. bucăți implicit (dacă nu există variante)
+  pieces int default 8 check (pieces > 0),         -- nr. bucăți implicit (dacă nu există variante); NULL = nu se afișează
   image_url text,
   is_available boolean not null default true,
   sort_order int not null default 0,
@@ -48,7 +48,8 @@ create table product_variants (
 create table product_ingredients (
   product_id uuid references products(id) on delete cascade,
   ingredient_id uuid references ingredients(id) on delete restrict,
-  grams numeric(7,1) not null check (grams > 0),
+  grams numeric(7,1) check (grams > 0),            -- poate lipsi (cantitate nespecificată sau exprimată în notă)
+  qty_note_ro text, qty_note_ru text, qty_note_en text, -- ex: '1 foaie', '3 buc', '50–60 g'
   primary key (product_id, ingredient_id)
 );
 

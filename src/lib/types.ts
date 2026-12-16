@@ -15,6 +15,6 @@ export type Product = T & {
   is_available: boolean
   sort_order: number
   product_variants?: { id: string; pieces: number; price: number; total_weight_g: number | null; sort_order: number }[]
-  product_ingredients?: { grams: number; ingredients: T }[]
+  product_ingredients?: { grams: number | null; qty_note_ro: string | null; qty_note_ru: string | null; qty_note_en: string | null; ingredients: T }[]
   product_allergens?: { allergens: T & { id: number } }[]
 }

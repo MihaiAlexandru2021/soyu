@@ -4,7 +4,7 @@ import { supabase } from '../../lib/supabase'
 import TrInputs from '../../components/TrInputs'
 import type { Allergen, Category, Ingredient } from '../../lib/types'
 
-type Line = { ingredient_id: string; grams: string }
+type Line = { ingredient_id: string; grams: string; note_ro: string; note_ru: string; note_en: string }
 type Variant = { pieces: string; price: string; weight: string }
 
 export default function ProductForm() {
@@ -19,7 +19,7 @@ export default function ProductForm() {
   const [description, setDescription] = useState<Record<string, string>>(empty)
   const [price, setPrice] = useState('')
   const [weight, setWeight] = useState('')
-  const [pieces, setPieces] = useState('')
+  const [pieces, setPieces] = useState(id ? '' : '8')
   const [categoryId, setCategoryId] = useState('')
   const [imageUrl, setImageUrl] = useState('')
   const [available, setAvailable] = useState(true)
@@ -41,7 +41,7 @@ export default function ProductForm() {
       if (!id) return
       const { data: p } = await supabase
         .from('products')
-        .select('*, product_ingredients(ingredient_id, grams), product_allergens(allergen_id), product_variants(pieces, price, total_weight_g, sort_order)')
+        .select('*, product_ingredients(ingredient_id, grams, qty_note_ro, qty_note_ru, qty_note_en), product_allergens(allergen_id), product_variants(pieces, price, total_weight_g, sort_order)')
         .eq('id', id)
         .single()
       if (!p) return
@@ -50,7 +50,7 @@ export default function ProductForm() {
        setPrice(String(p.price))
       setWeight(p.total_weight_g?.toString() ?? ''); setPieces(p.pieces?.toString() ?? '')
       setCategoryId(p.category_id ?? ''); setImageUrl(p.image_url ?? ''); setAvailable(p.is_available)
-      setLines(p.product_ingredients.map((x: any) => ({ ingredient_id: x.ingredient_id, grams: String(x.grams) })))
+      setLines(p.product_ingredients.map((x: any) => ({ ingredient_id: x.ingredient_id, grams: x.grams == null ? '' : String(x.grams), note_ro: x.qty_note_ro ?? '', note_ru: x.qty_note_ru ?? '', note_en: x.qty_note_en ?? '' })))
       setVariants(p.product_variants.sort((a: any, b: any) => a.pieces - b.pieces).map((x: any) => ({ pieces: String(x.pieces), price: String(x.price), weight: x.total_weight_g?.toString() ?? '' })))
       setAllergenIds(p.product_allergens.map((x: any) => x.allergen_id))
     })()
@@ -70,7 +70,7 @@ export default function ProductForm() {
       name_ro: name.ro, name_en: name.en || null, name_ru: name.ru || null,
       description_ro: description.ro || null, description_en: description.en || null, description_ru: description.ru || null,
       price: Number(price),
-      total_weight_g: weight ? Number(weight) : null, pieces: pieces ? Number(pieces) : 8,
+      total_weight_g: weight ? Number(weight) : null, pieces: pieces ? Number(pieces) : null,
       category_id: categoryId || null, image_url: imageUrl || null, is_available: available,
     }
     let pid = id
@@ -91,10 +91,10 @@ export default function ProductForm() {
       if (error) return setErr(error.message)
     }
     await supabase.from('product_allergens').delete().eq('product_id', pid!)
-    const valid = lines.filter((l) => l.ingredient_id && Number(l.grams) > 0)
+    const valid = lines.filter((l) => l.ingredient_id)
     if (valid.length) {
       const { error } = await supabase.from('product_ingredients')
-        .insert(valid.map((l) => ({ product_id: pid, ingredient_id: l.ingredient_id, grams: Number(l.grams) })))
+        .insert(valid.map((l) => ({ product_id: pid, ingredient_id: l.ingredient_id, grams: Number(l.grams) > 0 ? Number(l.grams) : null, qty_note_ro: l.note_ro || null, qty_note_ru: l.note_ru || null, qty_note_en: l.note_en || null })))
       if (error) return setErr(error.message)
     }
     if (allergenIds.length) {
@@ -113,7 +113,7 @@ export default function ProductForm() {
       <div className="row">
         <input type="number" step="0.01" placeholder="Preț (lei)" value={price} onChange={(e) => setPrice(e.target.value)} required />
         <input type="number" placeholder="Gramaj total (g)" value={weight} onChange={(e) => setWeight(e.target.value)} />
-        <input type="number" placeholder="Bucăți (implicit 8)" value={pieces} onChange={(e) => setPieces(e.target.value)} />
+        <input type="number" placeholder="Bucăți (gol = nu se afișează)" value={pieces} onChange={(e) => setPieces(e.target.value)} />
       </div>
       <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
         <option value="">— Categorie —</option>
@@ -135,7 +135,7 @@ export default function ProductForm() {
       ))}
       <button type="button" onClick={() => setVariants([...variants, { pieces: '', price: '', weight: '' }])}>+ Variantă</button>
 
-      <h3>Ingrediente (gramaj)</h3>
+      <h3>Ingrediente (gramaj / cantitate)</h3>
       {lines.map((l, i) => (
         <div className="row" key={i}>
           <select value={l.ingredient_id} onChange={(e) => setLines(lines.map((x, j) => j === i ? { ...x, ingredient_id: e.target.value } : x))}>
@@ -144,9 +144,14 @@ export default function ProductForm() {
           </select>
           <input type="number" step="0.1" placeholder="g" value={l.grams} onChange={(e) => setLines(lines.map((x, j) => j === i ? { ...x, grams: e.target.value } : x))} />
           <button type="button" onClick={() => setLines(lines.filter((_, j) => j !== i))}>×</button>
+          {(['ro', 'ru', 'en'] as const).map((lg) => (
+            <input key={lg} placeholder={`Notă cantitate ${lg.toUpperCase()} (ex: 3 buc)`} value={l[`note_${lg}`]} style={{ width: '32%' }}
+              onChange={(e) => setLines(lines.map((x, j) => j === i ? { ...x, [`note_${lg}`]: e.target.value } : x))} />
+          ))}
         </div>
       ))}
-      <button type="button" onClick={() => setLines([...lines, { ingredient_id: '', grams: '' }])}>+ Ingredient</button>
+      <small>Gramajul poate rămâne gol dacă cantitatea e într-o notă (ex: „1 foaie", „50–60 g") sau nu e specificată.</small>
+      <button type="button" onClick={() => setLines([...lines, { ingredient_id: '', grams: '', note_ro: '', note_ru: '', note_en: '' }])}>+ Ingredient</button>
 
       <h3>Alergeni</h3>
       <div className="checks">
