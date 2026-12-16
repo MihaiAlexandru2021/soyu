@@ -19,8 +19,29 @@ export function tr(row: any, field: string, lang: Lang): string {
 }
 
 const UI = {
-  ro: { ingredients: 'Ingrediente', allergens: 'Alergeni', pcs: 'buc', error: 'Nu am putut încărca meniul.' },
-  en: { ingredients: 'Ingredients', allergens: 'Allergens', pcs: 'pcs', error: 'Could not load the menu.' },
-  ru: { ingredients: 'Состав', allergens: 'Аллергены', pcs: 'шт', error: 'Не удалось загрузить меню.' },
+  ro: {
+    ingredients: 'Ingrediente principale', allergens: 'Alergeni', pcs: 'buc', error: 'Nu am putut încărca meniul.',
+    title: 'Meniu', subtitle: 'Sushi Bar · Bucătărie Japoneză', all: 'Toate', categories: 'Categorii meniu', langLabel: 'Selectare limbă',
+    back: 'Înapoi la meniu', similar: 'Preparate asemănătoare', viewAll: 'Vezi tot meniul', close: 'Închide',
+    sheetAllergens: 'Alergeni & detalii alimentare', noAllergens: 'Fără alergeni declarați', contains: 'Alergeni',
+    footerLeft: 'SOYU Sushi Bar · Prețurile includ TVA', footerRight: 'Întrebați ospătarul pentru alergii severe',
+    notFound: 'Preparatul nu a fost găsit.', empty: 'Niciun preparat în această categorie.', currency: 'lei', loading: 'Se încarcă…',
+  },
+  en: {
+    ingredients: 'Main ingredients', allergens: 'Allergens', pcs: 'pcs', error: 'Could not load the menu.',
+    title: 'Menu', subtitle: 'Sushi Bar · Japanese Kitchen', all: 'All', categories: 'Menu categories', langLabel: 'Select language',
+    back: 'Back to menu', similar: 'Similar dishes', viewAll: 'View full menu', close: 'Close',
+    sheetAllergens: 'Allergens & dietary notes', noAllergens: 'No declared allergens', contains: 'Allergens',
+    footerLeft: 'SOYU Sushi Bar · Prices include VAT', footerRight: 'Ask your server for severe allergies',
+    notFound: 'Dish not found.', empty: 'No dishes in this category.', currency: 'lei', loading: 'Loading…',
+  },
+  ru: {
+    ingredients: 'Основные ингредиенты', allergens: 'Аллергены', pcs: 'шт', error: 'Не удалось загрузить меню.',
+    title: 'Меню', subtitle: 'Суши-бар · Японская кухня', all: 'Все', categories: 'Категории меню', langLabel: 'Выбор языка',
+    back: 'Назад в меню', similar: 'Похожие блюда', viewAll: 'Смотреть всё меню', close: 'Закрыть',
+    sheetAllergens: 'Аллергены и состав', noAllergens: 'Аллергены не указаны', contains: 'Аллергены',
+    footerLeft: 'SOYU Sushi Bar · Цены указаны с НДС', footerRight: 'Уточните у официанта при сильной аллергии',
+    notFound: 'Блюдо не найдено.', empty: 'В этой категории нет блюд.', currency: 'лей', loading: 'Загрузка…',
+  },
 }
 export const useT = () => UI[useLang().lang]

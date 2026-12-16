@@ -26,7 +26,7 @@ create table products (
   description_ro text, description_ru text, description_en text,
   price numeric(8,2) not null check (price >= 0),
   total_weight_g int check (total_weight_g > 0),  -- gramaj total porție
-  pieces int not null default 8 check (pieces > 0), -- nr. bucăți implicit (dacă nu există variante)
+  pieces int check (pieces > 0), -- nr. bucăți (opțional: băuturi, deserturi etc. nu au bucăți)
   image_url text,
   is_available boolean not null default true,
   sort_order int not null default 0,

@@ -1,0 +1,26 @@
+/* ============================================================
+   SOYU design tokens — singura sursă pentru culori, raze, fonturi.
+   Orice pagină/componentă nouă folosește DOAR aceste variabile.
+   ============================================================ */
+:root {
+  /* culori */
+  --primary: #961915; --on-primary: #fff;
+  --secondary: #7b5804;           /* accent auriu (alergeni, avertizări) */
+  --danger: #ba1a1a; --danger-bg: #ffdad6;
+  --surface: #ece3d4;             /* fundal pagină */
+  --surface-low: #e5dbc9;         /* carduri, input-uri */
+  --surface-mid: #ddd2be;         /* hover */
+  --surface-high: #d5c9b4;
+  --on-surface: #1d1b16; --on-variant: #494640; --outline: #615e57;
+  --line: #c2b8a4;                /* borduri */
+  /* forme */
+  --r-sm: 12px; --r-lg: 24px; --r-full: 9999px;
+  /* spațiere (scară) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  /* fonturi */
+  --font-body: 'Outfit', 'Inter', system-ui, sans-serif;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-price: 'IBM Plex Mono', ui-monospace, monospace;
+  /* mișcare */
+  --t-fast: 120ms ease-out; --t-enter: 220ms cubic-bezier(.2, 0, 0, 1);
+}

@@ -1,0 +1,155 @@
+/* ============================================================
+   SOYU UI kit — clase reutilizabile (prefix ui-). Folosite prin componentele din ui/index.tsx
+   sau direct. Reguli de aur: fără culori hard-codate, doar token-uri; stări :focus-visible mereu.
+   ============================================================ */
+
+/* ---- bază ---- */
+body { margin: 0; background: var(--surface); color: var(--on-surface); font-family: var(--font-body); font-size: 14px; line-height: 21px; -webkit-font-smoothing: antialiased }
+* { box-sizing: border-box }
+:where(h1, h2, h3, h4, p) { margin: 0 }
+:where(button, input, select, textarea) { font: inherit; color: inherit }
+.ui-icon { flex: none }
+
+/* ---- layout ---- */
+.ui-page { max-width: 448px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column }
+.ui-main { flex: 1; padding: var(--s-5) var(--s-4); display: flex; flex-direction: column; gap: var(--s-5) }
+.ui-narrow { max-width: 420px; margin: 0 auto; width: 100% }
+.ui-form { max-width: 720px; width: 100% }
+.ui-row { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap }
+.ui-row > .ui-grow { flex: 1; min-width: 120px }
+.ui-between { justify-content: space-between }
+.ui-stack { display: flex; flex-direction: column; gap: var(--s-4) }
+.ui-stack-sm { display: flex; flex-direction: column; gap: var(--s-2) }
+.ui-muted { color: var(--on-variant) }
+.ui-hint { font-size: 12px; line-height: 18px; color: var(--outline) }
+.ui-display { font-family: var(--font-display); font-weight: 600; letter-spacing: .25px }
+
+/* ---- header / footer aplicație ---- */
+.ui-header { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-5) var(--s-4) var(--s-4); border-bottom: 1px solid var(--line) }
+.ui-brand { display: flex; align-items: center; gap: var(--s-3); min-width: 0 }
+.ui-brand img { height: 64px; width: auto; object-fit: contain; flex: none }
+.ui-brand h1 { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 34px; letter-spacing: .25px }
+.ui-brand p { font-size: 12px; line-height: 18px; color: var(--on-variant) }
+.ui-footer { padding: var(--s-5) var(--s-4); border-top: 1px solid var(--line); text-align: center; font-size: 12px; line-height: 18px; color: var(--outline) }
+
+/* ---- titlu de pagină ---- */
+.ui-pagehead { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap }
+.ui-pagehead h2 { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 26px; letter-spacing: .15px }
+.ui-section-title { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px }
+
+/* ---- butoane ---- */
+.ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); padding: 6px 14px; border: 1px solid var(--primary); border-radius: var(--r-sm); background: var(--primary); color: var(--on-primary); font-weight: 500; text-decoration: none; cursor: pointer; transition: filter var(--t-fast), background var(--t-fast) }
+.ui-btn:hover { filter: brightness(1.1) }
+.ui-btn:focus-visible { outline: 2px solid var(--on-surface); outline-offset: 2px }
+.ui-btn:disabled { opacity: .5; cursor: not-allowed; filter: none }
+.ui-btn--secondary { background: transparent; color: var(--primary) }
+.ui-btn--secondary:hover { background: var(--surface-mid); filter: none }
+.ui-btn--ghost { background: transparent; border-color: var(--line); color: var(--on-surface) }
+.ui-btn--ghost:hover { background: var(--surface-mid); filter: none }
+.ui-btn--danger { background: transparent; border-color: var(--line); color: var(--danger) }
+.ui-btn--danger:hover { background: var(--danger-bg); border-color: var(--danger); filter: none }
+.ui-btn--sm { padding: 2px 10px; font-size: 12px; line-height: 18px }
+.ui-btn--block { display: flex; width: 100%; padding-block: 9px }
+.ui-btn--icon { padding: 0; width: 32px; height: 32px }
+
+/* ---- formulare ---- */
+.ui-field { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0 }
+.ui-label { font-size: 11px; line-height: 16px; letter-spacing: .5px; font-weight: 500; text-transform: uppercase; color: var(--outline) }
+.ui-input, .ui-textarea { width: 100%; background: var(--surface-low); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 12px; color: var(--on-surface); transition: border-color var(--t-fast) }
+.ui-textarea { min-height: 72px; resize: vertical }
+.ui-input::placeholder, .ui-textarea::placeholder { color: var(--outline); opacity: .8 }
+.ui-input:focus-visible, .ui-textarea:focus-visible { outline: 1px solid var(--primary); border-color: var(--primary) }
+.ui-group { border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--s-3) var(--s-4) var(--s-4); margin: 0; display: flex; flex-direction: column; gap: var(--s-2); min-width: 0 }
+.ui-group > legend { padding: 0 var(--s-2); font-size: 11px; line-height: 16px; letter-spacing: .5px; font-weight: 500; text-transform: uppercase; color: var(--outline) }
+.ui-langrow { display: flex; align-items: center; gap: var(--s-2) }
+.ui-langrow > .ui-lang { flex: none; width: 28px; font-family: var(--font-price); font-size: 11px; color: var(--outline); text-align: center }
+.ui-langrow > .ui-lang + * { flex: 1 }
+.ui-check { display: inline-flex; align-items: center; gap: var(--s-2); cursor: pointer }
+.ui-check input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; margin: 0 }
+.ui-checks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2) var(--s-4) }
+
+/* ---- card / alert / badge ---- */
+.ui-card { background: var(--surface-low); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--s-4) }
+.ui-card--interactive { cursor: pointer; transition: background var(--t-fast) }
+.ui-card--interactive:hover { background: var(--surface-mid) }
+.ui-alert { display: flex; gap: var(--s-2); align-items: flex-start; padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface-low); font-size: 13px }
+.ui-alert--error { background: var(--danger-bg); border-color: var(--danger); color: var(--danger) }
+.ui-alert--warn { color: var(--secondary); border-color: var(--secondary) }
+.ui-badge { display: inline-block; padding: 2px 10px; border-radius: var(--r-full); font-size: 11px; line-height: 16px; font-weight: 500; background: var(--surface-high); color: var(--on-variant) }
+.ui-badge--ok { background: var(--secondary); color: #fff }
+.ui-tag { padding: 4px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface-low); font-size: 12px; line-height: 18px }
+.ui-tags { display: flex; flex-wrap: wrap; gap: var(--s-2) }
+.ui-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px }
+.ui-chip { border: 1px solid var(--line); background: var(--surface-low); border-radius: var(--r-sm); padding: 2px 12px; font-size: 12px; cursor: pointer }
+.ui-chip[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary) }
+
+/* ---- tab-uri (și link-uri de navigație) ---- */
+.ui-tabs-bar { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); padding: var(--s-3) var(--s-4) 0 }
+.ui-tabs { display: flex; gap: var(--s-4); overflow-x: auto; scrollbar-width: none; align-items: flex-end }
+.ui-tabs::-webkit-scrollbar { display: none }
+.ui-tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 0 0 12px; color: var(--on-variant); font-weight: 500; white-space: nowrap; cursor: pointer; text-decoration: none; transition: color var(--t-fast) }
+.ui-tab:hover { color: var(--on-surface) }
+.ui-tab[aria-selected='true'], .ui-tab.active { color: var(--primary); border-bottom-color: var(--primary) }
+.ui-tab:focus-visible { outline: none; color: var(--primary) }
+.ui-tabs .ui-push { margin-left: auto }
+
+/* ---- tabel ---- */
+.ui-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-low) }
+.ui-table { width: 100%; border-collapse: collapse }
+.ui-table th { text-align: left; padding: var(--s-3) var(--s-4); font-size: 11px; line-height: 16px; letter-spacing: .5px; font-weight: 500; text-transform: uppercase; color: var(--outline); border-bottom: 1px solid var(--line); white-space: nowrap }
+.ui-table td { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); vertical-align: middle }
+.ui-table tr:last-child td { border-bottom: 0 }
+.ui-table tbody tr:hover { background: var(--surface-mid) }
+.ui-table .ui-num { font-family: var(--font-price); font-variant-numeric: tabular-nums; white-space: nowrap }
+.ui-table .ui-actions { text-align: right; white-space: nowrap }
+.ui-link { color: var(--primary); font-weight: 500; text-decoration: none }
+.ui-link:hover { text-decoration: underline }
+.ui-thumb { width: 48px; height: 48px; border-radius: var(--r-sm); object-fit: cover; border: 1px solid var(--line); background: var(--surface-high); display: block }
+
+/* ---- listă cu acțiuni (ex. categorii) ---- */
+.ui-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-low); overflow: hidden }
+.ui-list > li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line) }
+.ui-list > li:last-child { border-bottom: 0 }
+
+@media (min-width: 1024px) {
+  .ui-page { max-width: 1152px }
+  .ui-header { padding: var(--s-6) var(--s-6) var(--s-5); gap: var(--s-5) }
+  .ui-brand { gap: var(--s-4) }
+  .ui-brand img { height: 88px }
+  .ui-brand h1 { font-size: 40px; line-height: 46px; letter-spacing: .5px }
+  .ui-brand p { font-size: 14px; line-height: 21px }
+  .ui-tabs-bar { padding: var(--s-4) var(--s-6) 0 }
+  .ui-tabs { gap: var(--s-5) }
+  .ui-tab { padding-bottom: 8px }
+  .ui-main { padding: var(--s-6); gap: var(--s-5) }
+  .ui-footer { display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-5) var(--s-6); text-align: left }
+}
+
+/* bara de admin rămâne lipită sus; tab-urile de categorii se așază sub ea */
+.ui-adminbar { z-index: 30; height: 48px; padding-top: 0; display: flex; align-items: flex-end }
+.ui-adminbar .ui-tabs { flex: 1 }
+.ui-adminbar .ui-tab { padding-bottom: 10px }
+.ui-page:has(.ui-adminbar) .ui-tabs-bar:not(.ui-adminbar) { top: 48px }
+
+/* ---- Select personalizat ---- */
+.ui-select { position: relative; display: inline-block; min-width: 0 }
+.ui-field .ui-select { display: block; width: 100% }
+.ui-select-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); background: var(--surface-low); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 8px 8px 12px; color: var(--on-surface); cursor: pointer; text-align: left; transition: border-color var(--t-fast), background var(--t-fast) }
+.ui-select-btn:hover { background: var(--surface-mid) }
+.ui-select-btn:focus-visible, .ui-select-btn[aria-expanded='true'] { outline: 1px solid var(--primary); border-color: var(--primary) }
+.ui-select-btn:disabled { opacity: .5; cursor: not-allowed }
+.ui-select-btn .ui-icon { color: var(--on-variant); transition: transform var(--t-fast) }
+.ui-select-btn[aria-expanded='true'] .ui-icon { transform: rotate(180deg) }
+.ui-select-val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 21px }
+.ui-select-ph { color: var(--outline) }
+.ui-select-list { position: absolute; z-index: 60; top: calc(100% + 4px); left: 0; min-width: 100%; max-height: 260px; overflow-y: auto; margin: 0; padding: var(--s-1); list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: 0 8px 24px rgba(29, 27, 22, .14); animation: ui-pop 120ms ease-out }
+@keyframes ui-pop { from { opacity: 0; transform: translateY(-4px) } }
+.ui-select-opt { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 8px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap }
+.ui-select-opt[data-hi='true'] { background: var(--surface-mid) }
+.ui-select-opt[aria-selected='true'] { color: var(--primary); font-weight: 500 }
+.ui-header .ui-select-list { left: auto; right: 0 }
+
+/* ---- Skeleton (stare de încărcare) ---- */
+.ui-skel { display: block; border-radius: 8px; background: linear-gradient(90deg, var(--surface-mid) 25%, var(--surface-high) 50%, var(--surface-mid) 75%); background-size: 200% 100%; animation: ui-shimmer 1.4s ease-in-out infinite }
+@keyframes ui-shimmer { from { background-position: 200% 0 } to { background-position: -200% 0 } }
+@media (prefers-reduced-motion: reduce) { .ui-skel { animation: none } }

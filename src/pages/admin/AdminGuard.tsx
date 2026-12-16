@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, Outlet } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
+import { Alert, AppHeader, Button } from '../../ui'
+import { AdminNav, signOutAdmin } from '../../components/AdminNav'
+import { LangSelect } from '../../components/MenuHeader'
+import { useA } from '../../lib/admin-i18n'
 
 // Gardă UI. Securitatea reală este în RLS (is_admin()) — aici doar UX.
-type State = { s: 'loading' } | { s: 'out' } | { s: 'in' } | { s: 'denied'; msg: string }
+type State = { s: 'loading' } | { s: 'out' } | { s: 'in' } | { s: 'denied'; msg: string; kind: 'error' | 'notAdmin' }
 
 export default function AdminGuard() {
   const [state, setState] = useState<State>({ s: 'loading' })
+  const a = useA()
 
   useEffect(() => {
     ;(async () => {
@@ -16,32 +21,31 @@ export default function AdminGuard() {
       const { data: row, error } = await supabase.from('admins').select('user_id').eq('user_id', user.id).maybeSingle()
       if (error) {
         console.error('[soyu] verificare admin', error)
-        return setState({ s: 'denied', msg: `Eroare la citirea tabelei admins: ${error.message}. Ai rulat schema.sql?` })
+        return setState({ s: 'denied', msg: error.message, kind: 'error' })
       }
-      if (!row) return setState({ s: 'denied', msg: 'Ești autentificat, dar contul nu este în tabela admins. Rulează în Supabase comanda INSERT INTO admins din README.' })
+      if (!row) return setState({ s: 'denied', msg: '', kind: 'notAdmin' })
       setState({ s: 'in' })
     })()
   }, [])
 
-  if (state.s === 'loading') return <p className="container">Se încarcă…</p>
+  if (state.s === 'loading') return <div className="ui-main"><p className="ui-muted">{a.loading}</p></div>
   if (state.s === 'out') return <Navigate to="/admin/login" replace />
   if (state.s === 'denied')
     return (
-      <div className="container">
-        <p className="err">{state.msg}</p>
-        <button onClick={() => supabase.auth.signOut().then(() => location.assign('/admin/login'))}>Ieșire</button>
+      <div className="ui-page">
+        <AppHeader title={a.adminTitle} right={<LangSelect />} />
+        <main className="ui-main">
+          <Alert kind="error">{state.kind === 'error' ? a.adminsError(state.msg) : a.notAdmin}</Alert>
+          <div><Button variant="ghost" onClick={signOutAdmin}>{a.signOut}</Button></div>
+        </main>
       </div>
     )
 
   return (
-    <div className="container">
-      <nav className="row">
-        <Link to="/admin">Produse</Link>
-        <Link to="/admin/lookups">Categorii / Ingrediente</Link>
-        <Link to="/">Vezi meniul</Link>
-        <button onClick={() => supabase.auth.signOut().then(() => location.assign('/admin/login'))}>Ieșire</button>
-      </nav>
-      <Outlet />
+    <div className="ui-page">
+      <AppHeader title={a.adminTitle} subtitle={a.adminSub} right={<LangSelect />} />
+      <AdminNav />
+      <main className="ui-main"><Outlet /></main>
     </div>
   )
 }

@@ -1,9 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
+import { Alert, AppHeader, Button, Card, Field, Input } from '../../ui'
+import { LangSelect } from '../../components/MenuHeader'
+import { useA } from '../../lib/admin-i18n'
 
 export default function Login() {
   const nav = useNavigate()
+  const a = useA()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [err, setErr] = useState('')
@@ -16,12 +20,18 @@ export default function Login() {
   }
 
   return (
-    <form className="container narrow" onSubmit={submit}>
-      <h1>Admin</h1>
-      <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-      <input type="password" placeholder="Parolă" value={password} onChange={(e) => setPassword(e.target.value)} required />
-      {err && <p className="err">{err}</p>}
-      <button>Intră</button>
-    </form>
+    <div className="ui-page">
+      <AppHeader title={a.adminTitle} subtitle={a.loginSub} right={<LangSelect />} />
+      <main className="ui-main">
+        <Card className="ui-narrow">
+          <form className="ui-stack" onSubmit={submit}>
+            <Field label={a.email}><Input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></Field>
+            <Field label={a.password}><Input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></Field>
+            {err && <Alert kind="error">{err}</Alert>}
+            <Button type="submit" block>{a.signIn}</Button>
+          </form>
+        </Card>
+      </main>
+    </div>
   )
 }

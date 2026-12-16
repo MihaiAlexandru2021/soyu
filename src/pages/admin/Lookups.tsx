@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import TrInputs from '../../components/TrInputs'
+import { Button, Card, PageHeader } from '../../ui'
+import { useA } from '../../lib/admin-i18n'
 
-type Row = { id: string; name_ro: string; name_en: string | null; name_ru: string | null }
+type Row = { id: string | number; name_ro: string; name_en: string | null; name_ru: string | null }
 
-function Manager({ table, title }: { table: 'categories' | 'ingredients'; title: string }) {
+function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'allergens'; kind: 'categories' | 'ingredients' | 'allergens' }) {
+  const a = useA()
   const [rows, setRows] = useState<Row[]>([])
   const [val, setVal] = useState<Record<string, string>>({ ro: '', en: '', ru: '' })
-  const [editId, setEditId] = useState<string | null>(null)
+  const [editId, setEditId] = useState<string | number | null>(null)
   const load = () => supabase.from(table).select('*').order('name_ro').then(({ data }) => setRows((data as Row[]) ?? []))
   useEffect(() => { load() }, [])
 
@@ -15,15 +18,16 @@ function Manager({ table, title }: { table: 'categories' | 'ingredients'; title:
     e.preventDefault()
     const row = { name_ro: val.ro.trim(), name_en: val.en.trim() || null, name_ru: val.ru.trim() || null }
     if (!row.name_ro) return
-    const { error } = editId
+    const { error } = editId !== null
       ? await supabase.from(table).update(row).eq('id', editId)
       : await supabase.from(table).insert(row)
     if (error) return alert(error.message)
     setVal({ ro: '', en: '', ru: '' }); setEditId(null); load()
   }
-  async function del(id: string) {
+  async function del(id: string | number) {
+    if (editId !== null) return // în timpul editării ștergerea e blocată
     const { error } = await supabase.from(table).delete().eq('id', id)
-    if (error) alert('Nu poate fi șters (folosit în produse).')
+    if (error) alert(a.inUse)
     load()
   }
   function edit(r: Row) {
@@ -32,18 +36,25 @@ function Manager({ table, title }: { table: 'categories' | 'ingredients'; title:
   }
 
   return (
-    <section>
-      <h2>{title}</h2>
-      <form onSubmit={save}>
-        <TrInputs label="Nume" values={val} onChange={(l, v) => setVal({ ...val, [l]: v })} />
-        <button>{editId ? 'Salvează' : 'Adaugă'}</button>
-        {editId && <button type="button" onClick={() => { setEditId(null); setVal({ ro: '', en: '', ru: '' }) }}>Anulează</button>}
-      </form>
-      <ul>
+    <section className="ui-stack">
+      <PageHeader title={a[kind]} />
+      <Card>
+        <form className="ui-stack" onSubmit={save}>
+          <TrInputs label={a.name} values={val} onChange={(l, v) => setVal({ ...val, [l]: v })} />
+          <div className="ui-row">
+            <Button type="submit">{editId !== null ? a.save : a.add}</Button>
+            {editId !== null && <Button variant="ghost" onClick={() => { setEditId(null); setVal({ ro: '', en: '', ru: '' }) }}>{a.cancel}</Button>}
+          </div>
+        </form>
+      </Card>
+      <ul className="ui-list">
         {rows.map((r) => (
           <li key={r.id}>
-            {r.name_ro} / {r.name_en ?? '—'} / {r.name_ru ?? '—'}{' '}
-            <button onClick={() => edit(r)}>Editează</button> <button onClick={() => del(r.id)}>×</button>
+            <span>{r.name_ro} <span className="ui-muted">/ {r.name_en ?? '—'} / {r.name_ru ?? '—'}</span></span>
+            <span className="ui-row">
+              <Button size="sm" variant="ghost" onClick={() => edit(r)}>{a.edit}</Button>
+              <Button size="sm" variant="danger" disabled={editId !== null} title={editId !== null ? a.finishEditing : undefined} onClick={() => del(r.id)} aria-label={a.del}>×</Button>
+            </span>
           </li>
         ))}
       </ul>
@@ -52,5 +63,5 @@ function Manager({ table, title }: { table: 'categories' | 'ingredients'; title:
 }
 
 export default function Lookups() {
-  return (<><Manager table="categories" title="Categorii" /><Manager table="ingredients" title="Ingrediente" /></>)
+  return (<div className="ui-stack" style={{ gap: 'var(--s-6)' }}><Manager table="categories" kind="categories" /><Manager table="ingredients" kind="ingredients" /><Manager table="allergens" kind="allergens" /></div>)
 }

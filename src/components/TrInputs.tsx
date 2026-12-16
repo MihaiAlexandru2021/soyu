@@ -1,4 +1,5 @@
 import { LANGS } from '../lib/i18n'
+import { Group, Input, Textarea } from '../ui'
 
 // Câmpuri de formular pentru o valoare în ro/ru/en. values: { ro, ru, en }
 export default function TrInputs({ label, values, onChange, multiline }: {
@@ -8,18 +9,21 @@ export default function TrInputs({ label, values, onChange, multiline }: {
   multiline?: boolean
 }) {
   return (
-    <fieldset>
-      <legend>{label}</legend>
+    <Group legend={label}>
       {LANGS.map((l) => {
         const props = {
           placeholder: `${label} (${l.toUpperCase()})${l === 'ro' ? ' *' : ''}`,
           value: values[l] ?? '',
           required: l === 'ro' && !multiline,
           onChange: (e: any) => onChange(l, e.target.value),
-          style: { width: '100%', marginBottom: 4 },
         }
-        return multiline ? <textarea key={l} {...props} /> : <input key={l} {...props} />
+        return (
+          <div className="ui-langrow" key={l}>
+            <span className="ui-lang">{l.toUpperCase()}</span>
+            {multiline ? <Textarea {...props} /> : <Input {...props} />}
+          </div>
+        )
       })}
-    </fieldset>
+    </Group>
   )
 }

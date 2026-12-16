@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import TrInputs from '../../components/TrInputs'
+import { useA } from '../../lib/admin-i18n'
+import { Alert, Button, Checkbox, Field, Input, PageHeader, Select } from '../../ui'
 import type { Allergen, Category, Ingredient } from '../../lib/types'
 
 type Line = { ingredient_id: string; grams: string }
@@ -10,6 +12,7 @@ type Variant = { pieces: string; price: string; weight: string }
 export default function ProductForm() {
   const { id } = useParams()
   const nav = useNavigate()
+  const a = useA()
   const [cats, setCats] = useState<Category[]>([])
   const [allIngs, setAllIngs] = useState<Ingredient[]>([])
   const [allAllergens, setAllAllergens] = useState<Allergen[]>([])
@@ -70,7 +73,7 @@ export default function ProductForm() {
       name_ro: name.ro, name_en: name.en || null, name_ru: name.ru || null,
       description_ro: description.ro || null, description_en: description.en || null, description_ru: description.ru || null,
       price: Number(price),
-      total_weight_g: weight ? Number(weight) : null, pieces: pieces ? Number(pieces) : 8,
+      total_weight_g: weight ? Number(weight) : null, pieces: pieces ? Number(pieces) : null,
       category_id: categoryId || null, image_url: imageUrl || null, is_available: available,
     }
     let pid = id
@@ -105,61 +108,68 @@ export default function ProductForm() {
     nav('/admin')
   }
 
+  const setVar = (i: number, k: keyof Variant, v: string) => setVariants(variants.map((y, j) => (j === i ? { ...y, [k]: v } : y)))
+  const setLine = (i: number, k: keyof Line, v: string) => setLines(lines.map((x, j) => (j === i ? { ...x, [k]: v } : x)))
+
   return (
-    <form onSubmit={save} className="form">
-      <h1>{id ? 'Editează produs' : 'Produs nou'}</h1>
-      <TrInputs label="Nume" values={name} onChange={(l, v) => setName({ ...name, [l]: v })} />
-      <TrInputs label="Descriere" multiline values={description} onChange={(l, v) => setDescription({ ...description, [l]: v })} />
-      <div className="row">
-        <input type="number" step="0.01" placeholder="Preț (lei)" value={price} onChange={(e) => setPrice(e.target.value)} required />
-        <input type="number" placeholder="Gramaj total (g)" value={weight} onChange={(e) => setWeight(e.target.value)} />
-        <input type="number" placeholder="Bucăți (implicit 8)" value={pieces} onChange={(e) => setPieces(e.target.value)} />
+    <form onSubmit={save} className="ui-form ui-stack">
+      <PageHeader title={id ? a.editProduct : a.newProduct} />
+      <TrInputs label={a.name} values={name} onChange={(l, v) => setName({ ...name, [l]: v })} />
+      <TrInputs label={a.description} multiline values={description} onChange={(l, v) => setDescription({ ...description, [l]: v })} />
+      <div className="ui-row">
+        <Field label={a.priceLei} className="ui-grow"><Input type="number" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} required /></Field>
+        <Field label={a.totalWeight} className="ui-grow"><Input type="number" value={weight} onChange={(e) => setWeight(e.target.value)} /></Field>
+        <Field label={a.piecesDefault} className="ui-grow"><Input type="number" value={pieces} onChange={(e) => setPieces(e.target.value)} /></Field>
       </div>
-      <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
-        <option value="">— Categorie —</option>
-        {cats.map((c) => <option key={c.id} value={c.id}>{c.name_ro}</option>)}
-      </select>
-      <label>Poză: <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} /></label>
-      {imageUrl && <img src={imageUrl} alt="" width={120} />}
-      <label><input type="checkbox" checked={available} onChange={(e) => setAvailable(e.target.checked)} /> Disponibil</label>
+      <Field label={a.category}>
+        <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
+          <option value="">{a.categoryPh}</option>
+          {cats.map((c) => <option key={c.id} value={c.id}>{c.name_ro}</option>)}
+        </Select>
+      </Field>
+      <Field label={a.photo}>
+        <Input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
+      </Field>
+      {imageUrl && <img className="ui-thumb" style={{ width: 120, height: 120 }} src={imageUrl} alt="" />}
+      <Checkbox checked={available} onChange={(e) => setAvailable(e.target.checked)} label={a.availableCb} />
 
-      <h3>Variante de porție (opțional)</h3>
-      <small>Dacă nu adaugi variante, se afișează porția implicită (bucăți + preț de mai sus; implicit 8 buc).</small>
+      <h3 className="ui-section-title">{a.variantsTitle}</h3>
+      <p className="ui-hint">{a.variantsHint}</p>
       {variants.map((x, i) => (
-        <div className="row" key={i}>
-          <input type="number" placeholder="Buc" value={x.pieces} onChange={(e) => setVariants(variants.map((y, j) => j === i ? { ...y, pieces: e.target.value } : y))} />
-          <input type="number" step="0.01" placeholder="Preț (lei)" value={x.price} onChange={(e) => setVariants(variants.map((y, j) => j === i ? { ...y, price: e.target.value } : y))} />
-          <input type="number" placeholder="Gramaj (g)" value={x.weight} onChange={(e) => setVariants(variants.map((y, j) => j === i ? { ...y, weight: e.target.value } : y))} />
-          <button type="button" onClick={() => setVariants(variants.filter((_, j) => j !== i))}>×</button>
+        <div className="ui-row" key={i}>
+          <Input className="ui-grow" type="number" placeholder={a.pcsShort} value={x.pieces} onChange={(e) => setVar(i, 'pieces', e.target.value)} />
+          <Input className="ui-grow" type="number" step="0.01" placeholder={a.priceLei} value={x.price} onChange={(e) => setVar(i, 'price', e.target.value)} />
+          <Input className="ui-grow" type="number" placeholder={a.weightG} value={x.weight} onChange={(e) => setVar(i, 'weight', e.target.value)} />
+          <Button size="sm" variant="danger" aria-label={a.delVariant} onClick={() => setVariants(variants.filter((_, j) => j !== i))}>×</Button>
         </div>
       ))}
-      <button type="button" onClick={() => setVariants([...variants, { pieces: '', price: '', weight: '' }])}>+ Variantă</button>
+      <div><Button variant="secondary" size="sm" onClick={() => setVariants([...variants, { pieces: '', price: '', weight: '' }])}>{a.variant}</Button></div>
 
-      <h3>Ingrediente (gramaj)</h3>
+      <h3 className="ui-section-title">{a.ingredientsTitle}</h3>
       {lines.map((l, i) => (
-        <div className="row" key={i}>
-          <select value={l.ingredient_id} onChange={(e) => setLines(lines.map((x, j) => j === i ? { ...x, ingredient_id: e.target.value } : x))}>
-            <option value="">— ingredient —</option>
+        <div className="ui-row" key={i}>
+          <Select className="ui-grow" value={l.ingredient_id} onChange={(e) => setLine(i, 'ingredient_id', e.target.value)}>
+            <option value="">{a.ingredientPh}</option>
             {allIngs.map((g) => <option key={g.id} value={g.id}>{g.name_ro}</option>)}
-          </select>
-          <input type="number" step="0.1" placeholder="g" value={l.grams} onChange={(e) => setLines(lines.map((x, j) => j === i ? { ...x, grams: e.target.value } : x))} />
-          <button type="button" onClick={() => setLines(lines.filter((_, j) => j !== i))}>×</button>
+          </Select>
+          <Input style={{ width: 100 }} type="number" step="0.1" placeholder="g" value={l.grams} onChange={(e) => setLine(i, 'grams', e.target.value)} />
+          <Button size="sm" variant="danger" aria-label={a.delIngredient} onClick={() => setLines(lines.filter((_, j) => j !== i))}>×</Button>
         </div>
       ))}
-      <button type="button" onClick={() => setLines([...lines, { ingredient_id: '', grams: '' }])}>+ Ingredient</button>
+      <div><Button variant="secondary" size="sm" onClick={() => setLines([...lines, { ingredient_id: '', grams: '' }])}>{a.ingredient}</Button></div>
 
-      <h3>Alergeni</h3>
-      <div className="checks">
+      <h3 className="ui-section-title">{a.allergens}</h3>
+      <div className="ui-checks">
         {allAllergens.map((a) => (
-          <label key={a.id}>
-            <input type="checkbox" checked={allergenIds.includes(a.id)}
-              onChange={(e) => setAllergenIds(e.target.checked ? [...allergenIds, a.id] : allergenIds.filter((x) => x !== a.id))} />
-            {a.name_ro}
-          </label>
+          <Checkbox key={a.id} label={a.name_ro} checked={allergenIds.includes(a.id)}
+            onChange={(e) => setAllergenIds(e.target.checked ? [...allergenIds, a.id] : allergenIds.filter((x) => x !== a.id))} />
         ))}
       </div>
-      {err && <p className="err">{err}</p>}
-      <button>Salvează</button>
+      {err && <Alert kind="error">{err}</Alert>}
+      <div className="ui-row">
+        <Button type="submit">{a.save}</Button>
+        <Button variant="ghost" onClick={() => nav('/admin')}>{a.cancel}</Button>
+      </div>
     </form>
   )
 }
