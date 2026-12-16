@@ -25,7 +25,7 @@ const UI = {
     back: 'Înapoi la meniu', similar: 'Preparate asemănătoare', viewAll: 'Vezi tot meniul', close: 'Închide',
     sheetAllergens: 'Alergeni & detalii alimentare', noAllergens: 'Fără alergeni declarați', contains: 'Alergeni',
     footerLeft: 'SOYU Sushi Bar · Prețurile includ TVA', footerRight: 'Întrebați ospătarul pentru alergii severe',
-    notFound: 'Preparatul nu a fost găsit.', empty: 'Niciun preparat în această categorie.', currency: 'lei', loading: 'Se încarcă…',
+    notFound: 'Preparatul nu a fost găsit.', empty: 'Niciun preparat în această categorie.', currency: 'lei', loading: 'Se încarcă…', comingSoon: 'În curând…',
     notFoundTitle: 'Pagina nu a fost găsită', notFoundText: 'Adresa nu există sau a fost mutată.', errorTitle: 'Ceva nu a mers bine', errorText: 'Nu am putut încărca meniul. Încearcă din nou în câteva momente.', retry: 'Încearcă din nou',
   },
   en: {
@@ -34,7 +34,7 @@ const UI = {
     back: 'Back to menu', similar: 'Similar dishes', viewAll: 'View full menu', close: 'Close',
     sheetAllergens: 'Allergens & dietary notes', noAllergens: 'No declared allergens', contains: 'Allergens',
     footerLeft: 'SOYU Sushi Bar · Prices include VAT', footerRight: 'Ask your server for severe allergies',
-    notFound: 'Dish not found.', empty: 'No dishes in this category.', currency: 'lei', loading: 'Loading…',
+    notFound: 'Dish not found.', empty: 'No dishes in this category.', currency: 'lei', loading: 'Loading…', comingSoon: 'Coming soon…',
     notFoundTitle: 'Page not found', notFoundText: 'This address does not exist or has moved.', errorTitle: 'Something went wrong', errorText: 'We could not load the menu. Please try again in a moment.', retry: 'Try again',
   },
   ru: {
@@ -43,7 +43,7 @@ const UI = {
     back: 'Назад в меню', similar: 'Похожие блюда', viewAll: 'Смотреть всё меню', close: 'Закрыть',
     sheetAllergens: 'Аллергены и состав', noAllergens: 'Аллергены не указаны', contains: 'Аллергены',
     footerLeft: 'SOYU Sushi Bar · Цены указаны с НДС', footerRight: 'Уточните у официанта при сильной аллергии',
-    notFound: 'Блюдо не найдено.', empty: 'В этой категории нет блюд.', currency: 'лей', loading: 'Загрузка…',
+    notFound: 'Блюдо не найдено.', empty: 'В этой категории нет блюд.', currency: 'лей', loading: 'Загрузка…', comingSoon: 'Скоро…',
     notFoundTitle: 'Страница не найдена', notFoundText: 'Такого адреса не существует, или страница была перемещена.', errorTitle: 'Что-то пошло не так', errorText: 'Не удалось загрузить меню. Попробуйте ещё раз чуть позже.', retry: 'Повторить',
   },
 }

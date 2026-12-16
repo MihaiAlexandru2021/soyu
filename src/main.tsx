@@ -19,7 +19,7 @@ import './menu.css'
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <LangProvider>
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <ErrorBoundary>
       <Routes>
         <Route path="/" element={<Menu />} />

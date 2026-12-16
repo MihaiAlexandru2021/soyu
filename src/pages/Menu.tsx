@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { DishMedia } from '../components/DishMedia'
 import { useNavigate } from 'react-router-dom'
 import { envOk } from '../lib/supabase'
 import type { Product } from '../lib/types'
@@ -22,7 +23,7 @@ export default function Menu() {
   const nav = useNavigate()
   const wide = useMediaQuery('(min-width: 1024px)') // desktop: pagină de produs; mobil: bottom sheet
 
-  if (!envOk) return <LoadErrorPage detail="Lipsește configurarea Supabase: completează VITE_SUPABASE_URL și VITE_SUPABASE_ANON_KEY în .env și repornește `npm run dev`." />
+  if (!envOk) return <LoadErrorPage detail="Lipsește configurarea Supabase: completează SOYU_PUBLIC_SUPABASE_URL și SOYU_PUBLIC_SUPABASE_ANON în .env și repornește `npm run dev`." />
   if (err) return <LoadErrorPage detail={err} />
 
   const shown = data ? data.cats.filter((c) => data.products.some((p) => p.category_id === c.id)) : []
@@ -62,7 +63,7 @@ export default function Menu() {
                           if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(p) }
                         }}
                       >
-                        {p.image_url && <img src={p.image_url} alt={tr(p, 'name', lang)} loading="lazy" />}
+                        <DishMedia p={p} className="sy-card-img" />
                         <div className="sy-line">
                           <h3>{tr(p, 'name', lang)}</h3>
                           <span className="sy-price">{fmtPrice(price, t.currency)}</span>

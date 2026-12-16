@@ -10,7 +10,7 @@ React + Vite + Supabase.
    - `supabase/seed_menu.sql` (opțional): cele 19 produse din cartea tehnică, în RO/RU/EN, fără poze. Vezi `supabase/SEED_NOTES.md` pentru ce trebuie confirmat.
 2. Authentication → Users → creează un utilizator admin (email + parolă), apoi în SQL Editor:
    `insert into admins (user_id) select id from auth.users where email = '<EMAIL_ADMIN>';`
-3. `cp .env.example .env` și completează `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` (doar cheia anon!).
+3. `cp .env.example .env` și completează `SOYU_PUBLIC_SUPABASE_URL` + `SOYU_PUBLIC_SUPABASE_ANON` (doar cheia anon!).
 4. `npm install && npm run dev`
 
 - Meniu public: `/` (comutator RO/RU/EN, fallback pe RO dacă lipsește traducerea) · Admin: `/admin` (produse, categorii, ingrediente: nume și descriere în RO/RU/EN, gramaj, alergeni, poze)
@@ -20,10 +20,10 @@ React + Vite + Supabase.
 ## Vercel — variabile de mediu
 Setezi în Vercel → Settings → Environment Variables (apoi Redeploy; Vite le „coace" la build):
 
-| Nume (varianta 1) | Nume alternativ (dacă Vercel blochează/avertizează la varianta 1) |
+| Nume | Valoare |
 |---|---|
-| `VITE_SUPABASE_URL` | `SOYU_PUBLIC_SUPABASE_URL` |
-| `VITE_SUPABASE_ANON_KEY` | `SOYU_PUBLIC_SUPABASE_ANON` |
+| `SOYU_PUBLIC_SUPABASE_URL` | URL-ul proiectului Supabase |
+| `SOYU_PUBLIC_SUPABASE_ANON` | cheia **anon public** |
 
-Folosește un singur set. Valoarea e URL-ul proiectului și cheia **anon public** (publică prin design; datele sunt protejate de RLS).
-Nu pune niciodată cheia `service_role` în frontend. Doar prefixele `VITE_` și `SOYU_PUBLIC_` ajung în browser (vezi `vite.config.ts`).
+Cheia anon e publică prin design; datele sunt protejate de RLS.
+Nu pune niciodată cheia `service_role` în frontend. Doar prefixul `SOYU_PUBLIC_` ajunge în browser (vezi `vite.config.ts`).

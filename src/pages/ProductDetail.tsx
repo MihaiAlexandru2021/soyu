@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { DishMedia } from '../components/DishMedia'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { envOk } from '../lib/supabase'
 import { tr, useLang, useT } from '../lib/i18n'
@@ -19,7 +20,7 @@ export default function ProductDetail() {
   const t = useT()
   const nav = useNavigate()
 
-  if (!envOk) return <LoadErrorPage detail="Lipsește configurarea Supabase: completează VITE_SUPABASE_URL și VITE_SUPABASE_ANON_KEY în .env și repornește `npm run dev`." />
+  if (!envOk) return <LoadErrorPage detail="Lipsește configurarea Supabase: completează SOYU_PUBLIC_SUPABASE_URL și SOYU_PUBLIC_SUPABASE_ANON în .env și repornește `npm run dev`." />
   if (err) return <LoadErrorPage detail={err} />
 
   const p = data?.products.find((x) => x.id === id)
@@ -42,7 +43,7 @@ export default function ProductDetail() {
           {!data ? <p className="ui-muted">{t.loading}</p> : !p ? <p className="ui-muted">{t.notFound}</p> : (
             <>
               <article className="sy-detail">
-                {p.image_url && <img className="sy-hero" src={p.image_url} alt={tr(p, 'name', lang)} />}
+                <DishMedia p={p} className="sy-hero" />
                 <div className="sy-detail-col">
                   <div className="sy-block-plain">
                     <div className="sy-line">
@@ -75,7 +76,7 @@ export default function ProductDetail() {
                       const d = dishView(s)
                       return (
                         <a key={s.id} className="sy-sim-card" href={`/product/${s.id}`} onClick={(e) => { e.preventDefault(); setSel(undefined); nav(`/product/${s.id}`); window.scrollTo(0, 0) }}>
-                          {s.image_url && <img src={s.image_url} alt={tr(s, 'name', lang)} loading="lazy" />}
+                          <DishMedia p={s} className="sy-sim-img" />
                           <div className="sy-sim-body">
                             <div className="sy-line"><h4>{tr(s, 'name', lang)}</h4><span className="sy-price">{fmtPrice(d.price, t.currency)}</span></div>
                             {portionText(d.pieces, d.grams, t.pcs) && <span className="sy-meta">{portionText(d.pieces, d.grams, t.pcs)}</span>}

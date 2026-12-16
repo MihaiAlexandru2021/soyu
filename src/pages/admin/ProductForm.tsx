@@ -26,6 +26,7 @@ export default function ProductForm() {
   const [categoryId, setCategoryId] = useState('')
   const [imageUrl, setImageUrl] = useState('')
   const [available, setAvailable] = useState(true)
+  const [soon, setSoon] = useState(false)
   const [lines, setLines] = useState<Line[]>([])
   const [variants, setVariants] = useState<Variant[]>([])
   const [allergenIds, setAllergenIds] = useState<number[]>([])
@@ -52,7 +53,7 @@ export default function ProductForm() {
       setDescription({ ro: p.description_ro ?? '', en: p.description_en ?? '', ru: p.description_ru ?? '' });
        setPrice(String(p.price))
       setWeight(p.total_weight_g?.toString() ?? ''); setPieces(p.pieces?.toString() ?? '')
-      setCategoryId(p.category_id ?? ''); setImageUrl(p.image_url ?? ''); setAvailable(p.is_available)
+      setCategoryId(p.category_id ?? ''); setImageUrl(p.image_url ?? ''); setAvailable(p.is_available); setSoon(!!p.coming_soon)
       setLines(p.product_ingredients.map((x: any) => ({ ingredient_id: x.ingredient_id, grams: x.grams == null ? '' : String(x.grams), note_ro: x.qty_note_ro ?? '', note_ru: x.qty_note_ru ?? '', note_en: x.qty_note_en ?? '' })))
       setVariants(p.product_variants.sort((a: any, b: any) => a.pieces - b.pieces).map((x: any) => ({ pieces: String(x.pieces), price: String(x.price), weight: x.total_weight_g?.toString() ?? '' })))
       setAllergenIds(p.product_allergens.map((x: any) => x.allergen_id))
@@ -74,7 +75,7 @@ export default function ProductForm() {
       description_ro: description.ro || null, description_en: description.en || null, description_ru: description.ru || null,
       price: Number(price),
       total_weight_g: weight ? Number(weight) : null, pieces: pieces ? Number(pieces) : null,
-      category_id: categoryId || null, image_url: imageUrl || null, is_available: available,
+      category_id: categoryId || null, image_url: imageUrl || null, is_available: available, coming_soon: soon,
     }
     let pid = id
     if (id) {
@@ -132,6 +133,7 @@ export default function ProductForm() {
       </Field>
       {imageUrl && <img className="ui-thumb" style={{ width: 120, height: 120 }} src={imageUrl} alt="" />}
       <Checkbox checked={available} onChange={(e) => setAvailable(e.target.checked)} label={a.availableCb} />
+      <Checkbox checked={soon} onChange={(e) => setSoon(e.target.checked)} label={a.comingSoonCb} />
 
       <h3 className="ui-section-title">{a.variantsTitle}</h3>
       <p className="ui-hint">{a.variantsHint}</p>

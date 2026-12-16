@@ -34,6 +34,7 @@ create table products (
   pieces int check (pieces > 0), -- nr. bucăți (opțional: băuturi, deserturi etc. nu au bucăți)
   image_url text,
   is_available boolean not null default true,
+  coming_soon boolean not null default false, -- "în curând": placeholder în loc de poză
   sort_order int not null default 0,
   created_at timestamptz not null default now()
 );

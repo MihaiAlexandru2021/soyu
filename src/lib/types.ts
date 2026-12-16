@@ -13,6 +13,7 @@ export type Product = T & {
   pieces: number | null
   image_url: string | null
   is_available: boolean
+  coming_soon: boolean
   sort_order: number
   product_variants?: { id: string; pieces: number; price: number; total_weight_g: number | null; sort_order: number }[]
   product_ingredients?: { grams: number | null; qty_note_ro: string | null; qty_note_ru: string | null; qty_note_en: string | null; ingredients: T }[]

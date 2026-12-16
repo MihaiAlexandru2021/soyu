@@ -30,7 +30,7 @@ export default function Products() {
         {items.map((p) => (
           <tr key={p.id}>
             <td>{p.image_url ? <img className="ui-thumb" src={p.image_url} alt="" loading="lazy" /> : <span className="ui-thumb" />}</td>
-            <td><Link className="ui-link" to={`/admin/product/${p.id}`}>{p.name_ro}</Link></td>
+            <td><Link className="ui-link" to={`/admin/product/${p.id}`}>{p.name_ro}</Link>{p.coming_soon && <> <Badge>{a.soon}</Badge></>}</td>
             <td className="ui-num">{p.price} {t.currency}</td>
             <td className="ui-num">{p.total_weight_g ? `${p.total_weight_g} g` : '-'}</td>
             <td>

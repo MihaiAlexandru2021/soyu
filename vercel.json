@@ -1,1 +1,4 @@
-{ "rewrites": [{ "source": "/((?!brand/|assets/|favicon.svg).*)", "destination": "/index.html" }] }
+{
+  "rewrites": [{ "source": "/((?!brand/|assets/|favicon\\.png|og-image\\.png|robots\\.txt|sitemap\\.xml).*)", "destination": "/index.html" }],
+  "headers": [{ "source": "/admin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+}

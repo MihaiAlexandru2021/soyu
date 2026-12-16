@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { DishMedia } from './DishMedia'
 import type { Product } from '../lib/types'
 import { tr, useLang, useT } from '../lib/i18n'
 import { dishView, fmtPrice, portionText } from '../lib/dish'
@@ -60,7 +61,7 @@ export default function DishSheet({ p, variantId, onClose }: { p: Product; varia
           <div className="sy-handle" />
         </div>
         <div className="sy-sheet-scroll">
-          {p.image_url && <img className="sy-sheet-img" src={p.image_url} alt={tr(p, 'name', lang)} />}
+          <DishMedia p={p} className="sy-sheet-img" />
           <div className="sy-block-plain">
             <div className="sy-line">
               <h2 id="sy-sheet-title" className="sy-sheet-title">{tr(p, 'name', lang)}</h2>
