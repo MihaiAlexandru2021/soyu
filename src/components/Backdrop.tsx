@@ -1,18 +1,21 @@
 import { useLayoutEffect } from 'react'
 
-// Fundalul meniului public: textură neagră discretă (se repetă fără cusătură), pagodă cu soare roșu,
-// crenguță de sakura și panou de scânduri. Totul e decor (aria-hidden), fix în spatele conținutului.
+// Fundalul aplicației: textură neagră discretă (se repetă fără cusătură), panou de scânduri în stânga și vignetă.
+// Varianta completă (meniul public) adaugă pagoda cu luna roșie și crenguța de sakura.
+// `minimal` = doar structura neagră + scândurile din stânga: admin și pagini de eroare, fără desene.
 // Activează tema închisă (body.theme-dark) din ui/tokens.css; useLayoutEffect = fără licărire de temă deschisă.
-export default function Backdrop() {
+export default function Backdrop({ minimal = false }: { minimal?: boolean }) {
   useLayoutEffect(() => {
-    document.body.classList.add('theme-dark')
-    return () => document.body.classList.remove('theme-dark')
-  }, [])
+    const cl = document.body.classList
+    cl.add('theme-dark')
+    if (minimal) cl.add('bd-minimal')
+    return () => { cl.remove('theme-dark'); cl.remove('bd-minimal') }
+  }, [minimal])
   return (
     <div className="backdrop" aria-hidden="true">
-      <img className="bd-pagoda" src="/bg/pagoda-moon.svg" alt="" decoding="async" />
+      {!minimal && <img className="bd-pagoda" src="/bg/pagoda-moon.svg" alt="" decoding="async" />}
       <div className="bd-slats" />
-      <img className="bd-sakura" src="/bg/sakura-branch.svg" alt="" decoding="async" />
+      {!minimal && <img className="bd-sakura" src="/bg/sakura-branch.svg" alt="" decoding="async" />}
       <div className="bd-vignette" />
     </div>
   )

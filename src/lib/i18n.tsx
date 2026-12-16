@@ -26,6 +26,7 @@ const UI = {
     sheetAllergens: 'Alergeni & detalii alimentare', noAllergens: 'Fără alergeni declarați', contains: 'Alergeni',
     footerLeft: 'SOYU Sushi Bar · Prețurile includ TVA', footerRight: 'Întrebați ospătarul pentru alergii severe',
     notFound: 'Preparatul nu a fost găsit.', empty: 'Niciun preparat în această categorie.', currency: 'lei', loading: 'Se încarcă…',
+    notFoundTitle: 'Pagina nu a fost găsită', notFoundText: 'Adresa nu există sau a fost mutată.', errorTitle: 'Ceva nu a mers bine', errorText: 'Nu am putut încărca meniul. Încearcă din nou în câteva momente.', retry: 'Încearcă din nou',
   },
   en: {
     ingredients: 'Main ingredients', allergens: 'Allergens', pcs: 'pcs', error: 'Could not load the menu.',
@@ -34,6 +35,7 @@ const UI = {
     sheetAllergens: 'Allergens & dietary notes', noAllergens: 'No declared allergens', contains: 'Allergens',
     footerLeft: 'SOYU Sushi Bar · Prices include VAT', footerRight: 'Ask your server for severe allergies',
     notFound: 'Dish not found.', empty: 'No dishes in this category.', currency: 'lei', loading: 'Loading…',
+    notFoundTitle: 'Page not found', notFoundText: 'This address does not exist or has moved.', errorTitle: 'Something went wrong', errorText: 'We could not load the menu. Please try again in a moment.', retry: 'Try again',
   },
   ru: {
     ingredients: 'Основные ингредиенты', allergens: 'Аллергены', pcs: 'шт', error: 'Не удалось загрузить меню.',
@@ -42,6 +44,7 @@ const UI = {
     sheetAllergens: 'Аллергены и состав', noAllergens: 'Аллергены не указаны', contains: 'Аллергены',
     footerLeft: 'SOYU Sushi Bar · Цены указаны с НДС', footerRight: 'Уточните у официанта при сильной аллергии',
     notFound: 'Блюдо не найдено.', empty: 'В этой категории нет блюд.', currency: 'лей', loading: 'Загрузка…',
+    notFoundTitle: 'Страница не найдена', notFoundText: 'Такого адреса не существует, или страница была перемещена.', errorTitle: 'Что-то пошло не так', errorText: 'Не удалось загрузить меню. Попробуйте ещё раз чуть позже.', retry: 'Повторить',
   },
 }
 export const useT = () => UI[useLang().lang]

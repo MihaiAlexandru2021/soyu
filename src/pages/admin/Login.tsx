@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { Alert, AppHeader, Button, Card, Field, Input } from '../../ui'
 import LangSelect from '../../components/LangSelect'
+import Backdrop from '../../components/Backdrop'
 import { useA } from '../../lib/admin-i18n'
 
 export default function Login() {
@@ -21,6 +22,7 @@ export default function Login() {
 
   return (
     <div className="ui-page">
+      <Backdrop minimal />
       <AppHeader title={a.adminTitle} subtitle={a.loginSub} right={<LangSelect />} />
       <main className="ui-main">
         <Card className="ui-narrow">

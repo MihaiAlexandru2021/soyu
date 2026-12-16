@@ -31,7 +31,8 @@
 }
 
 /* Tema închisă a meniului public (culori eșantionate din posterele SOYU). Se activează prin
-   body.theme-dark (componenta Backdrop). Adminul rămâne pe tema deschisă. */
+   body.theme-dark (componenta Backdrop). Meniul public folosește Backdrop complet (pagodă, sakura); adminul și paginile de eroare
+   folosesc <Backdrop minimal />: aceeași temă, doar textură neagră + scândurile din stânga. */
 body.theme-dark {
   --primary: #9b2527; --on-primary: #f2dcc1;
   --accent: #d5b191; --on-accent: #1a0d08; --price: #dab596;

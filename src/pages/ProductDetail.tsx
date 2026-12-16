@@ -8,7 +8,8 @@ import Hero, { MenuFooter } from '../components/MenuHeader'
 import Backdrop from '../components/Backdrop'
 import { AdminBarIfFromAdmin } from '../components/AdminNav'
 import DishDetails from '../components/DishDetails'
-import { Alert, Icon, LinkButton } from '../ui'
+import { LoadErrorPage } from '../components/ErrorPage'
+import { Icon, LinkButton } from '../ui'
 
 export default function ProductDetail() {
   const { id } = useParams()
@@ -18,8 +19,8 @@ export default function ProductDetail() {
   const t = useT()
   const nav = useNavigate()
 
-  if (!envOk) return <div className="ui-main"><Alert kind="error">Lipsește configurarea Supabase.</Alert></div>
-  if (err) return <div className="ui-main"><Alert kind="error">{t.error}: {err}</Alert></div>
+  if (!envOk) return <LoadErrorPage detail="Lipsește configurarea Supabase: completează VITE_SUPABASE_URL și VITE_SUPABASE_ANON_KEY în .env și repornește `npm run dev`." />
+  if (err) return <LoadErrorPage detail={err} />
 
   const p = data?.products.find((x) => x.id === id)
   const cat = data?.cats.find((c) => c.id === p?.category_id)

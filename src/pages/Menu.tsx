@@ -10,7 +10,8 @@ import Hero, { MenuFooter } from '../components/MenuHeader'
 import Backdrop from '../components/Backdrop'
 import DishSheet from '../components/DishSheet'
 import { AdminBarIfFromAdmin } from '../components/AdminNav'
-import { Alert, Skeleton } from '../ui'
+import { LoadErrorPage } from '../components/ErrorPage'
+import { Skeleton } from '../ui'
 
 export default function Menu() {
   const { data, err } = useMenuData()
@@ -21,8 +22,8 @@ export default function Menu() {
   const nav = useNavigate()
   const wide = useMediaQuery('(min-width: 1024px)') // desktop: pagină de produs; mobil: bottom sheet
 
-  if (!envOk) return <div className="ui-main"><Alert kind="error">Lipsește configurarea Supabase: completează VITE_SUPABASE_URL și VITE_SUPABASE_ANON_KEY în .env și repornește `npm run dev`.</Alert></div>
-  if (err) return <div className="ui-main"><Alert kind="error">{t.error}: {err}</Alert></div>
+  if (!envOk) return <LoadErrorPage detail="Lipsește configurarea Supabase: completează VITE_SUPABASE_URL și VITE_SUPABASE_ANON_KEY în .env și repornește `npm run dev`." />
+  if (err) return <LoadErrorPage detail={err} />
 
   const shown = data ? data.cats.filter((c) => data.products.some((p) => p.category_id === c.id)) : []
   const opened = data?.products.find((p) => p.id === openId)

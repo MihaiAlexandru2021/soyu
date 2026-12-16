@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase'
 import { Alert, AppHeader, Button } from '../../ui'
 import { AdminNav, signOutAdmin } from '../../components/AdminNav'
 import LangSelect from '../../components/LangSelect'
+import Backdrop from '../../components/Backdrop'
 import { useA } from '../../lib/admin-i18n'
 
 // Gardă UI. Securitatea reală este în RLS (is_admin()) — aici doar UX.
@@ -28,11 +29,12 @@ export default function AdminGuard() {
     })()
   }, [])
 
-  if (state.s === 'loading') return <div className="ui-main"><p className="ui-muted">{a.loading}</p></div>
+  if (state.s === 'loading') return <><Backdrop minimal /><div className="ui-main"><p className="ui-muted">{a.loading}</p></div></>
   if (state.s === 'out') return <Navigate to="/admin/login" replace />
   if (state.s === 'denied')
     return (
       <div className="ui-page">
+        <Backdrop minimal />
         <AppHeader title={a.adminTitle} right={<LangSelect />} />
         <main className="ui-main">
           <Alert kind="error">{state.kind === 'error' ? a.adminsError(state.msg) : a.notAdmin}</Alert>
@@ -43,6 +45,7 @@ export default function AdminGuard() {
 
   return (
     <div className="ui-page">
+      <Backdrop minimal />
       <AppHeader title={a.adminTitle} subtitle={a.adminSub} right={<LangSelect />} />
       <AdminNav />
       <main className="ui-main"><Outlet /></main>

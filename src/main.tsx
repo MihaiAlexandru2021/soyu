@@ -8,6 +8,8 @@ import AdminGuard from './pages/admin/AdminGuard'
 import Products from './pages/admin/Products'
 import ProductForm from './pages/admin/ProductForm'
 import Lookups from './pages/admin/Lookups'
+import { NotFoundPage } from './components/ErrorPage'
+import ErrorBoundary from './components/ErrorBoundary'
 import { LangProvider } from './lib/i18n'
 import './fonts'
 import './ui/tokens.css'
@@ -18,6 +20,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <LangProvider>
     <BrowserRouter>
+      <ErrorBoundary>
       <Routes>
         <Route path="/" element={<Menu />} />
         <Route path="/product/:id" element={<ProductDetail />} />
@@ -28,7 +31,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           <Route path="product/:id" element={<ProductForm />} />
           <Route path="lookups" element={<Lookups />} />
         </Route>
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </ErrorBoundary>
     </BrowserRouter>
     </LangProvider>
   </React.StrictMode>
