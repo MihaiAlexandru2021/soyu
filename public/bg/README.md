@@ -3,7 +3,7 @@
 | Fișier | Rol |
 |---|---|
 | `texture.webp` | Textură neagră discretă 768×768, **se repetă fără cusătură** pe orice axă (fundal fix în CSS). ~12 KB. |
-| `pagoda-moon.svg` | Pagodă neagră cu soare roșu (gradient `#b21418` → `#5b0d0b`) în spate. |
+| `pagoda-moon.svg` | Pagodă japoneză cu 5 etaje (siluetă neagră cu detalii gri: țigle, căpriori, balustrade, uși, soclu de piatră, vârf cu 9 inele) și lună roșie cu pete și cratere în spate. Desenată în cod; generatorul nu e în repo. ~65 KB. |
 | `sakura-branch.svg` | Crenguță de sakura (38 flori). Poate fi oglindită cu `transform: scaleX(-1)`. |
 | scânduri de lemn | Nu e fișier: CSS pur în `.bd-slats` (`src/styles.css`), ajustabil. |
 

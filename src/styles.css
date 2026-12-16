@@ -41,8 +41,8 @@ table { width: 100%; border-collapse: collapse } td, th { padding: 6px; border-b
   background: #0a0605 url(/bg/texture.webp) repeat 0 0 / 768px 768px;   /* se repetă fără cusătură pe orice axă */
 }
 .bd-pagoda {
-  position: absolute; top: 3vh; right: clamp(-22vw, calc(50vw - 640px), 4vw); width: clamp(340px, 92vw, 640px); opacity: .62;
-  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 94%); mask-image: linear-gradient(to bottom, #000 58%, transparent 94%);
+  position: absolute; top: 5vh; right: clamp(-30vw, calc(50vw - 720px), 2vw); width: clamp(420px, 120vw, 680px); opacity: .8;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
 }
 .bd-sakura {
   position: absolute; top: -2vh; left: -8vw; width: clamp(360px, 105vw, 760px); opacity: .85;
