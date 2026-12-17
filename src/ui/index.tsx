@@ -13,6 +13,7 @@ const PATHS = {
   add: 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
   chevron: 'M7 10l5 5 5-5z',
   more: 'M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  search: 'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
   upload: 'M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z',
   check: 'M9 16.17 4.83 12l-1.41 1.41L9 19 21 7l-1.41-1.41z',
 }
@@ -133,6 +134,20 @@ export function FileInput({ label, empty, accept, onFile, name, busy }: { label:
     </label>
   )
 }
+// Căutare: câmp cu iconiță + buton de ștergere. Valoarea o ține părintele (filtrare pe client).
+export function SearchInput({ value, onChange, placeholder, clearLabel }: { value: string; onChange: (v: string) => void; placeholder: string; clearLabel: string }) {
+  return (
+    <div className="ui-search" role="search">
+      <Icon name="search" size={20} />
+      <input className="ui-input" type="search" inputMode="search" enterKeyHint="search" autoComplete="off" value={value} placeholder={placeholder} aria-label={placeholder} onChange={(e) => onChange(e.target.value)} />
+      {value && <button type="button" className="ui-search-x" aria-label={clearLabel} onClick={() => onChange('')}><Icon name="close" size={18} /></button>}
+    </div>
+  )
+}
+// Potrivire fără diacritice și fără diferență de majuscule (ex. „peste” găsește „Pește”, „сёмга” = „семга”), pe oricâte câmpuri.
+const norm = (x: unknown) => String(x ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ё/gi, 'е').toLowerCase()
+export const matchesQuery = (q: string, ...fields: unknown[]) => { const n = norm(q).trim(); return !n || fields.some((f) => norm(f).includes(n)) }
+
 export function Group({ legend, children }: { legend: string; children: ReactNode }) {
   return <fieldset className="ui-group"><legend>{legend}</legend>{children}</fieldset>
 }

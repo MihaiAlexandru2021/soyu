@@ -4,13 +4,15 @@ import { supabase } from '../../lib/supabase'
 import type { Product } from '../../lib/types'
 import { useA } from '../../lib/admin-i18n'
 import { tr, useLang, useT } from '../../lib/i18n'
-import { Badge, Button, Checkbox, LinkButton, PageHeader } from '../../ui'
+import { Badge, Button, Checkbox, LinkButton, PageHeader, SearchInput, matchesQuery } from '../../ui'
 
 export default function Products() {
   const [items, setItems] = useState<Product[]>([])
   const a = useA()
   const t = useT()
   const { lang } = useLang()
+  const [q, setQ] = useState('')
+  const shown = items.filter((p) => matchesQuery(q, p.name_ro, p.name_ru, p.name_en, p.description_ro, p.description_ru, p.description_en))
   const load = () => supabase.from('products').select('*').order('sort_order').then(({ data }) => setItems((data as Product[]) ?? []))
   useEffect(() => { load() }, [])
 
@@ -27,8 +29,9 @@ export default function Products() {
   return (
     <>
       <PageHeader title={a.navProducts} actions={<LinkButton to="/admin/product/new">{a.newProduct}</LinkButton>} />
+      <SearchInput value={q} onChange={setQ} placeholder={a.searchPh} clearLabel={a.clearSearch} />
       <ul className="ui-plist">
-        {items.map((p) => (
+        {shown.map((p) => (
           <li key={p.id} className="ui-prow">
             {p.image_url ? <img className="ui-thumb" src={p.image_url} alt="" loading="lazy" /> : <span className="ui-thumb" />}
             <div className="ui-prow-main">
@@ -41,7 +44,7 @@ export default function Products() {
             </div>
           </li>
         ))}
-        {!items.length && <li className="ui-muted">{a.noProducts}</li>}
+        {!shown.length && <li className="ui-muted">{items.length ? a.noResults : a.noProducts}</li>}
       </ul>
     </>
   )

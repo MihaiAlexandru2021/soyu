@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import TrInputs from '../../components/TrInputs'
-import { Button, Card, PageHeader } from '../../ui'
+import { Button, Card, PageHeader, SearchInput, matchesQuery } from '../../ui'
 import { useA } from '../../lib/admin-i18n'
 import { tr, useLang } from '../../lib/i18n'
 
@@ -11,6 +11,7 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
   const a = useA()
   const { lang } = useLang()
   const [bad, setBad] = useState(false)
+  const [q, setQ] = useState('')
   const [rows, setRows] = useState<Row[]>([])
   const [val, setVal] = useState<Record<string, string>>({ ro: '', en: '', ru: '' })
   const [editId, setEditId] = useState<string | number | null>(null)
@@ -53,8 +54,9 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
           </div>
         </form>
       </Card>
+      <SearchInput value={q} onChange={setQ} placeholder={a.searchPh} clearLabel={a.clearSearch} />
       <ul className="ui-list">
-        {rows.map((r) => (
+        {rows.filter((r) => matchesQuery(q, r.name_ro, r.name_ru, r.name_en)).map((r) => (
           <li key={r.id}>
             <span><span>{tr(r, 'name', lang)}</span><span className="ui-muted ui-hint">RO: {r.name_ro} · RU: {r.name_ru ?? '—'} · EN: {r.name_en ?? '—'}</span></span>
             <span className="ui-row">
@@ -63,7 +65,7 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
             </span>
           </li>
         ))}
-        {!rows.length && <li className="ui-muted">{a.listEmpty}</li>}
+        {!rows.some((r) => matchesQuery(q, r.name_ro, r.name_ru, r.name_en)) && <li className="ui-muted">{rows.length ? a.noResults : a.listEmpty}</li>}
       </ul>
     </section>
   )
