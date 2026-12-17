@@ -63,7 +63,9 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
       <ul className="ui-list">
         {rows.filter((r) => matchesQuery(q, r.name_ro, r.name_ru, r.name_en)).map((r) => (
           <li key={r.id}>
-            <span><span>{tr(r, 'name', lang)}</span><span className="ui-muted ui-hint">RO: {r.name_ro} · RU: {r.name_ru ?? '—'} · EN: {r.name_en ?? '—'}</span></span>
+            <span><span>{tr(r, 'name', lang)}</span><span className="ui-muted ui-hint ui-langlines">
+                <span>RO: {r.name_ro}</span><span>RU: {r.name_ru ?? '—'}</span><span>EN: {r.name_en ?? '—'}</span>
+              </span></span>
             <span className="ui-row">
               <Button size="sm" variant="ghost" onClick={() => edit(r)}>{a.edit}</Button>
               <Button size="sm" variant="danger" disabled={editId !== null} title={editId !== null ? a.finishEditing : undefined} onClick={() => del(r.id)} aria-label={a.del}>×</Button>
