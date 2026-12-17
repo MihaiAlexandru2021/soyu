@@ -113,3 +113,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px }
 
 /* bottom sheet generic (formulare admin): înălțime după conținut */
 .sy-sheet--auto { height: auto; max-height: 90vh; max-height: 90dvh }
+
+/* Pe desktop, „bottom sheet”-ul generic (formulare admin) devine fereastră popup centrată */
+@media (min-width: 761px) {
+  .sy-sheet-root:has(.sy-sheet--auto) { justify-content: center; align-items: center; padding: var(--s-5) }
+  .sy-sheet--auto { overflow: hidden; max-width: 520px; height: auto; max-height: min(86vh, 760px); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 24px 64px rgba(0, 0, 0, .6); animation: sy-pop 160ms ease-out }
+  .sy-sheet--auto .sy-grab { display: none }
+  .sy-sheet--auto .sy-sheet-scroll { padding-top: var(--s-5) }
+  @keyframes sy-pop { from { transform: scale(.97); opacity: 0 } }
+}
