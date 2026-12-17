@@ -8,13 +8,14 @@ import BottomSheet from './BottomSheet'
 // Câmp în 3 limbi (ro/ru/en), COLAPSAT: se vede doar un rezumat + ce limbi sunt completate.
 // Click: pe mobil se deschide un bottom sheet cu cele 3 câmpuri, pe desktop se extinde pe loc.
 // RO e obligatoriu, dar validarea o face formularul (prin `invalid`), pentru că un câmp ascuns nu poate fi validat de browser.
-export default function TrInputs({ label, values, onChange, multiline, compact, invalid, placeholder }: {
+export default function TrInputs({ label, values, onChange, multiline, compact, invalid, placeholder, expanded }: {
   label: string
   values: Record<string, string>
   onChange: (lang: string, v: string) => void
   multiline?: boolean
   compact?: boolean
   invalid?: boolean
+  expanded?: boolean // fără colapsare: doar cele 3 câmpuri (ex. când sunt deja într-un bottom sheet)
   placeholder?: (lang: string) => string
 }) {
   const a = useA()
@@ -39,6 +40,7 @@ export default function TrInputs({ label, values, onChange, multiline, compact, 
     )
   })
 
+  if (expanded) return <div className="ui-tr-sheet">{fields}</div>
   return (
     <div className={`ui-tr${compact ? ' ui-tr--compact' : ''}${invalid ? ' ui-tr--invalid' : ''}${open && !mobile ? ' ui-tr--open' : ''}`}>
       <button type="button" className="ui-tr-head" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>

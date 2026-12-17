@@ -28,7 +28,7 @@ export default function Products() {
 
   return (
     <>
-      <PageHeader title={a.navProducts} actions={<LinkButton to="/admin/product/new">{a.newProduct}</LinkButton>} />
+      <PageHeader title={a.navProducts} actions={<LinkButton to="/admin/product/new">{a.add}</LinkButton>} />
       <SearchInput value={q} onChange={setQ} placeholder={a.searchPh} clearLabel={a.clearSearch} />
       <ul className="ui-plist">
         {shown.map((p) => (
