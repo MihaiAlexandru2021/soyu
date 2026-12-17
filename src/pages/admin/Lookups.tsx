@@ -11,12 +11,16 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
   const a = useA()
   const { lang } = useLang()
   const [bad, setBad] = useState(false)
+  const [formOpen, setFormOpen] = useState(false) // formularul apare la „Adaugă” (ca la Produs nou) sau la „Editează”
   const [q, setQ] = useState('')
   const [rows, setRows] = useState<Row[]>([])
   const [val, setVal] = useState<Record<string, string>>({ ro: '', en: '', ru: '' })
   const [editId, setEditId] = useState<string | number | null>(null)
   const load = () => supabase.from(table).select('*').order('name_ro').then(({ data }) => setRows((data as Row[]) ?? []))
   useEffect(() => { load() }, [])
+
+  const closeForm = () => { setVal({ ro: '', en: '', ru: '' }); setEditId(null); setBad(false); setFormOpen(false) }
+  const openNew = () => { setVal({ ro: '', en: '', ru: '' }); setEditId(null); setFormOpen(true) }
 
   async function save(e: React.FormEvent) {
     e.preventDefault()
@@ -29,7 +33,7 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
       ? await supabase.from(table).update(row).eq('id', editId)
       : await supabase.from(table).insert(row)
     if (error) return alert(error.code === '23505' ? a.duplicate : error.message)
-    setVal({ ro: '', en: '', ru: '' }); setEditId(null); load()
+    closeForm(); load()
   }
   async function del(id: string | number) {
     if (editId !== null) return // în timpul editării ștergerea e blocată
@@ -38,22 +42,22 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
     load()
   }
   function edit(r: Row) {
-    setEditId(r.id)
+    setEditId(r.id); setFormOpen(true)
     setVal({ ro: r.name_ro, en: r.name_en ?? '', ru: r.name_ru ?? '' })
   }
 
   return (
     <section className="ui-stack" key={table}>
-      <PageHeader title={a[kind]} />
-      <Card>
+      <PageHeader title={a[kind]} actions={<Button onClick={openNew}>{a.newLookup[kind]}</Button>} />
+      {formOpen && <Card>
         <form className="ui-stack" onSubmit={save}>
           <TrInputs label={a.name} invalid={bad} values={val} onChange={(l, v) => setVal({ ...val, [l]: v })} />
           <div className="ui-row">
-            <Button type="submit">{editId !== null ? a.save : a.add}</Button>
-            {editId !== null && <Button variant="ghost" onClick={() => { setEditId(null); setVal({ ro: '', en: '', ru: '' }) }}>{a.cancel}</Button>}
+            <Button type="submit">{a.save}</Button>
+            <Button variant="ghost" onClick={closeForm}>{a.cancel}</Button>
           </div>
         </form>
-      </Card>
+      </Card>}
       <SearchInput value={q} onChange={setQ} placeholder={a.searchPh} clearLabel={a.clearSearch} />
       <ul className="ui-list">
         {rows.filter((r) => matchesQuery(q, r.name_ro, r.name_ru, r.name_en)).map((r) => (

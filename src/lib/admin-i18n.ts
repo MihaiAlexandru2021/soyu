@@ -3,7 +3,7 @@ import { useLang } from './i18n'
 // Texte pentru interfața de admin (RO / EN / RU). Datele (nume produse etc.) se editează separat pe limbi în formulare.
 const ro = {
   adminTitle: 'Admin', adminSub: 'Panou de administrare', loginSub: 'Autentificare',
-  navProducts: 'Produse', navCategories: 'Categorii', searchPh: 'Caută…', clearSearch: 'Șterge căutarea', noResults: 'Niciun rezultat.', done: 'Gata', emptyVal: '— necompletat —', qtyNoteLabel: 'Notă cantitate', nameRequired: 'Numele în română este obligatoriu.', navIngredients: 'Ingrediente', navAllergens: 'Alergeni', navMenu: 'Vezi meniul', signOut: 'Ieșire', navLabel: 'Admin',
+  navProducts: 'Produse', navCategories: 'Categorii', newLookup: { categories: 'Categorie nouă', ingredients: 'Ingredient nou', allergens: 'Alergen nou' }, searchPh: 'Caută…', clearSearch: 'Șterge căutarea', noResults: 'Niciun rezultat.', done: 'Gata', emptyVal: '— necompletat —', qtyNoteLabel: 'Notă cantitate', nameRequired: 'Numele în română este obligatoriu.', navIngredients: 'Ingrediente', navAllergens: 'Alergeni', navMenu: 'Vezi meniul', signOut: 'Ieșire', navLabel: 'Admin',
   choosePhoto: 'Alege poza', noPhoto: 'Nicio poză aleasă', removePhoto: 'Șterge poza', uploading: 'Se încarcă poza…', priceWeight: (p: string, w: string) => [p, w].filter(Boolean).join(' · '),
   needMigration: (c: string) => `Coloana „${c}” lipsește din baza de date. Rulează în Supabase SQL Editor fișierul supabase/migrations/004_coming_soon.sql, apoi încearcă din nou.`,
   allergenNone: 'Niciun alergen definit încă.', listEmpty: 'Nicio intrare încă.',
@@ -31,7 +31,7 @@ const ro = {
 type Dict = typeof ro
 const en: Dict = {
   adminTitle: 'Admin', adminSub: 'Admin panel', loginSub: 'Sign in',
-  navProducts: 'Products', navCategories: 'Categories', searchPh: 'Search…', clearSearch: 'Clear search', noResults: 'No results.', done: 'Done', emptyVal: '— empty —', qtyNoteLabel: 'Amount note', nameRequired: 'The Romanian name is required.', navIngredients: 'Ingredients', navAllergens: 'Allergens', navMenu: 'View menu', signOut: 'Sign out', navLabel: 'Admin',
+  navProducts: 'Products', navCategories: 'Categories', newLookup: { categories: 'New category', ingredients: 'New ingredient', allergens: 'New allergen' }, searchPh: 'Search…', clearSearch: 'Clear search', noResults: 'No results.', done: 'Done', emptyVal: '— empty —', qtyNoteLabel: 'Amount note', nameRequired: 'The Romanian name is required.', navIngredients: 'Ingredients', navAllergens: 'Allergens', navMenu: 'View menu', signOut: 'Sign out', navLabel: 'Admin',
   choosePhoto: 'Choose photo', noPhoto: 'No photo chosen', removePhoto: 'Remove photo', uploading: 'Uploading photo…', priceWeight: (p: string, w: string) => [p, w].filter(Boolean).join(' · '),
   needMigration: (c: string) => `The “${c}” column is missing in the database. Run supabase/migrations/004_coming_soon.sql in the Supabase SQL Editor, then try again.`,
   allergenNone: 'No allergens defined yet.', listEmpty: 'No entries yet.',
@@ -58,7 +58,7 @@ const en: Dict = {
 }
 const ru: Dict = {
   adminTitle: 'Админ', adminSub: 'Панель управления', loginSub: 'Вход',
-  navProducts: 'Продукты', navCategories: 'Категории', searchPh: 'Поиск…', clearSearch: 'Очистить поиск', noResults: 'Ничего не найдено.', done: 'Готово', emptyVal: '— не заполнено —', qtyNoteLabel: 'Заметка о количестве', nameRequired: 'Название на румынском обязательно.', navIngredients: 'Ингредиенты', navAllergens: 'Аллергены', navMenu: 'Смотреть меню', signOut: 'Выйти', navLabel: 'Админ',
+  navProducts: 'Продукты', navCategories: 'Категории', newLookup: { categories: 'Новая категория', ingredients: 'Новый ингредиент', allergens: 'Новый аллерген' }, searchPh: 'Поиск…', clearSearch: 'Очистить поиск', noResults: 'Ничего не найдено.', done: 'Готово', emptyVal: '— не заполнено —', qtyNoteLabel: 'Заметка о количестве', nameRequired: 'Название на румынском обязательно.', navIngredients: 'Ингредиенты', navAllergens: 'Аллергены', navMenu: 'Смотреть меню', signOut: 'Выйти', navLabel: 'Админ',
   choosePhoto: 'Выбрать фото', noPhoto: 'Фото не выбрано', removePhoto: 'Удалить фото', uploading: 'Загрузка фото…', priceWeight: (p: string, w: string) => [p, w].filter(Boolean).join(' · '),
   needMigration: (c: string) => `В базе данных нет колонки «${c}». Выполните в Supabase SQL Editor файл supabase/migrations/004_coming_soon.sql и повторите попытку.`,
   allergenNone: 'Аллергены ещё не добавлены.', listEmpty: 'Записей пока нет.',
