@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import type { Product } from '../../lib/types'
 import { useA } from '../../lib/admin-i18n'
-import { useT } from '../../lib/i18n'
+import { tr, useLang, useT } from '../../lib/i18n'
 import { Badge, Button, Checkbox, LinkButton, PageHeader } from '../../ui'
 
 export default function Products() {
   const [items, setItems] = useState<Product[]>([])
   const a = useA()
   const t = useT()
+  const { lang } = useLang()
   const load = () => supabase.from('products').select('*').order('sort_order').then(({ data }) => setItems((data as Product[]) ?? []))
   useEffect(() => { load() }, [])
 
@@ -31,7 +32,7 @@ export default function Products() {
           <li key={p.id} className="ui-prow">
             {p.image_url ? <img className="ui-thumb" src={p.image_url} alt="" loading="lazy" /> : <span className="ui-thumb" />}
             <div className="ui-prow-main">
-              <span className="ui-prow-name"><Link className="ui-link" to={`/admin/product/${p.id}`}>{p.name_ro}</Link>{p.coming_soon && <> <Badge>{a.soon}</Badge></>}</span>
+              <span className="ui-prow-name"><Link className="ui-link" to={`/admin/product/${p.id}`}>{tr(p, 'name', lang)}</Link>{p.coming_soon && <> <Badge>{a.soon}</Badge></>}</span>
               <span className="ui-prow-meta">{a.priceWeight(`${p.price} ${t.currency}`, p.total_weight_g ? `${p.total_weight_g} g` : '')}</span>
             </div>
             <div className="ui-prow-actions">

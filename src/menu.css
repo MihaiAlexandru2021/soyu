@@ -110,3 +110,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px }
 
 /* Mobil: panoul de scânduri cu ~10% mai lat (26px -> 29px) */
 @media (max-width: 640px) { .bd-slats { width: 29px } }
+
+/* bottom sheet generic (formulare admin): înălțime după conținut */
+.sy-sheet--auto { height: auto; max-height: 90vh; max-height: 90dvh }

@@ -256,3 +256,26 @@ body.theme-dark { color-scheme: dark }
   .ui-btn--icon { min-width: 40px }
   .ui-main { padding: var(--s-4) var(--s-3) }
 }
+
+/* ---- câmp în 3 limbi, colapsat ---- */
+.ui-tr { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-low); min-width: 0 }
+.ui-tr--invalid { border-color: var(--danger) }
+.ui-tr-head { width: 100%; display: flex; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-3); background: none; border: 0; cursor: pointer; text-align: left; min-height: 52px; color: var(--on-surface) }
+.ui-tr-head:hover { background: var(--surface-mid) }
+.ui-tr-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm) }
+.ui-tr-head > .ui-icon { color: var(--on-variant); transition: transform var(--t-fast) }
+.ui-tr--open .ui-tr-head > .ui-icon { transform: rotate(180deg) }
+.ui-tr-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px }
+.ui-tr-sum { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ui-tr-multi { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical }
+.ui-tr-empty { color: var(--outline) }
+.ui-tr-langs { flex: none; display: flex; gap: 4px }
+.ui-tr-langs > span { font-family: var(--font-price); font-size: 10px; line-height: 16px; padding: 0 5px; border-radius: var(--r-full); border: 1px solid var(--line); color: var(--outline) }
+.ui-tr-langs > span.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
+.ui-tr-body { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-2) var(--s-3) var(--s-3); border-top: 1px solid var(--line) }
+.ui-tr-sheet { display: flex; flex-direction: column; gap: var(--s-3) }
+.ui-tr--compact { flex-basis: 100% }
+.ui-tr--compact .ui-tr-head { min-height: 40px; padding-block: 4px }
+.ui-tr--compact .ui-tr-text { flex-direction: row; align-items: baseline; gap: var(--s-2) }
+.ui-tr--compact .ui-tr-sum { font-size: 12px }
+@media (max-width: 420px) { .ui-tr-langs { display: none } }

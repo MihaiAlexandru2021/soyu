@@ -3,11 +3,14 @@ import { supabase } from '../../lib/supabase'
 import TrInputs from '../../components/TrInputs'
 import { Button, Card, PageHeader } from '../../ui'
 import { useA } from '../../lib/admin-i18n'
+import { tr, useLang } from '../../lib/i18n'
 
 type Row = { id: string | number; name_ro: string; name_en: string | null; name_ru: string | null }
 
 function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'allergens'; kind: 'categories' | 'ingredients' | 'allergens' }) {
   const a = useA()
+  const { lang } = useLang()
+  const [bad, setBad] = useState(false)
   const [rows, setRows] = useState<Row[]>([])
   const [val, setVal] = useState<Record<string, string>>({ ro: '', en: '', ru: '' })
   const [editId, setEditId] = useState<string | number | null>(null)
@@ -17,7 +20,8 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
   async function save(e: React.FormEvent) {
     e.preventDefault()
     const row = { name_ro: val.ro.trim(), name_en: val.en.trim() || null, name_ru: val.ru.trim() || null }
-    if (!row.name_ro) return
+    if (!row.name_ro) { setBad(false); setTimeout(() => setBad(true)); return }
+    setBad(false)
     const norm = (x: string) => x.trim().toLowerCase()
     if (rows.some((r) => r.id !== editId && norm(r.name_ro) === norm(row.name_ro))) return alert(a.duplicate) // nume unic, fără diferență de majuscule
     const { error } = editId !== null
@@ -42,7 +46,7 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
       <PageHeader title={a[kind]} />
       <Card>
         <form className="ui-stack" onSubmit={save}>
-          <TrInputs label={a.name} values={val} onChange={(l, v) => setVal({ ...val, [l]: v })} />
+          <TrInputs label={a.name} invalid={bad} values={val} onChange={(l, v) => setVal({ ...val, [l]: v })} />
           <div className="ui-row">
             <Button type="submit">{editId !== null ? a.save : a.add}</Button>
             {editId !== null && <Button variant="ghost" onClick={() => { setEditId(null); setVal({ ro: '', en: '', ru: '' }) }}>{a.cancel}</Button>}
@@ -52,7 +56,7 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
       <ul className="ui-list">
         {rows.map((r) => (
           <li key={r.id}>
-            <span><span>{r.name_ro}</span><span className="ui-muted ui-hint">EN: {r.name_en ?? '—'} · RU: {r.name_ru ?? '—'}</span></span>
+            <span><span>{tr(r, 'name', lang)}</span><span className="ui-muted ui-hint">RO: {r.name_ro} · RU: {r.name_ru ?? '—'} · EN: {r.name_en ?? '—'}</span></span>
             <span className="ui-row">
               <Button size="sm" variant="ghost" onClick={() => edit(r)}>{a.edit}</Button>
               <Button size="sm" variant="danger" disabled={editId !== null} title={editId !== null ? a.finishEditing : undefined} onClick={() => del(r.id)} aria-label={a.del}>×</Button>

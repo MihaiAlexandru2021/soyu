@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import TrInputs from '../../components/TrInputs'
 import { useA } from '../../lib/admin-i18n'
+import { tr, useLang } from '../../lib/i18n'
 import { Alert, Button, Checkbox, Field, FileInput, Input, PageHeader, Select } from '../../ui'
 import type { Allergen, Category, Ingredient } from '../../lib/types'
 
@@ -13,6 +14,8 @@ export default function ProductForm() {
   const { id } = useParams()
   const nav = useNavigate()
   const a = useA()
+  const { lang } = useLang()
+  const [nameBad, setNameBad] = useState(false)
   const [cats, setCats] = useState<Category[]>([])
   const [allIngs, setAllIngs] = useState<Ingredient[]>([])
   const [allAllergens, setAllAllergens] = useState<Allergen[]>([])
@@ -77,6 +80,8 @@ export default function ProductForm() {
   async function save(e: React.FormEvent) {
     e.preventDefault()
     setErr('')
+    if (!name.ro.trim()) { setNameBad(false); setTimeout(() => setNameBad(true)); return setErr(a.nameRequired) }
+    setNameBad(false)
     const row = {
       name_ro: name.ro, name_en: name.en || null, name_ru: name.ru || null,
       description_ro: description.ro || null, description_en: description.en || null, description_ru: description.ru || null,
@@ -122,7 +127,7 @@ export default function ProductForm() {
   return (
     <form onSubmit={save} className="ui-form ui-stack">
       <PageHeader title={id ? a.editProduct : a.newProduct} />
-      <TrInputs label={a.name} values={name} onChange={(l, v) => setName({ ...name, [l]: v })} />
+      <TrInputs label={a.name} invalid={nameBad} values={name} onChange={(l, v) => setName({ ...name, [l]: v })} />
       <TrInputs label={a.description} multiline values={description} onChange={(l, v) => setDescription({ ...description, [l]: v })} />
       <div className="ui-row">
         <Field label={a.priceLei} className="ui-grow"><Input type="number" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} required /></Field>
@@ -132,7 +137,7 @@ export default function ProductForm() {
       <Field label={a.category}>
         <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
           <option value="">{a.categoryPh}</option>
-          {cats.map((c) => <option key={c.id} value={c.id}>{c.name_ro}</option>)}
+          {cats.map((c) => <option key={c.id} value={c.id}>{tr(c, 'name', lang)}</option>)}
         </Select>
       </Field>
       <Field label={a.photo}>
@@ -164,15 +169,12 @@ export default function ProductForm() {
         <div className="ui-line" key={i}>
           <Select className="ui-grow" value={l.ingredient_id} onChange={(e) => setLine(i, 'ingredient_id', e.target.value)}>
             <option value="">{a.ingredientPh}</option>
-            {allIngs.map((g) => <option key={g.id} value={g.id}>{g.name_ro}</option>)}
+            {[...allIngs].sort((x, y) => tr(x, 'name', lang).localeCompare(tr(y, 'name', lang), lang)).map((g) => <option key={g.id} value={g.id}>{tr(g, 'name', lang)}</option>)}
           </Select>
           <Input className="ui-g" type="number" step="0.1" placeholder="g" value={l.grams} onChange={(e) => setLine(i, 'grams', e.target.value)} />
           <Button size="sm" variant="danger" aria-label={a.delIngredient} onClick={() => setLines(lines.filter((_, j) => j !== i))}>×</Button>
-          <div className="ui-notes">
-            {(['ro', 'ru', 'en'] as const).map((lg) => (
-              <Input key={lg} className="ui-grow" placeholder={a.qtyNotePh(lg.toUpperCase())} value={l[`note_${lg}`]} onChange={(e) => setLine(i, `note_${lg}` as keyof Line, e.target.value)} />
-            ))}
-          </div>
+          <TrInputs compact label={a.qtyNoteLabel} placeholder={a.qtyNotePh}
+            values={{ ro: l.note_ro, ru: l.note_ru, en: l.note_en }} onChange={(lg, v) => setLine(i, `note_${lg}` as keyof Line, v)} />
         </div>
       ))}
       <p className="ui-hint">{a.qtyHint}</p>
@@ -182,7 +184,7 @@ export default function ProductForm() {
       {!allAllergens.length && <p className="ui-hint">{a.allergenNone}</p>}
       <div className="ui-checks">
         {allAllergens.map((a) => (
-          <Checkbox key={a.id} label={a.name_ro} checked={allergenIds.includes(a.id)}
+          <Checkbox key={a.id} label={tr(a, 'name', lang)} checked={allergenIds.includes(a.id)}
             onChange={(e) => setAllergenIds(e.target.checked ? [...allergenIds, a.id] : allergenIds.filter((x) => x !== a.id))} />
         ))}
       </div>
