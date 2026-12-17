@@ -4,7 +4,7 @@ import { supabase } from '../../lib/supabase'
 import type { Product } from '../../lib/types'
 import { useA } from '../../lib/admin-i18n'
 import { useT } from '../../lib/i18n'
-import { Badge, Button, Checkbox, DataTable, LinkButton, PageHeader } from '../../ui'
+import { Badge, Button, Checkbox, LinkButton, PageHeader } from '../../ui'
 
 export default function Products() {
   const [items, setItems] = useState<Product[]>([])
@@ -26,21 +26,22 @@ export default function Products() {
   return (
     <>
       <PageHeader title={a.navProducts} actions={<LinkButton to="/admin/product/new">{a.newProduct}</LinkButton>} />
-      <DataTable head={['', a.colName, a.colPrice, a.colWeight, a.colAvailable, '']}>
+      <ul className="ui-plist">
         {items.map((p) => (
-          <tr key={p.id}>
-            <td>{p.image_url ? <img className="ui-thumb" src={p.image_url} alt="" loading="lazy" /> : <span className="ui-thumb" />}</td>
-            <td><Link className="ui-link" to={`/admin/product/${p.id}`}>{p.name_ro}</Link>{p.coming_soon && <> <Badge>{a.soon}</Badge></>}</td>
-            <td className="ui-num">{p.price} {t.currency}</td>
-            <td className="ui-num">{p.total_weight_g ? `${p.total_weight_g} g` : '-'}</td>
-            <td>
-              <Checkbox checked={p.is_available} onChange={() => toggle(p)} label={<Badge ok={p.is_available}>{p.is_available ? a.yes : a.no}</Badge>} />
-            </td>
-            <td className="ui-actions"><Button size="sm" variant="danger" onClick={() => remove(p)}>{a.del}</Button></td>
-          </tr>
+          <li key={p.id} className="ui-prow">
+            {p.image_url ? <img className="ui-thumb" src={p.image_url} alt="" loading="lazy" /> : <span className="ui-thumb" />}
+            <div className="ui-prow-main">
+              <span className="ui-prow-name"><Link className="ui-link" to={`/admin/product/${p.id}`}>{p.name_ro}</Link>{p.coming_soon && <> <Badge>{a.soon}</Badge></>}</span>
+              <span className="ui-prow-meta">{a.priceWeight(`${p.price} ${t.currency}`, p.total_weight_g ? `${p.total_weight_g} g` : '')}</span>
+            </div>
+            <div className="ui-prow-actions">
+              <Checkbox checked={p.is_available} onChange={() => toggle(p)} label={<Badge ok={p.is_available}>{a.colAvailable}: {p.is_available ? a.yes : a.no}</Badge>} />
+              <Button size="sm" variant="danger" onClick={() => remove(p)}>{a.del}</Button>
+            </div>
+          </li>
         ))}
-        {!items.length && <tr><td colSpan={6} className="ui-muted">{a.noProducts}</td></tr>}
-      </DataTable>
+        {!items.length && <li className="ui-muted">{a.noProducts}</li>}
+      </ul>
     </>
   )
 }

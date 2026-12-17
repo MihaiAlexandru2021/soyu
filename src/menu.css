@@ -44,7 +44,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px }
 /* secțiuni + carduri */
 .sy-cat { color: var(--accent); text-align: center; margin: 40px 0 16px; font-family: var(--font-display); font-weight: 400; letter-spacing: .26em; text-transform: uppercase; font-size: 1.25rem }
 .sy-cat::before, .sy-cat::after { content: ''; display: inline-block; width: 36px; height: 1px; background: var(--accent); opacity: .55; vertical-align: middle; margin: 0 14px }
-.sy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-4) }
+.sy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--s-4) }
 .sy-card { display: flex; flex-direction: column; gap: var(--s-1); background: var(--surface-low); border: 1px solid var(--line); border-radius: 14px; padding: var(--s-4); cursor: pointer; transition: border-color .2s }
 .sy-card:hover, .sy-card:focus-visible { border-color: var(--accent); outline: none }
 .sy-card > .sy-card-img { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; margin-bottom: var(--s-2); border: 0 }
@@ -71,7 +71,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px }
 .sy-block-plain { display: flex; flex-direction: column; gap: var(--s-1) }
 .sy-sheet-title { font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 26px }
 .sy-block { border-top: 1px solid var(--line); padding-top: var(--s-3); display: flex; flex-direction: column; gap: var(--s-2) }
-.sy-allergen { flex-direction: row; align-items: center; gap: var(--s-2); color: var(--secondary); font-weight: 500 }
+.sy-allergen-label { display: inline-flex; align-items: center; gap: 6px }
+.ui-tag--allergen { border-color: var(--secondary); color: var(--secondary) }
 
 /* pagina de produs */
 .sy-crumbs { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--line) }

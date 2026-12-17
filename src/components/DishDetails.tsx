@@ -21,11 +21,16 @@ export default function DishDetails({ p }: { p: Product }) {
           </div>
         </section>
       )}
-      <section className="sy-block sy-allergen">
-        <Icon name="warning" size={16} />
-        <span>
-          {allergens.length ? `${t.contains}: ${allergens.map((a) => tr(a.allergens, 'name', lang)).join(', ')}` : t.noAllergens}
-        </span>
+      {/* Alergenii vin din baza de date (product_allergens -> allergens), tradusi dupa limba selectata */}
+      <section className="sy-block">
+        <span className="ui-label sy-allergen-label"><Icon name="warning" size={14} />{t.allergens}</span>
+        {allergens.length ? (
+          <div className="ui-tags">
+            {[...allergens].sort((x, y) => x.allergens.id - y.allergens.id).map((x) => (
+              <span key={x.allergens.id} className="ui-tag ui-tag--allergen">{tr(x.allergens, 'name', lang)}</span>
+            ))}
+          </div>
+        ) : <span className="ui-muted">{t.noAllergens}</span>}
       </section>
     </>
   )

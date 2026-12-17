@@ -38,7 +38,7 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
   }
 
   return (
-    <section className="ui-stack">
+    <section className="ui-stack" key={table}>
       <PageHeader title={a[kind]} />
       <Card>
         <form className="ui-stack" onSubmit={save}>
@@ -52,18 +52,19 @@ function Manager({ table, kind }: { table: 'categories' | 'ingredients' | 'aller
       <ul className="ui-list">
         {rows.map((r) => (
           <li key={r.id}>
-            <span>{r.name_ro} <span className="ui-muted">/ {r.name_en ?? '—'} / {r.name_ru ?? '—'}</span></span>
+            <span><span>{r.name_ro}</span><span className="ui-muted ui-hint">EN: {r.name_en ?? '—'} · RU: {r.name_ru ?? '—'}</span></span>
             <span className="ui-row">
               <Button size="sm" variant="ghost" onClick={() => edit(r)}>{a.edit}</Button>
               <Button size="sm" variant="danger" disabled={editId !== null} title={editId !== null ? a.finishEditing : undefined} onClick={() => del(r.id)} aria-label={a.del}>×</Button>
             </span>
           </li>
         ))}
+        {!rows.length && <li className="ui-muted">{a.listEmpty}</li>}
       </ul>
     </section>
   )
 }
 
-export default function Lookups() {
-  return (<div className="ui-stack" style={{ gap: 'var(--s-6)' }}><Manager table="categories" kind="categories" /><Manager table="ingredients" kind="ingredients" /><Manager table="allergens" kind="allergens" /></div>)
-}
+export const Categories = () => <Manager table="categories" kind="categories" />
+export const Ingredients = () => <Manager table="ingredients" kind="ingredients" />
+export const Allergens = () => <Manager table="allergens" kind="allergens" />

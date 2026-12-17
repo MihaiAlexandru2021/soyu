@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import TrInputs from '../../components/TrInputs'
 import { useA } from '../../lib/admin-i18n'
-import { Alert, Button, Checkbox, Field, Input, PageHeader, Select } from '../../ui'
+import { Alert, Button, Checkbox, Field, FileInput, Input, PageHeader, Select } from '../../ui'
 import type { Allergen, Category, Ingredient } from '../../lib/types'
 
 type Line = { ingredient_id: string; grams: string; note_ro: string; note_ru: string; note_en: string }
@@ -31,6 +31,8 @@ export default function ProductForm() {
   const [variants, setVariants] = useState<Variant[]>([])
   const [allergenIds, setAllergenIds] = useState<number[]>([])
   const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [fileName, setFileName] = useState('')
 
   useEffect(() => {
     ;(async () => {
@@ -61,11 +63,16 @@ export default function ProductForm() {
   }, [id])
 
   async function upload(file: File) {
+    setErr(''); setBusy(true); setFileName(file.name)
     const path = `${crypto.randomUUID()}-${file.name.replace(/[^\w.-]/g, '_')}`
     const { error } = await supabase.storage.from('product-images').upload(path, file)
+    setBusy(false)
     if (error) return setErr(error.message)
     setImageUrl(supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl)
   }
+
+  // Coloană lipsă (migrare nerulată) => mesaj clar în loc de eroarea brută PostgREST.
+  const dbErr = (m: string) => { const c = /coming_soon/.exec(m); return c ? a.needMigration('coming_soon') : m }
 
   async function save(e: React.FormEvent) {
     e.preventDefault()
@@ -80,10 +87,10 @@ export default function ProductForm() {
     let pid = id
     if (id) {
       const { error } = await supabase.from('products').update(row).eq('id', id)
-      if (error) return setErr(error.message)
+      if (error) return setErr(dbErr(error.message))
     } else {
       const { data, error } = await supabase.from('products').insert(row).select('id').single()
-      if (error) return setErr(error.message)
+      if (error) return setErr(dbErr(error.message))
       pid = data.id
     }
     // înlocuiește relațiile
@@ -129,16 +136,21 @@ export default function ProductForm() {
         </Select>
       </Field>
       <Field label={a.photo}>
-        <Input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
+        <FileInput label={a.choosePhoto} empty={a.noPhoto} accept="image/*" name={busy ? a.uploading : fileName} busy={busy} onFile={upload} />
       </Field>
-      {imageUrl && <img className="ui-thumb" style={{ width: 120, height: 120 }} src={imageUrl} alt="" />}
+      {imageUrl && (
+        <div className="ui-preview">
+          <img className="ui-thumb" src={imageUrl} alt="" />
+          <Button size="sm" variant="ghost" icon aria-label={a.removePhoto} title={a.removePhoto} onClick={() => { setImageUrl(''); setFileName('') }}>×</Button>
+        </div>
+      )}
       <Checkbox checked={available} onChange={(e) => setAvailable(e.target.checked)} label={a.availableCb} />
       <Checkbox checked={soon} onChange={(e) => setSoon(e.target.checked)} label={a.comingSoonCb} />
 
       <h3 className="ui-section-title">{a.variantsTitle}</h3>
       <p className="ui-hint">{a.variantsHint}</p>
       {variants.map((x, i) => (
-        <div className="ui-row" key={i}>
+        <div className="ui-line" key={i}>
           <Input className="ui-grow" type="number" placeholder={a.pcsShort} value={x.pieces} onChange={(e) => setVar(i, 'pieces', e.target.value)} />
           <Input className="ui-grow" type="number" step="0.01" placeholder={a.priceLei} value={x.price} onChange={(e) => setVar(i, 'price', e.target.value)} />
           <Input className="ui-grow" type="number" placeholder={a.weightG} value={x.weight} onChange={(e) => setVar(i, 'weight', e.target.value)} />
@@ -149,14 +161,14 @@ export default function ProductForm() {
 
       <h3 className="ui-section-title">{a.ingredientsTitle}</h3>
       {lines.map((l, i) => (
-        <div className="ui-row" key={i}>
+        <div className="ui-line" key={i}>
           <Select className="ui-grow" value={l.ingredient_id} onChange={(e) => setLine(i, 'ingredient_id', e.target.value)}>
             <option value="">{a.ingredientPh}</option>
             {allIngs.map((g) => <option key={g.id} value={g.id}>{g.name_ro}</option>)}
           </Select>
-          <Input style={{ width: 100 }} type="number" step="0.1" placeholder="g" value={l.grams} onChange={(e) => setLine(i, 'grams', e.target.value)} />
+          <Input className="ui-g" type="number" step="0.1" placeholder="g" value={l.grams} onChange={(e) => setLine(i, 'grams', e.target.value)} />
           <Button size="sm" variant="danger" aria-label={a.delIngredient} onClick={() => setLines(lines.filter((_, j) => j !== i))}>×</Button>
-          <div className="ui-row ui-notes">
+          <div className="ui-notes">
             {(['ro', 'ru', 'en'] as const).map((lg) => (
               <Input key={lg} className="ui-grow" placeholder={a.qtyNotePh(lg.toUpperCase())} value={l[`note_${lg}`]} onChange={(e) => setLine(i, `note_${lg}` as keyof Line, e.target.value)} />
             ))}
@@ -167,6 +179,7 @@ export default function ProductForm() {
       <div><Button variant="secondary" size="sm" onClick={() => setLines([...lines, { ingredient_id: '', grams: '', note_ro: '', note_ru: '', note_en: '' }])}>{a.ingredient}</Button></div>
 
       <h3 className="ui-section-title">{a.allergens}</h3>
+      {!allAllergens.length && <p className="ui-hint">{a.allergenNone}</p>}
       <div className="ui-checks">
         {allAllergens.map((a) => (
           <Checkbox key={a.id} label={a.name_ro} checked={allergenIds.includes(a.id)}
@@ -174,8 +187,8 @@ export default function ProductForm() {
         ))}
       </div>
       {err && <Alert kind="error">{err}</Alert>}
-      <div className="ui-row">
-        <Button type="submit">{a.save}</Button>
+      <div className="ui-row ui-formbar">
+        <Button type="submit" disabled={busy}>{a.save}</Button>
         <Button variant="ghost" onClick={() => nav('/admin')}>{a.cancel}</Button>
       </div>
     </form>

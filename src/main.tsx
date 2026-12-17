@@ -1,13 +1,13 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Menu from './pages/Menu'
 import ProductDetail from './pages/ProductDetail'
 import Login from './pages/admin/Login'
 import AdminGuard from './pages/admin/AdminGuard'
 import Products from './pages/admin/Products'
 import ProductForm from './pages/admin/ProductForm'
-import Lookups from './pages/admin/Lookups'
+import { Categories, Ingredients, Allergens } from './pages/admin/Lookups'
 import { NotFoundPage } from './components/ErrorPage'
 import ErrorBoundary from './components/ErrorBoundary'
 import { LangProvider } from './lib/i18n'
@@ -29,7 +29,10 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           <Route index element={<Products />} />
           <Route path="product/new" element={<ProductForm />} />
           <Route path="product/:id" element={<ProductForm />} />
-          <Route path="lookups" element={<Lookups />} />
+          <Route path="categories" element={<Categories />} />
+          <Route path="ingredients" element={<Ingredients />} />
+          <Route path="allergens" element={<Allergens />} />
+          <Route path="lookups" element={<Navigate to="/admin/categories" replace />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

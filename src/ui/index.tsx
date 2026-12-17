@@ -12,6 +12,8 @@ const PATHS = {
   warning: 'M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z',
   add: 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
   chevron: 'M7 10l5 5 5-5z',
+  more: 'M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  upload: 'M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z',
   check: 'M9 16.17 4.83 12l-1.41 1.41L9 19 21 7l-1.41-1.41z',
 }
 export function Icon({ name, size = 18 }: { name: keyof typeof PATHS; size?: number }) {
@@ -120,6 +122,16 @@ export function Select({ value = '', onChange, children, className, style, disab
 export const Textarea = ({ className, ...p }: TextareaHTMLAttributes<HTMLTextAreaElement>) => <textarea className={cx('ui-textarea', className)} {...p} />
 export function Checkbox({ label, ...p }: { label: ReactNode } & InputHTMLAttributes<HTMLInputElement>) {
   return <label className="ui-check"><input type="checkbox" {...p} />{label}</label>
+}
+// Alegere fișier în temă: input-ul nativ rămâne în DOM (accesibil, focusabil) dar ascuns; se vede un buton + numele fișierului.
+export function FileInput({ label, empty, accept, onFile, name, busy }: { label: string; empty: string; accept?: string; onFile: (f: File) => void; name?: string; busy?: boolean }) {
+  return (
+    <label className="ui-file">
+      <input type="file" accept={accept} disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = '' }} />
+      <span className="ui-btn ui-btn--secondary ui-btn--sm"><Icon name="upload" size={16} />{label}</span>
+      <span className="ui-file-name ui-muted">{name || empty}</span>
+    </label>
+  )
 }
 export function Group({ legend, children }: { legend: string; children: ReactNode }) {
   return <fieldset className="ui-group"><legend>{legend}</legend>{children}</fieldset>

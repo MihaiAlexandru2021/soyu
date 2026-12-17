@@ -64,9 +64,31 @@ body { margin: 0; background: var(--surface); color: var(--on-surface); font-fam
 .ui-langrow { display: flex; align-items: center; gap: var(--s-2) }
 .ui-langrow > .ui-lang { flex: none; width: 28px; font-family: var(--font-price); font-size: 11px; color: var(--outline); text-align: center }
 .ui-langrow > .ui-lang + * { flex: 1 }
-.ui-check { display: inline-flex; align-items: center; gap: var(--s-2); cursor: pointer }
-.ui-check input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; margin: 0 }
-.ui-checks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2) var(--s-4) }
+/* checkbox în temă (fără aspectul nativ al browserului) */
+.ui-check { display: inline-flex; align-items: center; gap: var(--s-2); cursor: pointer; min-width: 0; min-height: 28px }
+.ui-check input { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-content: center; width: 20px; height: 20px; margin: 0; cursor: pointer; background: var(--surface-low); border: 1px solid var(--outline); border-radius: 5px; transition: background var(--t-fast), border-color var(--t-fast) }
+.ui-check input::before { content: ''; width: 5px; height: 10px; margin-top: -2px; border: solid var(--on-primary); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform var(--t-fast) }
+.ui-check input:checked { background: var(--primary); border-color: var(--primary) }
+.ui-check input:checked::before { transform: rotate(45deg) scale(1) }
+.ui-check input:hover:not(:disabled) { border-color: var(--accent) }
+.ui-check input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.ui-check input:disabled { opacity: .5; cursor: not-allowed }
+.ui-check > span, .ui-check { overflow-wrap: anywhere }
+.ui-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-4) }
+@media (max-width: 480px) { .ui-checks { grid-template-columns: minmax(0, 1fr) } }
+
+/* alegere fișier în temă */
+.ui-file { position: relative; display: flex; align-items: center; gap: var(--s-3); min-width: 0; cursor: pointer }
+.ui-file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0 }
+.ui-file .ui-btn { flex: none; pointer-events: none }
+.ui-file-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px }
+.ui-file:hover .ui-btn { background: var(--surface-mid) }
+.ui-file:focus-within .ui-btn { outline: 2px solid var(--accent); outline-offset: 2px }
+.ui-file:has(input:disabled) { opacity: .5; cursor: progress }
+
+/* câmpuri numerice: fără săgețile native */
+.ui-input[type='number'] { -moz-appearance: textfield; appearance: textfield }
+.ui-input[type='number']::-webkit-outer-spin-button, .ui-input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0 }
 
 /* ---- card / alert / badge ---- */
 .ui-card { background: var(--surface-low); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--s-4) }
@@ -143,9 +165,9 @@ body { margin: 0; background: var(--surface); color: var(--on-surface); font-fam
 .ui-select-btn[aria-expanded='true'] .ui-icon { transform: rotate(180deg) }
 .ui-select-val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 21px }
 .ui-select-ph { color: var(--outline) }
-.ui-select-list { position: absolute; z-index: 60; top: calc(100% + 4px); left: 0; min-width: 100%; max-height: 260px; overflow-y: auto; margin: 0; padding: var(--s-1); list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: 0 8px 24px rgba(29, 27, 22, .14); animation: ui-pop 120ms ease-out }
+.ui-select-list { max-width: min(92vw, 420px); position: absolute; z-index: 60; top: calc(100% + 4px); left: 0; min-width: 100%; max-height: 260px; overflow-y: auto; margin: 0; padding: var(--s-1); list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: 0 8px 24px rgba(29, 27, 22, .14); animation: ui-pop 120ms ease-out }
 @keyframes ui-pop { from { opacity: 0; transform: translateY(-4px) } }
-.ui-select-opt { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 8px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap }
+.ui-select-opt { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 8px 12px; border-radius: 8px; cursor: pointer; overflow-wrap: anywhere }
 .ui-select-opt[data-hi='true'] { background: var(--surface-mid) }
 .ui-select-opt[aria-selected='true'] { color: var(--primary); font-weight: 500 }
 .ui-header .ui-select-list { left: auto; right: 0 }
@@ -154,7 +176,8 @@ body { margin: 0; background: var(--surface); color: var(--on-surface); font-fam
 .ui-skel { display: block; border-radius: 8px; background: linear-gradient(90deg, var(--surface-mid) 25%, var(--surface-high) 50%, var(--surface-mid) 75%); background-size: 200% 100%; animation: ui-shimmer 1.4s ease-in-out infinite }
 @keyframes ui-shimmer { from { background-position: 200% 0 } to { background-position: -200% 0 } }
 @media (prefers-reduced-motion: reduce) { .ui-skel { animation: none } }
-.ui-notes { flex-basis: 100%; flex-wrap: nowrap }
+.ui-notes { flex-basis: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2) }
+@media (max-width: 640px) { .ui-notes { grid-template-columns: minmax(0, 1fr) } }
 
 /* ---- tema închisă în admin / erori (Backdrop minimal): structură neagră + scânduri în stânga ---- */
 body.bd-minimal .ui-page { padding-left: clamp(26px, 6vw, 88px) }
@@ -170,3 +193,66 @@ body.theme-dark .ui-select-list { background: #120b09; box-shadow: 0 8px 24px rg
 .ui-error-detail { max-width: 100%; overflow-x: auto; text-align: left; font-size: 12px; padding: var(--s-3) var(--s-4); border: 1px solid var(--danger); border-radius: var(--r-sm); background: var(--danger-bg); color: var(--danger); white-space: pre-wrap }
 .ui-error-actions { justify-content: center; margin-top: var(--s-4) }
 @media (max-width: 640px) { body.bd-minimal .ui-page { padding-left: 29px } }
+
+
+/* ============ Admin: responsive / mobil ============ */
+/* nicio derulare pe orizontală: html/body taie (clip nu creează container de scroll, deci sticky merge) */
+html, body { max-width: 100%; overflow-x: clip }
+body.theme-dark { color-scheme: dark }
+.ui-main { min-width: 0 }
+.ui-main > * { min-width: 0 }
+.ui-input, .ui-textarea, .ui-select-btn { font-size: 16px } /* ≥16px: iOS nu mai face zoom la focus */
+.ui-pagehead h2 { overflow-wrap: anywhere }
+
+/* navigare admin: file pe desktop; pe mobil un singur buton-meniu (secțiunea curentă) */
+.ui-adminnav-m { display: none }
+.ui-adminnav-m-btn { width: 100%; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); background: none; border: 0; padding: 0; font-weight: 500; color: var(--accent); cursor: pointer; text-align: left }
+.ui-adminnav-m-btn > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ui-adminnav-m-btn[aria-expanded='true'] .ui-icon { transform: rotate(180deg) }
+.ui-adminnav-m-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm) }
+.ui-adminnav-panel { position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: var(--s-2) var(--s-3) var(--s-3); list-style: none; background: #120b09; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0, 0, 0, .55); display: flex; flex-direction: column; gap: 2px }
+.ui-adminnav-panel a, .ui-adminnav-panel button { display: flex; align-items: center; min-height: 44px; padding: 0 var(--s-3); border-radius: var(--r-sm); color: var(--on-surface); text-decoration: none; background: none; border: 0; cursor: pointer; text-align: left; width: 100% }
+.ui-adminnav-panel a:hover, .ui-adminnav-panel button:hover, .ui-adminnav-panel a:focus-visible, .ui-adminnav-panel button:focus-visible { background: var(--surface-mid); outline: none }
+.ui-adminnav-panel a[aria-current='page'] { color: var(--accent); font-weight: 500 }
+.ui-adminnav-panel hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-2) 0 }
+.ui-adminbar { position: sticky }
+@media (max-width: 760px) {
+  .ui-adminbar { padding-inline: var(--s-4) }
+  .ui-adminbar > .ui-tabs { display: none }
+  .ui-adminnav-m { display: block; flex: 1; min-width: 0; align-self: stretch }
+}
+
+/* lista de produse: card pe mobil, rând pe desktop */
+.ui-plist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2) }
+.ui-prow { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-2) var(--s-3); align-items: center; padding: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-low) }
+.ui-prow .ui-thumb { width: 56px; height: 56px }
+.ui-prow-main { min-width: 0; display: flex; flex-direction: column; gap: 2px }
+.ui-prow-name { overflow-wrap: anywhere }
+.ui-prow-meta { font-size: 12px; line-height: 18px; color: var(--on-variant); font-family: var(--font-price); font-variant-numeric: tabular-nums }
+.ui-prow-actions { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding-top: var(--s-2); border-top: 1px solid var(--line) }
+@media (min-width: 900px) {
+  .ui-prow { grid-template-columns: 56px minmax(0, 1fr) auto }
+  .ui-prow-actions { grid-column: auto; border-top: 0; padding-top: 0; gap: var(--s-5) }
+}
+
+/* formulare: carduri pe mobil, bară de salvare lipită jos */
+.ui-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); padding: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-low) }
+.ui-line > .ui-grow { flex: 1 1 110px; min-width: 0 }
+.ui-line > .ui-g { flex: 0 1 96px; min-width: 72px }
+.ui-formbar { position: sticky; bottom: 0; z-index: 10; margin: 0 calc(-1 * var(--s-3)); padding: var(--s-3) var(--s-3) calc(var(--s-3) + env(safe-area-inset-bottom)); background: rgba(10, 6, 5, .92); border-top: 1px solid var(--line); backdrop-filter: blur(6px) }
+.ui-formbar .ui-btn { flex: 1 1 0; min-height: 40px }
+@media (min-width: 761px) { .ui-formbar { position: static; margin: 0; padding: 0; background: none; border: 0; backdrop-filter: none } .ui-formbar .ui-btn { flex: none } }
+.ui-preview { position: relative; width: 120px; height: 120px }
+.ui-preview .ui-thumb { width: 120px; height: 120px }
+.ui-preview .ui-btn { position: absolute; top: 4px; right: 4px; background: rgba(10, 6, 5, .8) }
+
+/* liste (categorii / ingrediente / alergeni) */
+.ui-list > li > :first-child { min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere }
+.ui-list > li > .ui-row { flex: none; flex-wrap: nowrap }
+.ui-btn--sm { min-height: 28px }
+@media (max-width: 760px) {
+  .ui-btn { min-height: 40px }
+  .ui-btn--sm { min-height: 36px; padding-inline: 12px }
+  .ui-btn--icon { min-width: 40px }
+  .ui-main { padding: var(--s-4) var(--s-3) }
+}
