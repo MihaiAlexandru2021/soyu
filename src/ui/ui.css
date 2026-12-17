@@ -167,10 +167,13 @@ body { margin: 0; background: var(--surface); color: var(--on-surface); font-fam
 .ui-select-ph { color: var(--outline) }
 .ui-select-list { max-width: min(92vw, 420px); position: absolute; z-index: 60; top: calc(100% + 4px); left: 0; min-width: 100%; max-height: 260px; overflow-y: auto; margin: 0; padding: var(--s-1); list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: 0 8px 24px rgba(29, 27, 22, .14); animation: ui-pop 120ms ease-out }
 @keyframes ui-pop { from { opacity: 0; transform: translateY(-4px) } }
-.ui-select-opt { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 8px 12px; border-radius: 8px; cursor: pointer; overflow-wrap: anywhere }
+.ui-select-opt { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 8px 12px; border-radius: 8px; cursor: pointer; overflow-wrap: break-word }
+.ui-select-opt > span:first-child { min-width: 0 }
+.ui-select-opt > .ui-icon { flex: none }
 .ui-select-opt[data-hi='true'] { background: var(--surface-mid) }
 .ui-select-opt[aria-selected='true'] { color: var(--primary); font-weight: 500 }
-.ui-header .ui-select-list { left: auto; right: 0 }
+.ui-header .ui-select-list { left: auto; right: 0; width: max-content }
+.ui-header .ui-select-opt { white-space: nowrap }
 
 /* ---- Skeleton (stare de încărcare) ---- */
 .ui-skel { display: block; border-radius: 8px; background: linear-gradient(90deg, var(--surface-mid) 25%, var(--surface-high) 50%, var(--surface-mid) 75%); background-size: 200% 100%; animation: ui-shimmer 1.4s ease-in-out infinite }
