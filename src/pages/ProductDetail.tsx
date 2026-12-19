@@ -50,7 +50,7 @@ export default function ProductDetail() {
                       <h2 className="sy-detail-title">{tr(p, 'name', lang)}</h2>
                       <span className="sy-price sy-price-lg">{fmtPrice(price, t.currency)}</span>
                     </div>
-                    <span className="sy-meta">{[portionText(pieces, grams, t.pcs), cat ? tr(cat, 'name', lang) : ''].filter(Boolean).join(' · ')}</span>
+                    <span className="sy-meta">{[portionText(pieces, grams, t.pcs, t[p.unit ?? 'g']), cat ? tr(cat, 'name', lang) : ''].filter(Boolean).join(' · ')}</span>
                     {vars.length > 1 && (
                       <div className="ui-chips">
                         {vars.map((x) => (
@@ -79,7 +79,7 @@ export default function ProductDetail() {
                           <DishMedia p={s} className="sy-sim-img" />
                           <div className="sy-sim-body">
                             <div className="sy-line"><h4>{tr(s, 'name', lang)}</h4><span className="sy-price">{fmtPrice(d.price, t.currency)}</span></div>
-                            {portionText(d.pieces, d.grams, t.pcs) && <span className="sy-meta">{portionText(d.pieces, d.grams, t.pcs)}</span>}
+                            {portionText(d.pieces, d.grams, t.pcs, t[s.unit ?? 'g']) && <span className="sy-meta">{portionText(d.pieces, d.grams, t.pcs, t[s.unit ?? 'g'])}</span>}
                           </div>
                         </a>
                       )

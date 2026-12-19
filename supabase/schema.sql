@@ -35,6 +35,7 @@ create table products (
   image_url text,
   is_available boolean not null default true,
   coming_soon boolean not null default false, -- "în curând": placeholder în loc de poză
+  unit text not null default 'g' check (unit in ('g','ml')), -- unitatea pentru total_weight_g: grame sau mililitri
   sort_order int not null default 0,
   created_at timestamptz not null default now()
 );

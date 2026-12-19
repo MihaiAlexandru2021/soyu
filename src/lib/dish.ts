@@ -23,6 +23,6 @@ export function dishView(p: Product, variantId?: string) {
 
 export const fmtPrice = (n: number, cur: string) => `${Number.isInteger(n) ? n : n.toFixed(2)} ${cur}`
 
-// Text porție: "8 buc · 200g", doar "200g" (băuturi, deserturi) sau "" dacă nu există nici bucăți, nici gramaj.
-export const portionText = (pieces: number | null | undefined, grams: number | null | undefined, pcs: string) =>
-  [pieces ? `${pieces} ${pcs}` : '', grams ? `${grams}g` : ''].filter(Boolean).join(' · ')
+// Text porție: "8 buc · 200g", doar "200g" / "330ml" (băuturi, deserturi) sau "" dacă nu există nici bucăți, nici gramaj.
+export const portionText = (pieces: number | null | undefined, grams: number | null | undefined, pcs: string, unit = 'g') =>
+  [pieces ? `${pieces} ${pcs}` : '', grams ? `${grams}${unit}` : ''].filter(Boolean).join(' · ')

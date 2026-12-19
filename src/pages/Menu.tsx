@@ -51,7 +51,7 @@ export default function Menu() {
                   {data.products.filter((p) => p.category_id === cat.id).map((p) => {
                     const { vars, v, price, pieces, grams } = dishView(p, sel[p.id])
                     const desc = tr(p, 'description', lang)
-                    const portion = portionText(pieces, grams, t.pcs)
+                    const portion = portionText(pieces, grams, t.pcs, t[p.unit ?? 'g'])
                     return (
                       <article
                         key={p.id}

@@ -67,7 +67,7 @@ export default function DishSheet({ p, variantId, onClose }: { p: Product; varia
               <h2 id="sy-sheet-title" className="sy-sheet-title">{tr(p, 'name', lang)}</h2>
               <span className="sy-price">{fmtPrice(price, t.currency)}</span>
             </div>
-            {portionText(pieces, grams, t.pcs) && <span className="sy-meta">{portionText(pieces, grams, t.pcs)}</span>}
+            {portionText(pieces, grams, t.pcs, t[p.unit ?? 'g']) && <span className="sy-meta">{portionText(pieces, grams, t.pcs, t[p.unit ?? 'g'])}</span>}
             {desc && <p className="sy-desc">{desc}</p>}
           </div>
           <DishDetails p={p} />

@@ -36,7 +36,7 @@ export default function Products() {
             {p.image_url ? <img className="ui-thumb" src={p.image_url} alt="" loading="lazy" /> : <span className="ui-thumb" />}
             <div className="ui-prow-main">
               <span className="ui-prow-name"><Link className="ui-link" to={`/admin/product/${p.id}`}>{tr(p, 'name', lang)}</Link>{p.coming_soon && <> <Badge>{a.soon}</Badge></>}</span>
-              <span className="ui-prow-meta">{a.priceWeight(`${p.price} ${t.currency}`, p.total_weight_g ? `${p.total_weight_g} g` : '')}</span>
+              <span className="ui-prow-meta">{a.priceWeight(`${p.price} ${t.currency}`, p.total_weight_g ? `${p.total_weight_g} ${p.unit ?? 'g'}` : '')}</span>
             </div>
             <div className="ui-prow-actions">
               <Checkbox checked={p.is_available} onChange={() => toggle(p)} label={<Badge ok={p.is_available}>{a.colAvailable}: {p.is_available ? a.yes : a.no}</Badge>} />

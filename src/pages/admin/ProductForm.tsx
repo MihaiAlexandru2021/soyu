@@ -25,6 +25,7 @@ export default function ProductForm() {
   const [description, setDescription] = useState<Record<string, string>>(empty)
   const [price, setPrice] = useState('')
   const [weight, setWeight] = useState('')
+  const [unit, setUnit] = useState<'g' | 'ml'>('g')
   const [pieces, setPieces] = useState('')
   const [categoryId, setCategoryId] = useState('')
   const [imageUrl, setImageUrl] = useState('')
@@ -57,7 +58,7 @@ export default function ProductForm() {
       setName({ ro: p.name_ro ?? '', en: p.name_en ?? '', ru: p.name_ru ?? '' })
       setDescription({ ro: p.description_ro ?? '', en: p.description_en ?? '', ru: p.description_ru ?? '' });
        setPrice(String(p.price))
-      setWeight(p.total_weight_g?.toString() ?? ''); setPieces(p.pieces?.toString() ?? '')
+      setWeight(p.total_weight_g?.toString() ?? ''); setUnit(p.unit === 'ml' ? 'ml' : 'g'); setPieces(p.pieces?.toString() ?? '')
       setCategoryId(p.category_id ?? ''); setImageUrl(p.image_url ?? ''); setAvailable(p.is_available); setSoon(!!p.coming_soon)
       setLines(p.product_ingredients.map((x: any) => ({ ingredient_id: x.ingredient_id, grams: x.grams == null ? '' : String(x.grams), note_ro: x.qty_note_ro ?? '', note_ru: x.qty_note_ru ?? '', note_en: x.qty_note_en ?? '' })))
       setVariants(p.product_variants.sort((a: any, b: any) => a.pieces - b.pieces).map((x: any) => ({ pieces: String(x.pieces), price: String(x.price), weight: x.total_weight_g?.toString() ?? '' })))
@@ -86,7 +87,7 @@ export default function ProductForm() {
       name_ro: name.ro, name_en: name.en || null, name_ru: name.ru || null,
       description_ro: description.ro || null, description_en: description.en || null, description_ru: description.ru || null,
       price: Number(price),
-      total_weight_g: weight ? Number(weight) : null, pieces: pieces ? Number(pieces) : null,
+      total_weight_g: weight ? Number(weight) : null, unit, pieces: pieces ? Number(pieces) : null,
       category_id: categoryId || null, image_url: imageUrl || null, is_available: available, coming_soon: soon,
     }
     let pid = id
@@ -132,6 +133,12 @@ export default function ProductForm() {
       <div className="ui-row">
         <Field label={a.priceLei} className="ui-grow"><Input type="number" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} required /></Field>
         <Field label={a.totalWeight} className="ui-grow"><Input type="number" value={weight} onChange={(e) => setWeight(e.target.value)} /></Field>
+        <Field label={a.unitLabel}>
+          <Select value={unit} onChange={(e) => setUnit(e.target.value as 'g' | 'ml')}>
+            <option value="g">g</option>
+            <option value="ml">ml</option>
+          </Select>
+        </Field>
         <Field label={a.piecesDefault} className="ui-grow"><Input type="number" value={pieces} onChange={(e) => setPieces(e.target.value)} /></Field>
       </div>
       <Field label={a.category}>
