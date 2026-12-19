@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { DishMedia } from './DishMedia'
 import type { Product } from '../lib/types'
 import { tr, useLang, useT } from '../lib/i18n'
-import { dishView, fmtPrice, portionText } from '../lib/dish'
+import { chipLabel, dishView, fmtPrice, portionText } from '../lib/dish'
 import DishDetails from './DishDetails'
 import { Button } from '../ui'
 
@@ -67,7 +67,7 @@ export default function DishSheet({ p, variantId, onClose }: { p: Product; varia
               <h2 id="sy-sheet-title" className="sy-sheet-title">{tr(p, 'name', lang)}</h2>
               <span className="sy-price">{fmtPrice(price, t.currency)}</span>
             </div>
-            {portionText(pieces, grams, t.pcs, t[p.unit ?? 'g']) && <span className="sy-meta">{portionText(pieces, grams, t.pcs, t[p.unit ?? 'g'])}</span>}
+            {portionText(pieces, grams, t, p.unit) && <span className="sy-meta">{portionText(pieces, grams, t, p.unit)}</span>}
             {desc && <p className="sy-desc">{desc}</p>}
           </div>
           <DishDetails p={p} />

@@ -3,7 +3,7 @@ import { DishMedia } from '../components/DishMedia'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { envOk } from '../lib/supabase'
 import { tr, useLang, useT } from '../lib/i18n'
-import { dishView, fmtPrice, portionText } from '../lib/dish'
+import { chipLabel, dishView, fmtPrice, portionText } from '../lib/dish'
 import { useMenuData } from '../hooks/useMenuData'
 import Hero, { MenuFooter } from '../components/MenuHeader'
 import Backdrop from '../components/Backdrop'
@@ -50,11 +50,11 @@ export default function ProductDetail() {
                       <h2 className="sy-detail-title">{tr(p, 'name', lang)}</h2>
                       <span className="sy-price sy-price-lg">{fmtPrice(price, t.currency)}</span>
                     </div>
-                    <span className="sy-meta">{[portionText(pieces, grams, t.pcs, t[p.unit ?? 'g']), cat ? tr(cat, 'name', lang) : ''].filter(Boolean).join(' · ')}</span>
+                    <span className="sy-meta">{[portionText(pieces, grams, t, p.unit), cat ? tr(cat, 'name', lang) : ''].filter(Boolean).join(' · ')}</span>
                     {vars.length > 1 && (
                       <div className="ui-chips">
                         {vars.map((x) => (
-                          <button key={x.id} className="ui-chip" aria-pressed={x.id === v.id} onClick={() => setSel(x.id)}>{x.pieces} {t.pcs}</button>
+                          <button key={x.id} className="ui-chip" aria-pressed={x.id === v.id} onClick={() => setSel(x.id)}>{chipLabel(x, t, p.unit)}</button>
                         ))}
                       </div>
                     )}
@@ -79,7 +79,7 @@ export default function ProductDetail() {
                           <DishMedia p={s} className="sy-sim-img" />
                           <div className="sy-sim-body">
                             <div className="sy-line"><h4>{tr(s, 'name', lang)}</h4><span className="sy-price">{fmtPrice(d.price, t.currency)}</span></div>
-                            {portionText(d.pieces, d.grams, t.pcs, t[s.unit ?? 'g']) && <span className="sy-meta">{portionText(d.pieces, d.grams, t.pcs, t[s.unit ?? 'g'])}</span>}
+                            {portionText(d.pieces, d.grams, t, s.unit) && <span className="sy-meta">{portionText(d.pieces, d.grams, t, s.unit)}</span>}
                           </div>
                         </a>
                       )

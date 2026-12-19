@@ -20,7 +20,7 @@ export function tr(row: any, field: string, lang: Lang): string {
 
 const UI = {
   ro: {
-    ingredients: 'Ingrediente principale', allergens: 'Alergeni', pcs: 'buc', g: 'g', ml: 'ml', error: 'Nu am putut încărca meniul.',
+    ingredients: 'Ingrediente principale', allergens: 'Alergeni', pcs: 'buc', g: 'g', ml: 'ml', l: 'L', flavors: 'Gusturi', error: 'Nu am putut încărca meniul.',
     title: 'Meniu', welcome: 'Bine ați venit', subtitle: 'Sushi Bar · Bucătărie Japoneză', all: 'Toate', categories: 'Categorii meniu', langLabel: 'Selectare limbă',
     back: 'Înapoi la meniu', similar: 'Preparate asemănătoare', viewAll: 'Vezi tot meniul', close: 'Închide',
     sheetAllergens: 'Alergeni & detalii alimentare', noAllergens: 'Fără alergeni declarați', contains: 'Alergeni',
@@ -29,7 +29,7 @@ const UI = {
     notFoundTitle: 'Pagina nu a fost găsită', notFoundText: 'Adresa nu există sau a fost mutată.', errorTitle: 'Ceva nu a mers bine', errorText: 'Nu am putut încărca meniul. Încearcă din nou în câteva momente.', retry: 'Încearcă din nou',
   },
   en: {
-    ingredients: 'Main ingredients', allergens: 'Allergens', pcs: 'pcs', g: 'g', ml: 'ml', error: 'Could not load the menu.',
+    ingredients: 'Main ingredients', allergens: 'Allergens', pcs: 'pcs', g: 'g', ml: 'ml', l: 'L', flavors: 'Flavors', error: 'Could not load the menu.',
     title: 'Menu', welcome: 'Welcome', subtitle: 'Sushi Bar · Japanese Kitchen', all: 'All', categories: 'Menu categories', langLabel: 'Select language',
     back: 'Back to menu', similar: 'Similar dishes', viewAll: 'View full menu', close: 'Close',
     sheetAllergens: 'Allergens & dietary notes', noAllergens: 'No declared allergens', contains: 'Allergens',
@@ -38,7 +38,7 @@ const UI = {
     notFoundTitle: 'Page not found', notFoundText: 'This address does not exist or has moved.', errorTitle: 'Something went wrong', errorText: 'We could not load the menu. Please try again in a moment.', retry: 'Try again',
   },
   ru: {
-    ingredients: 'Основные ингредиенты', allergens: 'Аллергены', pcs: 'шт', g: 'г', ml: 'мл', error: 'Не удалось загрузить меню.',
+    ingredients: 'Основные ингредиенты', allergens: 'Аллергены', pcs: 'шт', g: 'г', ml: 'мл', l: 'л', flavors: 'Вкусы', error: 'Не удалось загрузить меню.',
     title: 'Меню', welcome: 'Добро пожаловать', subtitle: 'Суши-бар · Японская кухня', all: 'Все', categories: 'Категории меню', langLabel: 'Выбор языка',
     back: 'Назад в меню', similar: 'Похожие блюда', viewAll: 'Смотреть всё меню', close: 'Закрыть',
     sheetAllergens: 'Аллергены и состав', noAllergens: 'Аллергены не указаны', contains: 'Аллергены',

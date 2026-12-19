@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { envOk } from '../lib/supabase'
 import type { Product } from '../lib/types'
 import { tr, useLang, useT } from '../lib/i18n'
-import { dishView, fmtPrice, portionText } from '../lib/dish'
+import { chipLabel, dishView, fmtPrice, portionText } from '../lib/dish'
 import { useMenuData } from '../hooks/useMenuData'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import Hero, { MenuFooter } from '../components/MenuHeader'
@@ -51,7 +51,7 @@ export default function Menu() {
                   {data.products.filter((p) => p.category_id === cat.id).map((p) => {
                     const { vars, v, price, pieces, grams } = dishView(p, sel[p.id])
                     const desc = tr(p, 'description', lang)
-                    const portion = portionText(pieces, grams, t.pcs, t[p.unit ?? 'g'])
+                    const portion = portionText(pieces, grams, t, p.unit)
                     return (
                       <article
                         key={p.id}
@@ -73,7 +73,7 @@ export default function Menu() {
                           <div className="ui-chips" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
                             {vars.map((x) => (
                               <button key={x.id} className="ui-chip" aria-pressed={x.id === v.id} onClick={() => setSel({ ...sel, [p.id]: x.id })}>
-                                {x.pieces} {t.pcs}
+                                {chipLabel(x, t, p.unit)}
                               </button>
                             ))}
                           </div>

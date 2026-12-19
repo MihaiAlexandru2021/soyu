@@ -44,11 +44,20 @@ create table products (
 create table product_variants (
   id uuid primary key default gen_random_uuid(),
   product_id uuid not null references products(id) on delete cascade,
-  pieces int not null check (pieces > 0),
+  pieces int check (pieces > 0), -- opțional: băuturile au variante doar pe volum
   price numeric(8,2) not null check (price >= 0),
   total_weight_g int check (total_weight_g > 0),
   sort_order int not null default 0,
-  unique (product_id, pieces)
+  check (pieces is not null or total_weight_g is not null)
+);
+create unique index product_variants_uq on product_variants (product_id, coalesce(pieces, 0), coalesce(total_weight_g, 0));
+
+-- gusturi (fără gramaj/preț propriu): ex. Cola, Fanta
+create table product_flavors (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid not null references products(id) on delete cascade,
+  name_ro text not null, name_ru text, name_en text,
+  sort_order int not null default 0
 );
 
 -- gramajul fiecărui ingredient dintr-un produs
@@ -82,6 +91,7 @@ alter table allergens enable row level security;
 alter table ingredients enable row level security;
 alter table products enable row level security;
 alter table product_variants enable row level security;
+alter table product_flavors enable row level security;
 alter table product_ingredients enable row level security;
 alter table product_allergens enable row level security;
 alter table admins enable row level security;
@@ -89,7 +99,7 @@ alter table admins enable row level security;
 do $$
 declare t text;
 begin
-  foreach t in array array['categories','allergens','ingredients','products','product_ingredients','product_allergens','product_variants'] loop
+  foreach t in array array['categories','allergens','ingredients','products','product_ingredients','product_allergens','product_variants','product_flavors'] loop
     execute format('create policy "public read" on %I for select using (true)', t);
     execute format('create policy "admin write" on %I for all using (is_admin()) with check (is_admin())', t);
   end loop;

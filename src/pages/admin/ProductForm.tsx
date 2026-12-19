@@ -9,6 +9,7 @@ import type { Allergen, Category, Ingredient } from '../../lib/types'
 
 type Line = { ingredient_id: string; grams: string; note_ro: string; note_ru: string; note_en: string }
 type Variant = { pieces: string; price: string; weight: string }
+type Flavor = { ro: string; ru: string; en: string }
 
 export default function ProductForm() {
   const { id } = useParams()
@@ -33,6 +34,7 @@ export default function ProductForm() {
   const [soon, setSoon] = useState(false)
   const [lines, setLines] = useState<Line[]>([])
   const [variants, setVariants] = useState<Variant[]>([])
+  const [flavors, setFlavors] = useState<Flavor[]>([])
   const [allergenIds, setAllergenIds] = useState<number[]>([])
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
@@ -49,19 +51,22 @@ export default function ProductForm() {
       setAllIngs((i.data as Ingredient[]) ?? [])
       setAllAllergens((a.data as Allergen[]) ?? [])
       if (!id) return
-      const { data: p } = await supabase
+      const { data: p, error: loadErr } = await supabase
         .from('products')
         .select('*, product_ingredients(ingredient_id, grams, qty_note_ro, qty_note_ru, qty_note_en), product_allergens(allergen_id), product_variants(pieces, price, total_weight_g, sort_order)')
         .eq('id', id)
         .single()
-      if (!p) return
+      if (!p) { if (loadErr) setErr(loadErr.message); return }
+      // gusturile separat: dacă tabelul lipsește (migrarea 006 nerulată), restul formularului se populează oricum
+      const fl = await supabase.from('product_flavors').select('name_ro, name_ru, name_en, sort_order').eq('product_id', id)
       setName({ ro: p.name_ro ?? '', en: p.name_en ?? '', ru: p.name_ru ?? '' })
       setDescription({ ro: p.description_ro ?? '', en: p.description_en ?? '', ru: p.description_ru ?? '' });
        setPrice(String(p.price))
       setWeight(p.total_weight_g?.toString() ?? ''); setUnit(p.unit === 'ml' ? 'ml' : 'g'); setPieces(p.pieces?.toString() ?? '')
       setCategoryId(p.category_id ?? ''); setImageUrl(p.image_url ?? ''); setAvailable(p.is_available); setSoon(!!p.coming_soon)
       setLines(p.product_ingredients.map((x: any) => ({ ingredient_id: x.ingredient_id, grams: x.grams == null ? '' : String(x.grams), note_ro: x.qty_note_ro ?? '', note_ru: x.qty_note_ru ?? '', note_en: x.qty_note_en ?? '' })))
-      setVariants(p.product_variants.sort((a: any, b: any) => a.pieces - b.pieces).map((x: any) => ({ pieces: String(x.pieces), price: String(x.price), weight: x.total_weight_g?.toString() ?? '' })))
+      setVariants(p.product_variants.sort((a: any, b: any) => (a.pieces ?? 0) - (b.pieces ?? 0) || (a.total_weight_g ?? 0) - (b.total_weight_g ?? 0)).map((x: any) => ({ pieces: x.pieces == null ? '' : String(x.pieces), price: String(x.price), weight: x.total_weight_g?.toString() ?? '' })))
+      setFlavors(((fl.data as any[]) ?? []).sort((a: any, b: any) => a.sort_order - b.sort_order).map((x: any) => ({ ro: x.name_ro ?? '', ru: x.name_ru ?? '', en: x.name_en ?? '' })))
       setAllergenIds(p.product_allergens.map((x: any) => x.allergen_id))
     })()
   }, [id])
@@ -102,9 +107,15 @@ export default function ProductForm() {
     // înlocuiește relațiile
     await supabase.from('product_ingredients').delete().eq('product_id', pid!)
     await supabase.from('product_variants').delete().eq('product_id', pid!)
-    const vv = variants.filter((x) => Number(x.pieces) > 0 && x.price !== '')
+    const vv = variants.filter((x) => (Number(x.pieces) > 0 || Number(x.weight) > 0) && x.price !== '')
     if (vv.length) {
-      const { error } = await supabase.from('product_variants').insert(vv.map((x, i) => ({ product_id: pid, pieces: Number(x.pieces), price: Number(x.price), total_weight_g: x.weight ? Number(x.weight) : null, sort_order: i })))
+      const { error } = await supabase.from('product_variants').insert(vv.map((x, i) => ({ product_id: pid, pieces: Number(x.pieces) > 0 ? Number(x.pieces) : null, price: Number(x.price), total_weight_g: x.weight ? Number(x.weight) : null, sort_order: i })))
+      if (error) return setErr(error.message)
+    }
+    await supabase.from('product_flavors').delete().eq('product_id', pid!)
+    const ff = flavors.filter((x) => x.ro.trim())
+    if (ff.length) {
+      const { error } = await supabase.from('product_flavors').insert(ff.map((x, i) => ({ product_id: pid, name_ro: x.ro.trim(), name_ru: x.ru.trim() || null, name_en: x.en.trim() || null, sort_order: i })))
       if (error) return setErr(error.message)
     }
     await supabase.from('product_allergens').delete().eq('product_id', pid!)
@@ -170,6 +181,18 @@ export default function ProductForm() {
         </div>
       ))}
       <div><Button variant="secondary" size="sm" onClick={() => setVariants([...variants, { pieces: '', price: '', weight: '' }])}>{a.variant}</Button></div>
+
+      <h3 className="ui-section-title">{a.flavorsTitle}</h3>
+      <p className="ui-hint">{a.flavorsHint}</p>
+      {flavors.map((f, i) => (
+        <div className="ui-line" key={i}>
+          <div className="ui-grow">
+            <TrInputs compact label={a.flavorName} values={f} onChange={(lg, v) => setFlavors(flavors.map((y, j) => (j === i ? { ...y, [lg]: v } : y)))} />
+          </div>
+          <Button size="sm" variant="danger" aria-label={a.delFlavor} onClick={() => setFlavors(flavors.filter((_, j) => j !== i))}>×</Button>
+        </div>
+      ))}
+      <div><Button variant="secondary" size="sm" onClick={() => setFlavors([...flavors, { ro: '', ru: '', en: '' }])}>{a.addFlavor}</Button></div>
 
       <h3 className="ui-section-title">{a.ingredientsTitle}</h3>
       {lines.map((l, i) => (

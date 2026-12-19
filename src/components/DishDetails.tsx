@@ -8,8 +8,17 @@ export default function DishDetails({ p }: { p: Product }) {
   const t = useT()
   const ingredients = p.product_ingredients ?? []
   const allergens = p.product_allergens ?? []
+  const flavors = [...(p.product_flavors ?? [])].sort((a, b) => a.sort_order - b.sort_order)
   return (
     <>
+      {!!flavors.length && (
+        <section className="sy-block">
+          <span className="ui-label">{t.flavors}</span>
+          <div className="ui-tags">
+            {flavors.map((f) => <span key={f.id} className="ui-tag">{tr(f, 'name', lang)}</span>)}
+          </div>
+        </section>
+      )}
       {!!ingredients.length && (
         <section className="sy-block">
           <span className="ui-label">{t.ingredients}</span>
