@@ -27,6 +27,6 @@ Alte observații din document: la IMPERIAL, suma ingredientelor fără nori = 28
 - Cerințe: migrările `005_unit.sql` și `006_drinks_variants_flavors.sql`. Se poate rula de mai multe ori.
 - **Prețuri**: nu sunt în factură (sunt de achiziție, iar în poză sunt acoperite). Totul se inserează cu preț 0 și `is_available = false` — nu apare în meniu până completezi prețul în admin și bifezi „Disponibil”.
 - Sucurile care diferă doar prin gust sunt un singur produs cu **gusturi** (Tymbark Mix, Tymbark 250 ml, Tymbark nectar 1 L, Fructele lumii, TEDI). Apa Bucovina are **variante** 330 / 500 ml.
-- De confirmat / completat: volumul la „Mionetto Prosecco brut Treviso DOC” (tăiat în poză, rămâne gol); „0,7” de la Ampre roze (presupus 0,75 L); „LC” de la Rădăcini Blanc de Blancs / Blanc de Noir (nu e folosit); „Sergio” de la Mionetto MO (omis); „Merișcare” citit ca Merișoare (clătin); codurile de bare nu se stochează.
+- De confirmat / completat: volumul la „Mionetto Prosecco brut Treviso DOC” (tăiat în poză, rămâne gol); „0,7” de la Ampre roze (presupus 0,75 L); „LC” de la Rădăcini Blanc de Blancs / Blanc de Noir (nu e folosit); „Sergio” de la Mionetto MO (omis); „Merișcare” citit ca Merișoare (incert); codurile de bare nu se stochează.
 - Alergeni: nu am adăugat „Dioxid de sulf și sulfiți” la vinuri/spumante fără să văd etichetele — de confirmat și de bifat din admin.
 - Din factură NU sunt băuturi și nu s-au inserat: saci 160 L, bureți de bucătărie, mănuși nitril, maioneză AKKARGA 4,9 kg, ulei Spornic 5 L.
